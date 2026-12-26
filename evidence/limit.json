@@ -1,0 +1,45 @@
+{
+  "sprite": "tallow-limit-check-1226",
+  "backend": "sprites_2",
+  "created_at": "2026-12-26T20:03:51.782274Z",
+  "initial_status": "cold",
+  "readback": {
+    "amount_cents": 1,
+    "month_spend_cents": null,
+    "reached": false
+  },
+  "marker_sha256_before": "7fd036b70d54bf00230251bb7fef74520550e74405965af52b80bb85258dea89",
+  "loop_start_utc": "2026-12-26T20:04:32.446880002Z",
+  "status": "cold",
+  "stop_reason": {
+    "reason": "spend_limit",
+    "at": "2026-12-26T20:10:01.562953Z"
+  },
+  "spend_limit": {
+    "amount_cents": 1,
+    "month_spend_cents": 1,
+    "spend_estimated_at": "2026-12-26T20:10:01.562953Z",
+    "reached": true,
+    "reached_at": "2026-12-26T20:10:01.562953Z"
+  },
+  "raised_readback": {
+    "amount_cents": 4,
+    "month_spend_cents": 1,
+    "reached": false
+  },
+  "marker_sha256_after": "7fd036b70d54bf00230251bb7fef74520550e74405965af52b80bb85258dea89",
+  "deleted": true,
+  "sprites_after_deletion": 0,
+  "house": {
+    "name": "tallow-house",
+    "backend": "sprites_2",
+    "created_at": "2026-12-26T20:11:16.340950Z",
+    "initial_status": "cold",
+    "url_auth": "sprite",
+    "readback": {
+      "amount_cents": 100,
+      "month_spend_cents": null,
+      "reached": false
+    }
+  }
+}

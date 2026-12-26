@@ -1,0 +1,645 @@
+{
+  "jobs": [
+    {
+      "index": 0,
+      "type": "sleep-short",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.0000016170916334635485,
+      "remaining": false,
+      "samples": 18,
+      "usage": {
+        "cpuSeconds": 0.005249,
+        "memoryByteSeconds": 256888840.25000116,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 159744,
+        "after": 106496,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 1,
+      "type": "sleep-long",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.0000046369200907118095,
+      "remaining": false,
+      "samples": 51,
+      "usage": {
+        "cpuSeconds": 0.0046029999999999995,
+        "memoryByteSeconds": 755003283.5000007,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 155648,
+        "after": 102400,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 2,
+      "type": "cpu-1",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.000012546146776041657,
+      "remaining": false,
+      "samples": 19,
+      "usage": {
+        "cpuSeconds": 1.024713,
+        "memoryByteSeconds": 261242417.9999984,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 172032,
+        "after": 98304,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 3,
+      "type": "cpu-2",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.00002469773612304687,
+      "remaining": false,
+      "samples": 35,
+      "usage": {
+        "cpuSeconds": 2.0197080000000005,
+        "memoryByteSeconds": 509855636.24999833,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 172032,
+        "after": 98304,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 4,
+      "type": "cpu-3",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.00003690774310568576,
+      "remaining": false,
+      "samples": 52,
+      "usage": {
+        "cpuSeconds": 3.0191500000000002,
+        "memoryByteSeconds": 760256008.2499998,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 167936,
+        "after": 98304,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 5,
+      "type": "memory-32",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.0000037002474550781126,
+      "remaining": false,
+      "samples": 36,
+      "usage": {
+        "cpuSeconds": 0.051788,
+        "memoryByteSeconds": 517808129.749998,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 237568,
+        "after": 159744,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 6,
+      "type": "memory-128",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.000004935045373914918,
+      "remaining": false,
+      "samples": 37,
+      "usage": {
+        "cpuSeconds": 0.152554,
+        "memoryByteSeconds": 543672427.249998,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 421888,
+        "after": 352256,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 7,
+      "type": "disk-1",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.000005135888092439883,
+      "remaining": false,
+      "samples": 2,
+      "usage": {
+        "cpuSeconds": 0.008936,
+        "memoryByteSeconds": 6635128.250000122,
+        "hotByteSeconds": 27829.74495948851,
+        "requests": 1
+      },
+      "cache": {
+        "before": 1273856,
+        "after": 147456,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 8,
+      "type": "disk-8",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.000005189067575586767,
+      "remaining": false,
+      "samples": 2,
+      "usage": {
+        "cpuSeconds": 0.012832,
+        "memoryByteSeconds": 8522485.499998566,
+        "hotByteSeconds": 285967.1601806879,
+        "requests": 1
+      },
+      "cache": {
+        "before": 8822784,
+        "after": 151552,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 9,
+      "type": "clip",
+      "state": "done",
+      "price": 0.0005,
+      "cost": 0.0000059596723774765585,
+      "remaining": false,
+      "samples": 3,
+      "usage": {
+        "cpuSeconds": 0.079316,
+        "memoryByteSeconds": 18338444.24999853,
+        "hotByteSeconds": 1715.0736506861867,
+        "requests": 1
+      },
+      "cache": {
+        "before": 651264,
+        "after": 602112,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 10,
+      "type": "single",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009587510606315096,
+      "remaining": false,
+      "samples": 131,
+      "usage": {
+        "cpuSeconds": 7.848019999999994,
+        "memoryByteSeconds": 1965787969.2499983,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 114688,
+        "after": 65536,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 11,
+      "type": "several",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009193440809917533,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.022495,
+        "memoryByteSeconds": 1010185675.7499983,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 241664,
+        "after": 192512,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 12,
+      "type": "memory",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009587510539233434,
+      "remaining": false,
+      "samples": 126,
+      "usage": {
+        "cpuSeconds": 7.548275999999994,
+        "memoryByteSeconds": 2493337298.852749,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 823296,
+        "after": 753664,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 13,
+      "type": "detached",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009179962055468752,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.009201000000001,
+        "memoryByteSeconds": 1011400937.0000011,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 172032,
+        "after": 106496,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 14,
+      "type": "single",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009581315779947913,
+      "remaining": false,
+      "samples": 131,
+      "usage": {
+        "cpuSeconds": 7.842886999999995,
+        "memoryByteSeconds": 1964627135.0000017,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 106496,
+        "after": 57344,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 15,
+      "type": "several",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.000091701610827908,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 7.9999460000000004,
+        "memoryByteSeconds": 1011560136.250001,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 204800,
+        "after": 155648,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 16,
+      "type": "memory",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009581452288650356,
+      "remaining": false,
+      "samples": 126,
+      "usage": {
+        "cpuSeconds": 7.5458569999999945,
+        "memoryByteSeconds": 2487624589.3217382,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 823296,
+        "after": 753664,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 17,
+      "type": "detached",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009170238692100696,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.000549000000001,
+        "memoryByteSeconds": 1010626579.0000001,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 176128,
+        "after": 110592,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 18,
+      "type": "single",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009585367381618921,
+      "remaining": false,
+      "samples": 131,
+      "usage": {
+        "cpuSeconds": 7.846079999999996,
+        "memoryByteSeconds": 1965675233.750002,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 110592,
+        "after": 61440,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 19,
+      "type": "several",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009188012168641491,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.017256,
+        "memoryByteSeconds": 1010472323.249999,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 237568,
+        "after": 188416,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 20,
+      "type": "memory",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009575553668143556,
+      "remaining": false,
+      "samples": 126,
+      "usage": {
+        "cpuSeconds": 7.539557000000002,
+        "memoryByteSeconds": 2489005145.287678,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 823296,
+        "after": 753664,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 21,
+      "type": "detached",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009183571686892367,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.012550000000005,
+        "memoryByteSeconds": 1011447119.0000031,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 180224,
+        "after": 114688,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 22,
+      "type": "single",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009574758930533851,
+      "remaining": false,
+      "samples": 131,
+      "usage": {
+        "cpuSeconds": 7.835713,
+        "memoryByteSeconds": 1966462674.249996,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 114688,
+        "after": 65536,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 23,
+      "type": "several",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009194360034635416,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.023361,
+        "memoryByteSeconds": 1010174296.999999,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 196608,
+        "after": 147456,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 24,
+      "type": "memory",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009494163195347024,
+      "remaining": false,
+      "samples": 125,
+      "usage": {
+        "cpuSeconds": 7.477721999999995,
+        "memoryByteSeconds": 2463889281.485398,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 819200,
+        "after": 749568,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 25,
+      "type": "detached",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009168611931901038,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 7.998851999999998,
+        "memoryByteSeconds": 1010936116.4999983,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 184320,
+        "after": 118784,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 26,
+      "type": "single",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009563172850759536,
+      "remaining": false,
+      "samples": 131,
+      "usage": {
+        "cpuSeconds": 7.827812999999988,
+        "memoryByteSeconds": 1961299297.2500012,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 114688,
+        "after": 65536,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 27,
+      "type": "several",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.0000919707401773004,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.026397000000003,
+        "memoryByteSeconds": 1009297377.7500019,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 204800,
+        "after": 155648,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 28,
+      "type": "memory",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009565713212138227,
+      "remaining": false,
+      "samples": 128,
+      "usage": {
+        "cpuSeconds": 7.517742999999995,
+        "memoryByteSeconds": 2511203206.2617774,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 827392,
+        "after": 757760,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    },
+    {
+      "index": 29,
+      "type": "detached",
+      "state": "stopped",
+      "price": 0.0001,
+      "cost": 0.00009193311919835072,
+      "remaining": false,
+      "samples": 68,
+      "usage": {
+        "cpuSeconds": 8.020622000000003,
+        "memoryByteSeconds": 1013270039.5000002,
+        "hotByteSeconds": 0,
+        "requests": 0
+      },
+      "cache": {
+        "before": 180224,
+        "after": 114688,
+        "complete": false,
+        "error": "EAGAIN"
+      }
+    }
+  ],
+  "start": "2026-12-26T20:13:04.824Z",
+  "end": "2026-12-26T20:15:17.137Z",
+  "total": {
+    "cpuSeconds": 164.09137500000003,
+    "memoryByteSeconds": 62957611219.6431,
+    "hotByteSeconds": 40569918500.77365,
+    "requests": 135
+  },
+  "factor": 1,
+  "requestsEstimated": true,
+  "diskEstimated": true
+}

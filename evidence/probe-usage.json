@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-26T20:04:00.000Z",
+  "usage": [
+    {
+      "start": "2026-12-26T20:04:00.000Z",
+      "end": "2026-12-26T20:10:01.563Z",
+      "sprite_ref": "default/tallow-limit-check-1226",
+      "last_recorded_at": "2026-12-26T20:10:01.401Z",
+      "cpu_time_sec": 657.022188318,
+      "reserved_memory_byte_sec": 112110375493.632,
+      "hot_storage_byte_sec": 87357235.741,
+      "storage_byte_sec": 96590426.622,
+      "suspend_storage_byte_sec": null,
+      "storage_request_attempts": 606,
+      "storage_read_requests": 3,
+      "storage_write_requests": 603,
+      "storage_delete_requests": 0,
+      "network_ingress_bytes": 0,
+      "network_egress_bytes": 8350,
+      "storage_ingress_bytes": 1023819,
+      "storage_egress_bytes": 348983
+    }
+  ],
+  "end": "2026-12-26T20:10:01.563Z",
+  "partial": true,
+  "interval": null
+}

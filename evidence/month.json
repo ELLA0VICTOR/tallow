@@ -1,0 +1,60 @@
+{
+  "startInventory": {
+    "organizations": 1,
+    "apps": [],
+    "machines": [],
+    "volumes": [],
+    "sprites": [],
+    "usage_cents": 0,
+    "bill_cents": 0
+  },
+  "endInventory": {
+    "apps": [],
+    "machines": [],
+    "volumes": [],
+    "sprites": [
+      {
+        "name": "tallow-house",
+        "status": "cold",
+        "url_auth": "sprite",
+        "spend_limit": {
+          "amount_cents": 100,
+          "month_spend_cents": 1,
+          "spend_estimated_at": "2026-12-26T20:35:01.568769Z",
+          "reached": false
+        }
+      }
+    ],
+    "plan": "Free Plan",
+    "alert_cents": 100,
+    "reported_usage_cents": 0,
+    "bill_cents": 0
+  },
+  "usage": {
+    "start": "2026-12-01T00:00:00.000Z",
+    "usage": [
+      {
+        "start": "2026-12-01T00:00:00.000Z",
+        "end": "2026-12-26T20:33:00.000Z",
+        "last_recorded_at": "2026-12-26T20:29:29.000Z",
+        "cpu_time_sec": 972.6324259999996,
+        "reserved_memory_byte_sec": 318450749440,
+        "hot_storage_byte_sec": 24127120761,
+        "storage_byte_sec": 220535390400,
+        "suspend_storage_byte_sec": null,
+        "image_storage_byte_sec": 0,
+        "storage_request_attempts": 2144,
+        "storage_read_requests": 435,
+        "storage_write_requests": 1702,
+        "storage_delete_requests": 7,
+        "network_ingress_bytes": 99708148,
+        "network_egress_bytes": 110628,
+        "storage_ingress_bytes": 279100827,
+        "storage_egress_bytes": 144086518
+      }
+    ],
+    "end": "2026-12-26T20:33:00.000Z",
+    "partial": true,
+    "interval": null
+  }
+}

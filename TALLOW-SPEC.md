@@ -1,0 +1,283 @@
+# Tallow: full build spec for Codex
+
+Entry for Fly.io Hack-mas 2026. This file is the only source of truth. Facts marked CHECK were read in documentation, not tried: test them before building on them.
+
+## 1. What it is
+
+**One line:** Tallow is a prepaid assistant. Give it your to-do list at night, it prices every job, does the work on its own computer, and cannot spend more than one dollar in its whole life.
+
+**The story a judge should repeat:** "I gave an AI one dollar and a to-do list. By morning the list was done, with a receipt."
+
+**Why it is needed.** AI agents are postpaid: you give work and see the bill later. A person on Fly.io's forum reported a Sprites bill of over 200 dollars, mostly for memory. Tallow is prepaid: price first, hard ceiling per job, hard ceiling for life.
+
+**Why not just ChatGPT or Codex?** They can do several of these jobs one at a time. Tallow takes the whole list, tells the price of each job before starting, stops at that price, and hands back finished files with a check that plain code ran. Say this on the page. Never claim they cannot do these jobs.
+
+**What the dollar covers, said openly on the page, in the README and in the post:** "Tallow's dollar pays for its computer: processor, memory and disk on Fly.io. It is one dollar set aside from Victor's free five-dollar monthly allowance. The AI thinking for Victor's jobs runs on his own ChatGPT plan and is not counted. Visitors' jobs use a free AI model." Never call it Fly.io's welcome credit.
+
+## 2. Rules that are never broken
+
+1. **The card is never charged.** The Fly.io account is on the Free plan with a card. Free use is 5 dollars a month. Past that the account moves to the paid plan and the WHOLE month is billed from the first cent. So the total of everything on the account stays far below 5 dollars.
+2. **No Sprite does any work before its Fly.io spend limit is set and read back.** Limits in section 4.
+3. Create nothing else on Fly.io: no Machines, volumes, Postgres, extra Sprites or paid add-ons. Never change the plan, buy credit, or touch the card.
+4. No secret on a Sprite, in the repo, in logs or on the page. Keys live in Sprites connectors or in Vercel settings. Never print them.
+5. Visitors never reach Victor's ChatGPT plan, Box, GitHub, Pinecone or files. OpenAI's terms do not let an account be made available to other people.
+6. Plain code decides every price, limit, start and stop. The AI never does.
+7. Never write Victor's email address, billing details or card digits anywhere.
+8. Every number shown is measured. Anything estimated or made up says so next to it.
+9. Sign-ins, accepting terms, new accounts, connector approvals, the public post and the entry form are Victor's. Stop and ask at each. Making the GitHub repo public also needs his yes.
+10. Tallow is a candle, not a person. It "burns low" and "goes out". No jokes about suicide, begging or pain.
+
+## 3. The parts
+
+```
+visitor / Victor
+      |
+   the door        Vercel (free plan): page, prices, queue, rate limits, saved results
+      |
+      +-- tallow-porch   Sprite: visitors' small jobs. Connector: OpenRouter only
+      +-- tallow-house   Sprite: Victor's jobs. Connectors: Codex, GitHub, Box, Deepgram, Pinecone
+```
+
+- **The door** is Next.js (App Router, TypeScript) on Vercel. It holds the public link, so the page still works when Tallow is asleep or has gone out. Storage: Upstash Redis from the Vercel Marketplace (state, counters, queue) and Vercel Blob (finished files), both on their free plans.
+- **tallow-porch** and **tallow-house** are two separate Sprites 2 computers. A connector is granted to a Sprite, not to a program, so separation has to be by Sprite. If a visitor breaks the porch, there is nothing of Victor's on it.
+- Sprite code: Node 22 + TypeScript, SQLite through `node:sqlite` or better-sqlite3. Python 3 allowed for documents and spreadsheets. ffmpeg on the house.
+- Neither Sprite has a public URL that anyone can wake. The door calls the porch with a scoped Fly token that may only use the porch's service (CHECK `services` and `service.proxy` in the scoped tokens docs). If that cannot be made to work, use a public porch URL that rejects unsigned requests, and rely on the porch's own Fly limit.
+- The Sprites send state and results out to the door through a custom API connector named `door`, so the write key is never on the Sprite. House and porch have different keys, and the porch's key can write only visitor results.
+
+## 4. Money
+
+### 4.1 Limits set on Fly.io
+
+A Sprite spend limit is per calendar month in UTC, at list price before credits. Fly.io checks it about every 5 minutes, so a Sprite can go a few cents past. At the limit the Sprite cold stops: programs end, files stay, and it starts again only if an admin raises the limit or a new month begins. Cold storage and outgoing traffic are not counted in it.
+
+| When | tallow-house | tallow-porch | Total |
+|---|---|---|---|
+| Rehearsal, until Dec 31 | 100 cents | 50 cents | 1.50 dollars |
+| Real life, from Jan 1 00:00 UTC (01:00 Lagos) | 70 cents | 25 cents | 95 cents |
+
+- The monthly reset is used on purpose. Rehearsal spending belongs to December. The counter returns to zero on Jan 1, which is when Tallow's real dollar starts. One dollar, one month, no reset until Feb 1.
+- Set the January numbers on Dec 31 between 23:00 and 23:50 UTC (midnight to 00:50 Lagos on Jan 1), read them back and keep the output. If a rehearsal Sprite is already over the new number it simply stops until the month turns.
+- Commands (flyctl 0.5.34 or later): `fly sprites spend-limit set NAME 0.70`, `fly sprites spend-limit NAME`.
+- Limits work on Sprites 2 only. If the account is still on Sprites 1, find where an admin switches it on and give Victor that one click. If it cannot be switched on, STOP: without the limit this project does not run.
+- The $1 spend alert already on the account only sends email. It stops nothing. Leave it.
+
+### 4.2 Tallow's own limit
+
+- Life starts at 100.00 cents. Tallow's own code stops accepting jobs when 10 cents are left. Those last 10 cents cover counting delay, cold storage, a last diary page and the goodbye.
+- Code ceilings: house 65 cents, porch 24 cents. Both sit under the Fly.io limits, so normally the code stops first and Fly.io is the wall behind it.
+- What the page shows as life left = 100 minus the larger of (own meter, Fly.io's count), summed over both Sprites.
+- When life ends, write `out` to state on the door, stop calling the Sprites and delete their automations, so nothing wakes them on Feb 1.
+
+### 4.3 The meter (own count, live)
+
+A Fly.io staff answer says memory is billed from the cgroup's `memory.current`, sampled about every 15 seconds, file cache included, in GB of 10^9, with a floor of 0.25 GB. CPU is billed on CPU time used.
+
+```
+cost_dollars = cpu_seconds * 0.0385/3600
+             + sum over time of max(memory_current_bytes/1e9, 0.25) * 0.021875/3600
+             + hot disk (0.000683 per GiB hour) + storage requests (about 200,000 per dollar)
+```
+
+- Read `/sys/fs/cgroup/cpu.stat` (usage_usec) and `/sys/fs/cgroup/memory.current` once a second while awake. Do not use `free` or /proc/meminfo.
+- Write the running total to SQLite every 5 seconds and at each job edge, not every second, because storage requests are billed.
+- After a heavy job, release file cache if the kernel allows it (`memory.reclaim`), since held cache costs money. Measure whether it helps.
+- Multiply by a correction factor learned from Fly.io's own count (4.4). Start at 1.0, never go below 1.0.
+
+### 4.4 Fly.io's count (the independent one)
+
+- The door, not the Sprites, calls `GET https://api.sprites.dev/v1/usage/{sprite}?start=...` with a token that has only `usage.read` (CHECK). It returns CPU seconds and memory byte-seconds and lags about five minutes. Turn them into dollars with the same prices. Cache for 5 minutes.
+- Show both numbers with their times: "Tallow's count, now" and "Fly.io's count, 6 minutes ago".
+- `fly sprites spend-limit NAME` also gives the month's spend in whole cents. Use it in the first test and for the final screenshot.
+
+### 4.5 Price before work
+
+- `price(jobType, features)` is plain code. Features are counted, not guessed: pages, file size, minutes of sound, number of files, repo size.
+- Take past runs of that type, use the 90th percentile cost per unit plus the fixed part, add 30 percent, round up to 0.01 cent. With fewer than 5 past runs, use the starting table and label it "first guess".
+- **The price is a ceiling.** Before starting, reserve the full price in one SQLite transaction (`BEGIN IMMEDIATE`). Refuse if spent + reserved + price is over the limit. At the end, record the real cost and give back the rest.
+- If a job reaches its price it is stopped. Tallow hands over whatever is finished and says plainly what is missing. It may quote the rest as a new job. It never continues by itself.
+- Show the price in cents and as a share of life: "0.40 cents. That is 0.4% of me."
+- "Not worth it" is allowed: if a much cheaper way exists (a smaller file, fewer pages, something it already read), plain code offers it with its price.
+
+### 4.6 Stopping a job
+
+One job at a time per Sprite. Each job runs as an unprivileged user `worker` in its own cgroup.
+
+```
+every 50 to 100 ms while a job runs:
+  cost  = measured cost of this job so far
+  rate  = max(rate * 0.8, change in cost / change in time)
+  if cost + rate * 0.4 seconds >= price: kill everything the job owns, wait, record "stopped at the price"
+```
+
+The early margin matters. In a local prototype a fixed 97 percent cut-off went over the price in 6 of 40 runs. With the rate margin, 60 of 60 runaway programs stopped under it.
+
+**Killing the process group is not enough.** In the prototype a program that started its own session escaped and kept running, unpaid. Kill by cgroup (`cgroup.kill`) or kill every process owned by `worker`, repeat until none is left, and do it after jobs that end normally too. Measure by the same boundary, and do not count dead leftovers of earlier jobs. Minimum price 0.01 cent. On restart, any job still marked open is charged its full price and marked "lost in a power cut", so a crash can never give money back.
+
+## 5. The jobs
+
+Five jobs that finish every time beat twenty that mostly do. Each ends in a file or a link Victor can open. Each has a check in plain code. A failed check is shown as failed.
+
+### 5.1 Fix a bug and prove it (GitHub, Codex)
+- **In:** a repo of Victor's and an issue number or one sentence.
+- **Does:** clones, writes a test that shows the bug, fixes the code, runs the whole test suite, opens a DRAFT pull request.
+- **Check:** the new test fails on the old code and passes on the new code, and no test that passed before fails now. Both outputs go in the pull request.
+- **Limits:** only repos on a list Victor writes. Never merges. Never pushes to main. If the bug cannot be shown, it stops and says so.
+
+### 5.2 Turn a recording into clips ready to post (Deepgram, Codex, ffmpeg)
+- **In:** a video or sound file from Box, up to 50 MiB because of the connector's upload cap; larger files are shrunk first or refused with the reason.
+- **Does:** Deepgram returns words with times, Codex picks up to three moments, ffmpeg cuts upright clips with captions burned in.
+- **Out:** up to three MP4 files, 20 to 45 seconds, 720 by 1280, plus the full transcript.
+- **Check:** each clip starts and ends at a sentence edge, every caption word is in the transcript for that time, length and size are right, sound is present.
+
+### 5.3 Sort a pile of paperwork (Box, Codex)
+- **In:** a Box folder of receipts, invoices (PDF or photo) and optionally a bank list.
+- **Does:** reads each one, renames copies as date, name, amount, files them in a new folder, builds one Excel workbook.
+- **Check:** each row links to its file; each amount is found twice, once by the AI and once by OCR or PDF text, or it is marked "please check"; totals add up; anything in one list and not the other is named, including doubles.
+- **Limits:** originals are never changed or removed. This is sorting, not tax advice.
+
+### 5.4 Read something long and brief him (Pinecone, Codex)
+- **In:** a PDF up to 300 pages, or a link.
+- **Out:** a two-page PDF: what it says, what he must do, by when, with a quote and page number under every point.
+- **Check:** plain code looks for every quote on the page it names. A quote that is not there word for word is deleted with its point. A point with no quote is not printed.
+- **Pinecone's real work:** Tallow stores what it has read. A later question about the same document searches memory first and gets a smaller price. The receipt shows the price with and without that memory.
+
+### 5.5 Keep watch and act (Sprites automations, Box)
+- **In:** a page, how often to look, and one of the four jobs above to do when it changes.
+- **Does:** a Sprites automation wakes it, compares the readable text, goes back to sleep. On a real change it saves before and after to Box and starts the follow-up job at the price agreed.
+- **Demo use:** it watches the Hack-mas page for the day's new partner challenge.
+- **Check:** a changed clock, advert or counter on the page does not count as a change. Test with 20 harmless and 10 real changes.
+- **Limits:** at most 4 looks a day per page, 2 pages.
+
+### 5.6 Anything else
+- Victor types any job. Tallow picks a small, medium or large ceiling by plain rules, shows it, then tries on its real computer with Codex.
+- It must end one of three ways: "Done, here is the file", "Partly done, here is what is missing", or "I can't do that, and here is why". No fourth.
+- Refused before pricing: anything that pays, sends messages, posts publicly, logs in as someone, or touches accounts that are not connected.
+
+### 5.7 The night list
+Victor writes several jobs on one screen. Tallow prices each one, shows the total, and he presses one button to agree. It runs them in order, sleeps in between and leaves a morning receipt: job, price, real cost, check result, link to the file. A job that fails does not stop the others.
+
+### 5.8 Starting prices (measured in a local prototype at Fly.io's prices; not on Fly.io)
+
+| Piece of work | Local cost |
+|---|---|
+| One 30-second captioned upright clip | 0.020 cents |
+| Take the sound out of a 108-second video | 0.001 cents |
+| Install a small web project and its test tool | 0.014 cents |
+| 40 seconds awake at 0.5 GB, doing nothing | 0.012 cents |
+
+Waiting for the AI is likely to be the largest part of every job, because memory is billed while it waits. Keep memory low while waiting. Starting ceilings until there are real runs: watch look 0.05 cents, brief 0.6, clips 0.8, paperwork 1.0, bug fix 2.0, open job 0.5, 1.5 or 4.0.
+
+## 6. What visitors can do, with no sign-in
+
+Four things, all on the porch, all small, each costing it a little life:
+
+1. **Read this page for me.** Paste a public link. Gets a short brief in which every quote was checked by code.
+2. **Clean this file.** A CSV up to 1 MB. Gets a clean CSV and a list of every change. The AI only names what each column is; plain code makes the changes, and row count and column totals must survive.
+3. **Try to make me overspend.** One button. It starts a built-in runaway program with a 0.02 cent price. The visitor watches the count climb and the program being stopped at the price. This is the live moment of the demo. It is always our program, never the visitor's code.
+4. **Ask my price.** Type any job. Get a price and yes, no or "only for Victor". No work is done.
+
+**So nobody can drain or abuse it**
+- Daily visitor allowance = what is left of the porch's 24 cents divided by the days left until Jan 9. When it is used up, the page shows finished jobs and says when the porch opens again. Pricing still works, because the door does it.
+- Each visitor: 3 jobs a day (cookie plus a salted hash of the IP address, kept 24 hours). Whole porch: 40 jobs a day, 1 running, 5 waiting. All of this is checked at the door before the porch is woken.
+- "Read this page": http and https only, public addresses only. Check the address after DNS and after every redirect. Block private, local, link-local and metadata ranges and fly.io internal names. 5 MB and 10 seconds at most. No browser and no scripts.
+- Text from a page or file is data. It is put in a marked block, the model has no tools, and its answer must fit a fixed JSON shape. Hidden orders inside it change nothing, because the model can only fill in that shape.
+- Results are visible only at the visitor's own unguessable link and deleted after 24 hours. Nothing a visitor types appears on the public page.
+- "Please don't paste private things. The free AI model may keep what it reads." shown next to the box, not in small print.
+
+**Free model:** OpenRouter's `:free` models through the first-party connector. Limits read on Dec 26: 20 a minute, 50 a day without buying credit. Never buy credit. When the day's free calls are gone, job 3 and job 4 still work and jobs 1 and 2 say "back tomorrow". Send at most one model call per visitor job.
+
+## 7. Victor's side
+
+- One private page at `/house`: the to-do box, prices, agree button, results, stop button. Sign-in is a long random key he opens once, stored as a secure cookie; the door keeps only its hash. WorkOS sign-in may replace it at the end if everything else is finished and Victor agrees to open that account.
+- He picks which finished jobs are shown publicly. Nothing of his is public until he presses "show this one".
+- Connector access: turn off "allow all sprites" on every connector. House connectors match only `tallow-house`; OpenRouter only `tallow-porch`.
+- On the house, `worker` cannot reach the connector gateway. A small broker owned by another user makes the connector calls it needs, one named action at a time (`openDraftPR`, `boxUpload`, `transcribe`, `remember`, `recall`), so code inside a repo cannot use his accounts.
+
+**AI for his jobs, tried in this order, first one that works from our code (CHECK all):**
+1. The Codex connector on his ChatGPT plan. Fly.io says availability varies by account. Run the example from the connector's own page.
+2. The Codex program already on the Sprite, signed in by Victor with a device code. This leaves a sign-in on the house, so write that in the README, and remove it when Tallow goes out.
+3. OpenRouter free models, with a smaller job list. Tell Victor before choosing this.
+
+## 8. The page
+
+**Layout, one screen first:** the candle on one side; on the other the line "I have 83.41 cents left. What do you need done?" and one box. Below: last night's receipt, the four visitor jobs, the diary, what the dollar covers.
+
+**The candle is the meter.** A plain drawn candle (SVG, flat shapes) whose height is the exact share of life left. The flame moves only while a Sprite is awake. When it is out, a thin line of smoke and the final receipt stay.
+
+**Victor's design rules**
+- Pure black background, IBM Plex Mono for numbers, IBM Plex Sans for text. Hairlines between sections. Moderate headline size and weight.
+- No gradients, no glow, no pill badges, no example chips, no green-dot version pills, no heartbeat icons, no emoji, no glass effect. Lucide icons or drawn marks only.
+- Motion under 400 ms, spring feel, respects reduced motion. The working screens stay calm.
+- Works at 360 pixels wide, by keyboard and with a screen reader. The candle has a text value.
+
+**Its voice.** Short, dry, polite, careful with money, never whiny. Examples: "Three clips, 0.8 cents. I'd skip the third, it's mostly you saying um." "I read this on Tuesday, so it's half price." One diary entry a day, under 60 words, made only from things that are in its log. Deepgram reads the entry aloud once and the file is saved, so replays cost nothing.
+
+**After it goes out** the page keeps: total jobs, real cost of each, the diary, the files Victor chose to show, Fly.io's final count.
+
+## 9. Data
+
+```
+job(id, owner 'victor'|'visitor', type, title, price, reserved_at, started_at, ended_at,
+    cost, state 'quoted'|'agreed'|'running'|'done'|'partly'|'failed'|'stopped'|'lost'|'refused',
+    check_json, result_url, public 0|1)
+meter(ts, cpu_seconds, mem_gb_seconds, disk, requests, dollars)
+flycount(ts, sprite, cpu_seconds, mem_byte_seconds, dollars, covers_until)
+diary(day, text, sound_url, source_job_ids)
+memory(doc_id, title, pages, pinecone_namespace, read_at)
+watch(id, url, every, last_hash, last_look, follow_up_json, price)
+```
+
+SQLite on each Sprite is the truth. The door keeps a copy that is replaced only by a newer sequence number. Receipts are one line of JSON each, appended to a file, each with the hash of the line before.
+
+## 10. Build stages. Do not start one until the one before has passed
+
+**Stage 1. Safety and the first test (rehearsal Sprites).**
+1. flyctl 0.5.34 or later; Victor signs in. List everything on the account and the month's usage. Report anything already there. Remove nothing.
+2. Confirm Sprites 2. Create a throwaway Sprite, set its limit to 1 cent before anything runs, write a file, run a busy loop. Record how long until Fly.io stops it, how far past 1 cent it went, and that after raising the limit by a few cents the file is still there. Then delete that Sprite.
+3. Create `tallow-house` with the 100-cent limit, read it back. Run the meter through ten small jobs (sleep, CPU, memory, disk, one ffmpeg clip). Wait 10 minutes and compare with the usage API.
+4. **Pass:** Fly.io's limit stops a Sprite and keeps its files; own meter and Fly.io's count agree within 10 percent on the total; 20 of 20 runaway programs are stopped at or under their price; account usage under 25 cents. Between 10 and 25 percent apart: apply the correction factor and repeat once. Worse than that, or the limit does not stop the Sprite: STOP and report.
+
+**Stage 2. Connectors.** Victor approves Codex, GitHub, Box, Deepgram, Pinecone, OpenRouter. One real call each from our own code. **Pass:** each returns real data, no key is on the Sprite, and the porch gets refused on every house connector.
+
+**Stage 3. The core.** Prices, reservations, stopping, recovery, receipts. **Pass:** section 11 money tests.
+
+**Stage 4. The jobs,** in this order: clips, bug fix, brief, paperwork, watch, anything else. **Pass for each:** 5 different real inputs in a row, all checks green, every cost at or under its price, plus one input that must be refused or marked failed.
+
+**Stage 5. The door and the porch.** **Pass:** from a phone, signed out, all four visitor jobs work; the abuse tests in section 11 pass; the page loads with both Sprites asleep and with both unreachable.
+
+**Stage 6. Full rehearsal.** Night of Wed Dec 30: Victor's real list, at least five jobs. **Pass:** in the morning every job has a result or an honest failure, the receipt adds up to the meter, and account usage in December is under 2 dollars.
+
+**Stage 7. Real life.**
+- Dec 31, 23:00 to 23:50 UTC: January limits set and read back. Clear rehearsal results, keep past costs so prices stay good, keep the code.
+- Jan 1, 00:05 UTC (01:05 Lagos): life starts at 100.00 cents, Victor's real list runs.
+- Jan 1 morning: Victor picks what to show. Record the demo. Submit the same evening. The form closes Sat Jan 2, 08:59 Lagos.
+- Jan 2 to 9: hands off. It must still be alive while judges look, so the porch allowance is spread to Jan 9 and Victor's own jobs stop when the house has 15 cents left.
+
+## 11. Tests that must exist and pass
+
+- **Money:** 60 runaway programs of four kinds (one busy process, several, growing memory, children that start their own group), none over price, none left running. 300 orders at once never promise more than the limit. Power cut mid-job never lowers the count. Negative, zero, huge and non-number prices refused. Clock moved back or forward changes nothing.
+- **Quotes:** 1,000 true quotes accepted, 1,000 changed or wrong-page quotes refused.
+- **Paperwork:** 300 made-up piles with gaps, strays, doubles and mixed number styles; every one named.
+- **Bug fix:** a fix that breaks another test, and a "test" that passes on the old code, are both rejected.
+- **Abuse:** private addresses, redirects to private addresses, DNS that changes, 50 MB files, zip bombs, CSV formulas starting with = + - @, pages with hidden orders, 200 requests in a minute, unsigned calls to the porch, the porch asking for GitHub.
+- **Page:** 360 pixels, keyboard only, reduced motion, sound off, Sprites asleep, Sprites gone.
+
+Working prototypes of the first three are in `tests/` next to this file: `meter.py`, `t1.py`, `t3.py`. They are a guide. Write your own.
+
+## 12. What to hand in
+
+- **Repo** `ELLA0VICTOR/tallow`, MIT licence, first commit on or after Dec 26. README under 1,200 words, first screen: the one line, the live link, the video, "check it yourself" in four clicks, last night's real receipt. Then what the dollar covers, how the limit works, which connector does what, what failed, limits. No email address, billing screenshot or card digits.
+- **Form answers:** agent name; one or two sentences; connectors used; public repo; public demo link; post link tagging @flydotio; anything else.
+- **Demo, 60 seconds:** 0 to 5 the to-do list and "I gave an AI one dollar". 5 to 20 prices appear, he agrees, night falls. 20 to 40 morning: the clip plays, the pull request, the workbook, the receipt. 40 to 52 the overspend button, stopped at the price. 52 to 60 the candle and the link. Continuous lively voice, captions that match it, no on-screen labels about speed or edits. Only real results from the real run.
+- **Connector list to claim** only if each one did real work in the real run: Codex, GitHub, Box, Deepgram, Pinecone, OpenRouter.
+
+## 13. Not in this version
+
+Phone app, payments, sending email or messages, public posting, visitors' own accounts, live voice calls, more than two Sprites after Stage 1, any second Fly.io account, any paid plan.
+
+## 14. Known weak points, kept in the README
+
+- Fly.io's count is about five minutes late, so for a few minutes the page shows only Tallow's own.
+- The AI's cost is real and is not in the dollar.
+- A project called Tallow already exists: a terminal coding agent by dungle-scrubs, archived in November 2026. Not related.
+- Projects in which an AI must survive on money exist (Automaton, Mortal AI), and spending guards for agents exist. The difference here is one real meter for both price and life, with a normal person's jobs getting done.
