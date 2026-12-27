@@ -1,8 +1,23 @@
-import { delta, live, total, verified, type Parts, type Report } from "./counts.ts"
+import { delta, forecast, total, verified, cap, type Profile, type Parts, type Report } from "./counts.ts"
 import { emptyUsage, type Usage } from "./cost.ts"
 
-export type Run = { start:string, end:string, seconds:number, raw:Usage, live:Parts,
-  jobs:Array<{job:string,from:string,to:string,seconds:number,raw:Usage,live:Parts,price:number,state:string,remaining:boolean}> }
+export type Run = { start:string, end:string, seconds:number, raw:Usage, live:Parts,mb?:number,profile?:Profile,
+  jobs:Array<{job:string,from:string,to:string,seconds:number,raw:Usage,live:Parts,mb?:number,price:number,state:string,remaining:boolean}> }
+export function awakeEstimate(run:Run) {
+  const used=emptyUsage()
+  let seconds=0,mb=0
+  for(const j of run.jobs){
+    seconds+=j.seconds
+    mb+=j.mb??0
+    for(const k of Object.keys(used) as (keyof Usage)[]) used[k]+=j.raw[k]
+  }
+  return forecast(delta(run.raw,used),run.seconds-seconds,Math.max(0,(run.mb??0)-mb),run.profile)
+}
+export function combine(run:Run){
+  const parts=awakeEstimate(run)
+  for(const j of run.jobs) for(const k of Object.keys(parts) as (keyof Parts)[]) parts[k]+=j.live[k]
+  return parts
+}
 export function windows(run:Run) {
   const spans:{start:string,end:string,name:string,index:number}[]=[]
   let next=run.start
@@ -22,7 +37,7 @@ export function windows(run:Run) {
 export function reconcile(run:Run,reports:Report[]) {
   const spans=windows(run)
   for(const row of [run,...run.jobs]) {
-    const expected=live(row.raw,row.seconds)
+    const expected=row===run && run.profile?combine(run):forecast(row.raw,row.seconds,row.mb??0,run.profile)
     for(const k of Object.keys(expected) as (keyof Parts)[])
       if(row.live[k]!==expected[k]) throw Error("Changed live reading")
   }
@@ -34,6 +49,7 @@ export function reconcile(run:Run,reports:Report[]) {
     const cost=verified(reports[i+1],span.start,span.end)
     const job=run.jobs[span.index]
     return {...span,estimated:job?.live,settled:cost,dollars:total(cost),
+      ...(job && total(cost)>job.price?{miscount:total(cap(cost,job.price).over)}:{}),
       adjustment:job?total(job.live)-total(cost):undefined}
   })
   const jobs=lines.filter(l=>l.index>=0)
@@ -41,13 +57,7 @@ export function reconcile(run:Run,reports:Report[]) {
   const sum=jobs.reduce((a,l)=>a+l.dollars,awake)
   const charged=total(run.live)
   const ratio=(charged-measured)/measured
-  const rest=emptyUsage()
-  let seconds=0
-  for(const j of run.jobs) {
-    seconds+=j.seconds
-    for(const k of Object.keys(rest) as (keyof Usage)[]) rest[k]+=j.raw[k]
-  }
-  const liveAwake=total(live(delta(run.raw,rest),run.seconds-seconds))
+  const liveAwake=total(awakeEstimate(run))
   const liveSum=run.jobs.reduce((v,j)=>v+total(j.live),liveAwake)
   if(Math.abs(liveSum-charged)>1e-10) throw Error("Live cost mismatch")
   return {lines,live:run.live,settled,awake,liveAwake,charged,measured,ratio,sum,

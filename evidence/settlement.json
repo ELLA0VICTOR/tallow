@@ -1,0 +1,308 @@
+{
+  "units": "Receipt amounts in USD. Bank balances and menu prices in billionths of a dollar.",
+  "menu": {
+    "menu": [
+      {
+        "id": "night1-0",
+        "kind": "sample",
+        "price": 300000
+      },
+      {
+        "id": "night1-1",
+        "kind": "fail",
+        "price": 300000
+      },
+      {
+        "id": "night1-2",
+        "kind": "sample",
+        "price": 300000
+      },
+      {
+        "id": "night1-3",
+        "kind": "single",
+        "price": 200000
+      },
+      {
+        "id": "night1-4",
+        "kind": "sample",
+        "price": 300000
+      }
+    ],
+    "total": 1400000,
+    "recovery": {
+      "before": {
+        "spent": 0,
+        "held": 0,
+        "remaining": 650000000,
+        "life": 1000000000,
+        "other": 0
+      },
+      "after": {
+        "spent": 0,
+        "held": 0,
+        "remaining": 650000000,
+        "life": 1000000000,
+        "other": 0
+      },
+      "lost": null
+    },
+    "at": "2026-12-27T17:02:03.704Z"
+  },
+  "agreement": {
+    "agreed": 1400000,
+    "accepted": {
+      "spent": 0,
+      "held": 1400000,
+      "remaining": 648600000,
+      "life": 1000000000,
+      "other": 0
+    },
+    "sync": {
+      "synchronous": 2
+    }
+  },
+  "estimated": {
+    "morning": {
+      "offers": 0.0014,
+      "night": [
+        {
+          "id": "night1-0",
+          "state": "done",
+          "ok": true,
+          "price": 0.0003,
+          "estimated": 0.0002164235773035671,
+          "file": "/opt/tallow/work-LsaEWO/job-Wq92Te/result.txt"
+        },
+        {
+          "id": "night1-1",
+          "state": "failed",
+          "ok": false,
+          "price": 0.0003,
+          "estimated": 0.00014434099696873775,
+          "file": null
+        },
+        {
+          "id": "night1-2",
+          "state": "done",
+          "ok": true,
+          "price": 0.0003,
+          "estimated": 0.00021640219941770913,
+          "file": "/opt/tallow/work-LsaEWO/job-Tgs4Ci/result.txt"
+        },
+        {
+          "id": "night1-3",
+          "state": "stopped",
+          "ok": false,
+          "price": 0.0002,
+          "estimated": 0.000194703037506919,
+          "file": null
+        },
+        {
+          "id": "night1-4",
+          "state": "done",
+          "ok": true,
+          "price": 0.0003,
+          "estimated": 0.00021644144102927638,
+          "file": "/opt/tallow/work-LsaEWO/job-IJmzYy/result.txt"
+        }
+      ],
+      "pauses": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "charge": 0.0009883112522262093,
+      "source": "estimated"
+    }
+  },
+  "morning": {
+    "offers": 0.0014,
+    "pauses": [
+      2000,
+      2000,
+      2000,
+      2000
+    ],
+    "night": [
+      {
+        "id": "night1-0",
+        "state": "done",
+        "file": "/opt/tallow/work-LsaEWO/job-Wq92Te/result.txt",
+        "price": 0.0003,
+        "charged": 5.8e-8,
+        "actual": 5.8e-8,
+        "ok": true
+      },
+      {
+        "id": "night1-1",
+        "state": "failed",
+        "file": null,
+        "price": 0.0003,
+        "charged": 6e-8,
+        "actual": 6e-8,
+        "ok": false
+      },
+      {
+        "id": "night1-2",
+        "state": "done",
+        "file": "/opt/tallow/work-LsaEWO/job-Tgs4Ci/result.txt",
+        "price": 0.0003,
+        "charged": 4.3e-8,
+        "actual": 4.3e-8,
+        "ok": true
+      },
+      {
+        "id": "night1-3",
+        "state": "stopped",
+        "file": null,
+        "price": 0.0002,
+        "charged": 0.000074562,
+        "actual": 0.000074562,
+        "ok": false
+      },
+      {
+        "id": "night1-4",
+        "state": "done",
+        "file": "/opt/tallow/work-LsaEWO/job-IJmzYy/result.txt",
+        "price": 0.0003,
+        "charged": 4.88e-7,
+        "actual": 4.88e-7,
+        "ok": true
+      }
+    ],
+    "charged": 0.000075211,
+    "miscount": 0,
+    "awake": 0.00016455649001479277,
+    "measured": 0.00023976524771566294,
+    "difference": 2.2422991298204787e-9,
+    "source": "from Fly.io's count"
+  },
+  "batches": [
+    {
+      "settled": "night1",
+      "before": {
+        "spent": 53037571,
+        "held": 0,
+        "remaining": 596962429,
+        "life": 946962429,
+        "other": 0
+      },
+      "after": {
+        "spent": 51751294,
+        "held": 0,
+        "remaining": 598248706,
+        "life": 948248706,
+        "other": 0
+      },
+      "book": {
+        "lines": 271,
+        "head": "4d413e115fa580e7ecec3c18560ea8468cb3dc4fbd168da3054168d429e512fa"
+      },
+      "charged": 0.000075211,
+      "miscount": 0,
+      "awake": 0.00016455649001479277,
+      "difference": 2.2422991298204787e-9
+    },
+    {
+      "settled": "small1",
+      "before": {
+        "spent": 51751294,
+        "held": 0,
+        "remaining": 598248706,
+        "life": 948248706,
+        "other": 0
+      },
+      "after": {
+        "spent": 44230407,
+        "held": 0,
+        "remaining": 605769593,
+        "life": 955769593,
+        "other": 0
+      },
+      "book": {
+        "lines": 385,
+        "head": "5c90869fe296988fec06f041cee05a0108c2bdbb074eb29837d1ba2ea3cec683"
+      },
+      "charged": 0.003786584,
+      "miscount": 0,
+      "awake": 0.0004375607118234532,
+      "difference": 2.4793251350400947e-8
+    },
+    {
+      "settled": "large1",
+      "before": {
+        "spent": 44230407,
+        "held": 0,
+        "remaining": 605769593,
+        "life": 955769593,
+        "other": 0
+      },
+      "after": {
+        "spent": 41980319,
+        "held": 0,
+        "remaining": 608019681,
+        "life": 958019681,
+        "other": 0
+      },
+      "book": {
+        "lines": 394,
+        "head": "cd97088ae49946f6f4947da5feffd0f58259a86d10e6c20bd6ab297229b7e9b4"
+      },
+      "charged": 0.009845661,
+      "miscount": 0,
+      "awake": 0.00005471090578324566,
+      "difference": 1.964787214869812e-9
+    },
+    {
+      "settled": "small2",
+      "before": {
+        "spent": 41980319,
+        "held": 0,
+        "remaining": 608019681,
+        "life": 958019681,
+        "other": 0
+      },
+      "after": {
+        "spent": 33902899,
+        "held": 0,
+        "remaining": 616097101,
+        "life": 966097101,
+        "other": 0
+      },
+      "book": {
+        "lines": 507,
+        "head": "c953e9390e676b715baeec764b1091212d55d03b95abf92c45fd69f4c07bde57"
+      },
+      "charged": 0.000742007,
+      "miscount": 0,
+      "awake": 0.0004952832886543328,
+      "difference": 2.8860156974950743e-8
+    },
+    {
+      "settled": "large2",
+      "before": {
+        "spent": 33902899,
+        "held": 0,
+        "remaining": 616097101,
+        "life": 966097101,
+        "other": 0
+      },
+      "after": {
+        "spent": 31578266,
+        "held": 0,
+        "remaining": 618421734,
+        "life": 968421734,
+        "other": 0
+      },
+      "book": {
+        "lines": 516,
+        "head": "8cfe0cf1afd6deb7b4b24f26e6014f0b19fb81e4576b8d8f0fcdcf56eec33032"
+      },
+      "charged": 0.009781713,
+      "miscount": 0,
+      "awake": 0.00004936571361282282,
+      "difference": 2.213590375235719e-9
+    }
+  ]
+}

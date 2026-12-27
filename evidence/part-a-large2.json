@@ -1,0 +1,156 @@
+{
+  "start": "2026-12-27T17:17:13.230Z",
+  "end": "2026-12-27T17:25:51.289Z",
+  "raw": {
+    "cpuSeconds": 723.5644110000032,
+    "memoryByteSeconds": 167490986831.0305,
+    "hotByteSeconds": 242490107392.28098,
+    "requests": 10
+  },
+  "seconds": 518.0602550330001,
+  "mb": 1.5360000000000014,
+  "profile": {
+    "event": 12.015333333333333,
+    "second": 0.7798816427058131,
+    "mb": 46.73211585541583,
+    "cpu": 1.012,
+    "memory": 210000000,
+    "margin": 0
+  },
+  "live": {
+    "cpu": 0.0078309768281617,
+    "memory": 0.0016788068426351766,
+    "disk": 0.000042846204751514696,
+    "storage": 0.0025617318396870792
+  },
+  "gaps": [
+    "large2-gap-0",
+    "large2-gap-1",
+    "large2-gap-2",
+    "large2-gap-3",
+    "large2-gap-4"
+  ],
+  "clean": true,
+  "workers": 0,
+  "bank": {
+    "spent": 53037571,
+    "held": 0,
+    "remaining": 596962429,
+    "life": 946962429,
+    "other": 0
+  },
+  "book": {
+    "lines": 260,
+    "head": "057d0eb8e33f4462f6479ac0067be41c6654516f34621576556079a2447d812d"
+  },
+  "jobs": [
+    {
+      "job": "large2-0",
+      "from": "2026-12-27T17:17:13.458Z",
+      "to": "2026-12-27T17:19:55.371Z",
+      "state": "stopped",
+      "remaining": false,
+      "price": 0.003,
+      "raw": {
+        "cpuSeconds": 163.53021900000005,
+        "memoryByteSeconds": 40478263429.99993,
+        "hotByteSeconds": 75776733328.18065,
+        "requests": 2
+      },
+      "seconds": 161.91305372,
+      "mb": 0.7127040000000022,
+      "live": {
+        "cpu": 0.0017698512201883337,
+        "memory": 0.00045256947307152726,
+        "disk": 0.00001338918715693351,
+        "storage": 0.0007576381098640089
+      },
+      "kind": "single",
+      "samples": 2671,
+      "stopCost": 0.002993426190768392,
+      "liveCost": 0.0029934479902808033,
+      "within": true
+    },
+    {
+      "job": "large2-1",
+      "from": "2026-12-27T17:19:55.598Z",
+      "to": "2026-12-27T17:21:38.128Z",
+      "state": "stopped",
+      "remaining": false,
+      "price": 0.003,
+      "raw": {
+        "cpuSeconds": 204.67456200000018,
+        "memoryByteSeconds": 25632405901.250153,
+        "hotByteSeconds": 47989385272.43048,
+        "requests": 2
+      },
+      "seconds": 102.52962360499998,
+      "mb": 0.15564799999999934,
+      "live": {
+        "cpu": 0.0022151473012900023,
+        "memory": 0.0002865845382014766,
+        "disk": 0.000008479368702474884,
+        "storage": 0.00047976582769845654
+      },
+      "kind": "several",
+      "samples": 1701,
+      "stopCost": 0.00298996448576233,
+      "liveCost": 0.0029899770358924106,
+      "within": true
+    },
+    {
+      "job": "large2-2",
+      "from": "2026-12-27T17:21:38.353Z",
+      "to": "2026-12-27T17:24:08.033Z",
+      "state": "stopped",
+      "remaining": false,
+      "price": 0.003,
+      "raw": {
+        "cpuSeconds": 150.71002600000185,
+        "memoryByteSeconds": 75395962254.52988,
+        "hotByteSeconds": 70065117913.17749,
+        "requests": 2
+      },
+      "seconds": 149.68015672700017,
+      "mb": 0.13926400000000072,
+      "live": {
+        "cpu": 0.001631101120281131,
+        "memory": 0.0006491333039673606,
+        "disk": 0.000012379987044958457,
+        "storage": 0.0007003968390522986
+      },
+      "kind": "memory",
+      "samples": 2475,
+      "stopCost": 0.0029929833959693474,
+      "liveCost": 0.0029930112503457488,
+      "within": true
+    },
+    {
+      "job": "large2-3",
+      "from": "2026-12-27T17:24:08.257Z",
+      "to": "2026-12-27T17:25:50.782Z",
+      "state": "stopped",
+      "remaining": false,
+      "price": 0.003,
+      "raw": {
+        "cpuSeconds": 204.6281710000011,
+        "memoryByteSeconds": 25631403365.25052,
+        "hotByteSeconds": 47998006931.9032,
+        "requests": 2
+      },
+      "seconds": 102.52561346099992,
+      "mb": 0.1515519999999988,
+      "live": {
+        "cpu": 0.002214645221806123,
+        "memory": 0.00028657332929203427,
+        "disk": 0.000008480892085803953,
+        "storage": 0.000479747063072315
+      },
+      "kind": "detached",
+      "samples": 1702,
+      "stopCost": 0.0029894317379034435,
+      "liveCost": 0.0029894465062562763,
+      "within": true
+    }
+  ]
+}

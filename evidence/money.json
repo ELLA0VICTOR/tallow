@@ -1,0 +1,191 @@
+{
+  "unit": "billionth of a dollar except inFlight (USD)",
+  "race": {
+    "submitted": 300,
+    "writers": 12,
+    "limit": 6000000,
+    "after": {
+      "spent": 0,
+      "held": 6000000,
+      "remaining": 0,
+      "life": 1000000000,
+      "other": 0
+    },
+    "invalid": 9,
+    "denied": 9,
+    "readings": [
+      {
+        "shift": 0,
+        "wall": 1798390908205,
+        "mono": 4.099672609,
+        "price": 300000,
+        "limit": 6000000
+      },
+      {
+        "shift": -86400000,
+        "wall": 1798304508205,
+        "mono": 4.099875839,
+        "price": 300000,
+        "limit": 6000000
+      },
+      {
+        "shift": 86400000,
+        "wall": 1798477308205,
+        "mono": 4.099914549,
+        "price": 300000,
+        "limit": 6000000
+      }
+    ],
+    "accepted": 20,
+    "refused": 280,
+    "peak": 6000000
+  },
+  "cuts": [
+    {
+      "start": {
+        "agreed": 3000000,
+        "accepted": {
+          "spent": 1526045,
+          "held": 3000000,
+          "remaining": 645473955,
+          "life": 998473955,
+          "other": 0
+        },
+        "sync": {
+          "synchronous": 2
+        }
+      },
+      "before": {
+        "ready": "cut-service",
+        "order": {
+          "id": "service1-0",
+          "kind": "single",
+          "price": 3000000,
+          "state": "running",
+          "spent": 0,
+          "actual": null,
+          "opened": "2026-12-27T17:02:40.389Z",
+          "closed": null
+        },
+        "balance": {
+          "spent": 1598859,
+          "held": 3000000,
+          "remaining": 645401141,
+          "life": 998401141,
+          "other": 0
+        },
+        "inFlight": 0.00016510539119061394,
+        "workers": 1
+      },
+      "exit": "SIGKILL",
+      "restart": {
+        "result": {
+          "before": {
+            "spent": 1598859,
+            "held": 3000000,
+            "remaining": 645401141,
+            "life": 998401141,
+            "other": 0
+          },
+          "after": {
+            "spent": 4598859,
+            "held": 0,
+            "remaining": 645401141,
+            "life": 995401141,
+            "other": 0
+          },
+          "lost": "service1-0"
+        },
+        "job": {
+          "id": "service1-0",
+          "kind": "single",
+          "price": 3000000,
+          "state": "lost",
+          "spent": 3000000,
+          "actual": null,
+          "opened": "2026-12-27T17:02:40.389Z",
+          "closed": "2026-12-27T17:02:52.802Z"
+        },
+        "clean": true,
+        "workers": 0,
+        "book": {
+          "lines": 13,
+          "head": "2b118dd4c0d3e4772c06c79e3e506af4d3363af1ff2a3f565aee63d5e5fabfb3"
+        }
+      }
+    },
+    {
+      "start": {
+        "agreed": 3000000,
+        "accepted": {
+          "spent": 4598859,
+          "held": 3000000,
+          "remaining": 642401141,
+          "life": 995401141,
+          "other": 0
+        },
+        "sync": {
+          "synchronous": 2
+        }
+      },
+      "before": {
+        "ready": "cut-cold",
+        "order": {
+          "id": "cold1-0",
+          "kind": "single",
+          "price": 3000000,
+          "state": "running",
+          "spent": 0,
+          "actual": null,
+          "opened": "2026-12-27T17:03:06.925Z",
+          "closed": null
+        },
+        "balance": {
+          "spent": 4671656,
+          "held": 3000000,
+          "remaining": 642328344,
+          "life": 995328344,
+          "other": 0
+        },
+        "inFlight": 0.00016515996049335337,
+        "workers": 1
+      },
+      "exit": "cold confirmed",
+      "restart": {
+        "result": {
+          "before": {
+            "spent": 4671656,
+            "held": 3000000,
+            "remaining": 642328344,
+            "life": 995328344,
+            "other": 0
+          },
+          "after": {
+            "spent": 7671656,
+            "held": 0,
+            "remaining": 642328344,
+            "life": 992328344,
+            "other": 0
+          },
+          "lost": "cold1-0"
+        },
+        "job": {
+          "id": "cold1-0",
+          "kind": "single",
+          "price": 3000000,
+          "state": "lost",
+          "spent": 3000000,
+          "actual": null,
+          "opened": "2026-12-27T17:03:06.925Z",
+          "closed": "2026-12-27T17:03:33.341Z"
+        },
+        "clean": true,
+        "workers": 0,
+        "book": {
+          "lines": 15,
+          "head": "64626482076c0eb5e364d13df46708056b1a2222db8ae172a0b6eba2e54a6c67"
+        }
+      }
+    }
+  ]
+}

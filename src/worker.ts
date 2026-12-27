@@ -12,6 +12,7 @@ function outputs(cwd: string) {
   for (const name of readdirSync(cwd)) {
     const info = lstatSync(cwd + "/" + name, { throwIfNoEntry: false })
     if (!info) continue
+    if (name==="scratch" && info.isDirectory()) continue
     if (!info.isFile()) throw new Error("Unexpected output entry")
     bytes += info.blocks * 512
     files++
@@ -86,7 +87,7 @@ export async function runJob(meter: Meter, type: string, price: number, argv: st
       accumulate(usage, previous, current)
       previous = current
       samples++
-      return stop.shouldStop(meter.running(usage.requests), dt)
+      return stop.shouldStop(meter.running(usage.requests), dt) || meter.storageProjection>=price
     }
     try {
       // Never let an empty group at launch race the child's initial move.

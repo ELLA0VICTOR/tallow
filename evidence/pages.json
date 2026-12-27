@@ -1,0 +1,187 @@
+[
+  {
+    "url": "https://science.nasa.gov/mars/facts/",
+    "words": 1441,
+    "sha256": "51eae34582c492cf6a0ec5e589974d4dc55e81e0c71ab9793169fe0bfaa22b32",
+    "attempts": [
+      {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 19.391103,
+        "valid": true,
+        "inputTokens": 1989,
+        "outputTokens": 48
+      }
+    ],
+    "matches": [
+      {
+        "index": 0,
+        "length": 99,
+        "digest": "4a0cd448e0227bbe20c4ae60b1e9354ccc06d6c9dedae48d755b3c1ba2fb581a"
+      },
+      {
+        "index": 3293,
+        "length": 18,
+        "digest": "f530f9a0171c1cf601712fd319173593cc48a133589e79eebc02aba94398466b"
+      },
+      {
+        "index": 8208,
+        "length": 64,
+        "digest": "d02927a37ac60204a6a387ee988998da5ac3b4a5efc22cff50e75e6a6d120a2b"
+      }
+    ],
+    "totals": {
+      "neurons": 723.524074,
+      "router": 20,
+      "calls": 103
+    }
+  },
+  {
+    "url": "https://science.nasa.gov/saturn/facts/",
+    "words": 1260,
+    "sha256": "b950dbed4bab5a2fd4d963208b6429beea01821eea206c4bd70620299c86bd8e",
+    "attempts": [
+      {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 17.472902,
+        "valid": true,
+        "inputTokens": 1751,
+        "outputTokens": 57
+      }
+    ],
+    "matches": [
+      {
+        "index": 0,
+        "length": 91,
+        "digest": "4a4567ba10263be86646ce10b02b6b0c0916ba8a953af9c1c2fe3823f9996829"
+      },
+      {
+        "index": 284,
+        "length": 32,
+        "digest": "94d66602a3b0027db24bf0679fb20d907632b690bb25f4a2d65133b94f80d07c"
+      },
+      {
+        "index": 620,
+        "length": 100,
+        "digest": "fb9d43c6023c44389055acfa2591ac8e7362dfb40413a90f01a00d5e267f4f29"
+      }
+    ],
+    "totals": {
+      "neurons": 740.996976,
+      "router": 20,
+      "calls": 104
+    }
+  },
+  {
+    "url": "https://science.nasa.gov/neptune/facts/",
+    "words": 1275,
+    "sha256": "ccec4aa732224cdf0c88ecccbdfcfaa96a15312417e2251bebb2ced526575902",
+    "attempts": [
+      {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 17.218354,
+        "valid": true,
+        "inputTokens": 1741,
+        "outputTokens": 51
+      }
+    ],
+    "matches": [
+      {
+        "index": 0,
+        "length": 66,
+        "digest": "c23249626f02ca192440db93ca4ecedaea62a84466b695eb934dfb8660c8ea95"
+      },
+      {
+        "index": 1451,
+        "length": 61,
+        "digest": "3f2d5925ef98c031fa0afa39c392a861240e731f7b658529b5162b964e602f60"
+      },
+      {
+        "index": 6456,
+        "length": 45,
+        "digest": "ef8587a7eeda646c58fa52a0a043db7ec4d8f318642777d59292ee877c805cb2"
+      }
+    ],
+    "totals": {
+      "neurons": 758.21533,
+      "router": 20,
+      "calls": 105
+    }
+  },
+  {
+    "url": "https://science.nasa.gov/earth/facts/",
+    "words": 1558,
+    "sha256": "6761d77cbf81f6aa0d135d29f8ce60f3d0ed2de9802f239a6121b763f208ba37",
+    "attempts": [
+      {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 20.327476,
+        "valid": true,
+        "inputTokens": 2098,
+        "outputTokens": 46
+      }
+    ],
+    "matches": [
+      {
+        "index": 0,
+        "length": 89,
+        "digest": "452ee50312e4c325d14d98689fae8d0a2c1334278f0e899feb2545c2cae7b241"
+      },
+      {
+        "index": 90,
+        "length": 58,
+        "digest": "4d7fadca8d35fc292faa78fcf458265897b3cbd69601350f22876275d26a40c1"
+      },
+      {
+        "index": 4239,
+        "length": 19,
+        "digest": "1ffe84e0311493aa79a74124fbd33b84653404f7f62aee6ac72216cef3794e4d"
+      }
+    ],
+    "totals": {
+      "neurons": 778.542806,
+      "router": 20,
+      "calls": 106
+    }
+  },
+  {
+    "url": "https://science.nasa.gov/jupiter/facts/",
+    "words": 1837,
+    "sha256": "a1d7a378e15d8bc77458ee15898f2bba8699f37f7a816f092240863e769ddc1b",
+    "attempts": [
+      {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 22.682045,
+        "valid": true,
+        "inputTokens": 2396,
+        "outputTokens": 33
+      }
+    ],
+    "matches": [
+      {
+        "index": 0,
+        "length": 31,
+        "digest": "b1b5226e2e0f0c0afaea8c8b4bdea7178f07a292a5e8fb2aee9fe630a3dddef6"
+      },
+      {
+        "index": 2022,
+        "length": 49,
+        "digest": "34423e7322462f0f2554bf97b42beadd6ed2af27e5d7af59dfae05084d9f9ca8"
+      },
+      {
+        "index": 5734,
+        "length": 48,
+        "digest": "7352b8ab386e49a131f54ec4e220040565b50cdfcc11517f5a6ed4f6c8c37ac4"
+      }
+    ],
+    "totals": {
+      "neurons": 801.2248510000001,
+      "router": 20,
+      "calls": 107
+    }
+  }
+]

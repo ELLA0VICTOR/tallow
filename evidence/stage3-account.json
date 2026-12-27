@@ -1,0 +1,170 @@
+{
+  "limitsCents": {
+    "start": {
+      "house": 100,
+      "porch": 50
+    },
+    "end": {
+      "house": 100,
+      "porch": 50
+    }
+  },
+  "endState": {
+    "house": "cold",
+    "porch": "cold",
+    "billCents": 0,
+    "plan": "Free"
+  },
+  "stage": {
+    "start": "2026-12-27T16:00:43.000Z",
+    "usage": [
+      {
+        "start": "2026-12-27T16:00:43.000Z",
+        "end": "2026-12-27T19:38:02.000Z",
+        "sprite_ref": "default/tallow-house",
+        "last_recorded_at": "2026-12-27T19:37:39.000Z",
+        "cpu_time_sec": 5036.926083000009,
+        "reserved_memory_byte_sec": 1988834246656,
+        "hot_storage_byte_sec": 927175556772,
+        "storage_byte_sec": 3691181313238,
+        "suspend_storage_byte_sec": 0,
+        "storage_request_attempts": 6954,
+        "storage_read_requests": 4414,
+        "storage_write_requests": 2503,
+        "storage_delete_requests": 37,
+        "network_ingress_bytes": 94164898,
+        "network_egress_bytes": 454375,
+        "storage_ingress_bytes": 112953057,
+        "storage_egress_bytes": 1581206118
+      },
+      {
+        "start": "2026-12-27T16:00:43.000Z",
+        "end": "2026-12-27T19:38:02.000Z",
+        "sprite_ref": "default/tallow-porch",
+        "last_recorded_at": "2026-12-27T19:35:32.685Z",
+        "cpu_time_sec": 1.7145029999999994,
+        "reserved_memory_byte_sec": 8122675200,
+        "hot_storage_byte_sec": 1996256008,
+        "storage_byte_sec": 742453099206,
+        "suspend_storage_byte_sec": 0,
+        "storage_request_attempts": 495,
+        "storage_read_requests": 400,
+        "storage_write_requests": 92,
+        "storage_delete_requests": 3,
+        "network_ingress_bytes": 32255,
+        "network_egress_bytes": 54022,
+        "storage_ingress_bytes": 949458,
+        "storage_egress_bytes": 59366113
+      }
+    ],
+    "end": "2026-12-27T19:38:02.000Z",
+    "partial": false,
+    "interval": null
+  },
+  "monthlyProvisional": {
+    "start": "2026-12-01T00:00:00.000Z",
+    "usage": [
+      {
+        "start": "2026-12-01T00:00:00.000Z",
+        "end": "2026-12-27T19:38:02.000Z",
+        "last_recorded_at": "2026-12-27T19:37:39.000Z",
+        "cpu_time_sec": 6299.803215000024,
+        "reserved_memory_byte_sec": 3755233333248,
+        "hot_storage_byte_sec": 1262336979897,
+        "storage_byte_sec": 41679375793564,
+        "suspend_storage_byte_sec": null,
+        "image_storage_byte_sec": 0,
+        "storage_request_attempts": 19181,
+        "storage_read_requests": 7814,
+        "storage_write_requests": 11253,
+        "storage_delete_requests": 114,
+        "network_ingress_bytes": 261651456,
+        "network_egress_bytes": 1721567,
+        "storage_ingress_bytes": 1458718645,
+        "storage_egress_bytes": 2275185257
+      }
+    ],
+    "end": "2026-12-27T19:38:02.000Z",
+    "partial": true,
+    "interval": null
+  },
+  "usageCents": [
+    {
+      "sprite": "default/tallow-house",
+      "workload": 7.8630881532723516,
+      "storageEstimate": 0.002578260363013018
+    },
+    {
+      "sprite": "default/tallow-porch",
+      "workload": 0.052804491405795254,
+      "storageEstimate": 0.0005185974989128299
+    }
+  ],
+  "provisionalMonthlyCents": {
+    "workload": 14.667919918357262,
+    "storageEstimate": 0.02911270767932106
+  },
+  "identity": {
+    "provider": "Codex app server with ChatGPT device sign-in on tallow-house",
+    "catalogMatched": false,
+    "owner": "tallow-broker",
+    "folder": "0700",
+    "file": "0600",
+    "worker": {
+      "openDenied": true,
+      "brokerImpersonationDenied": true,
+      "otherEnvironmentDenied": true,
+      "commandLines": 10
+    },
+    "audit": {
+      "sprite": 6170,
+      "allowed_broker_file": 1,
+      "log": 13,
+      "cmdline": 12,
+      "environ": 12,
+      "journal_lines": 4945,
+      "matchedDuplicates": 0,
+      "signedPluginAssetPatternMatches": 60,
+      "verifiedAgainstPluginGitHEAD": 60,
+      "nodeCompileCacheHeaders": 1,
+      "withKeyBody": 0,
+      "flyLinesBefore": 774,
+      "flyLinesAfter": 846
+    },
+    "coldConfirmedAt": "2026-12-27 17:36:49 UTC",
+    "coldRecheck": "2026-12-27 19:37:18 UTC",
+    "elapsedSeconds": 7229,
+    "question": "What is 17 plus 25?",
+    "answerVerified": true,
+    "interactiveApprovalOnWake": false,
+    "finalHouseState": "cold",
+    "finalPorchState": "cold"
+  },
+  "sleep": {
+    "start": "2026-12-27T17:36:49.000Z",
+    "usage": [
+      {
+        "start": "2026-12-27T17:36:49.000Z",
+        "end": "2026-12-27T19:36:49.000Z",
+        "sprite_ref": "default/tallow-house",
+        "last_recorded_at": "2026-12-27T19:35:32.685Z",
+        "cpu_time_sec": 0,
+        "reserved_memory_byte_sec": 0,
+        "hot_storage_byte_sec": 0,
+        "storage_byte_sec": 2117843985600,
+        "suspend_storage_byte_sec": 0,
+        "storage_request_attempts": 0,
+        "storage_read_requests": 0,
+        "storage_write_requests": 0,
+        "storage_delete_requests": 0,
+        "network_ingress_bytes": 0,
+        "network_egress_bytes": 0,
+        "storage_ingress_bytes": 0,
+        "storage_egress_bytes": 0
+      }
+    ],
+    "end": "2026-12-27T19:36:49.000Z",
+    "partial": false,
+    "interval": null
+  }
+}

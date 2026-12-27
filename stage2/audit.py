@@ -22,6 +22,11 @@ def scan(path, kind):
     try:
         s = path.lstat()
         if not stat.S_ISREG(s.st_mode): return
+        if sys.argv[1:]==['signed'] and path==P('/opt/tallow/identity/auth.json'):
+            import pwd
+            assert s.st_uid==pwd.getpwnam('tallow-broker').pw_uid and stat.S_IMODE(s.st_mode)==0o600
+            counts['allowed_broker_file']+=1
+            return
         if path.name == 'auth.json' and 'codex' in str(path).lower(): counts["codex_auth_files"] += 1
         with (gzip.open if path.suffix == '.gz' else open)(path,'rb') as file:
             counts[kind] += 1
@@ -60,7 +65,7 @@ elif sys.argv[1:] == ["repo"]:
         if kind in (b'blob',b'commit',b'tag'):
             inspect(git("cat-file",kind.decode(),oid.decode()),"git")
             counts["git"] += 1
-elif sys.argv[1:] == ["sprite"] and os.getuid()==0:
+elif sys.argv[1:] in (["sprite"],["signed"]) and os.getuid()==0:
     for root in ("/home","/root","/tmp","/var/tmp","/opt/tallow","/dev/shm","/run/tallow","/srv","/workspace"):
         tree(root,"sprite")
     tree("/var/log","log")

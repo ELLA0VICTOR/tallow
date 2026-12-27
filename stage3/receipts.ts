@@ -1,8 +1,7 @@
 import { createHash } from "node:crypto"
 import { appendFileSync, existsSync, readFileSync } from "node:fs"
-import { total,live,delta, type Parts } from "../src/counts.ts"
-import { emptyUsage } from "../src/cost.ts"
-import type { Run,reconcile } from "../src/reconcile.ts"
+import { total,cap, type Parts } from "../src/counts.ts"
+import { awakeEstimate,type Run,type reconcile } from "../src/reconcile.ts"
 
 type RecordLine = {
   id:string, name:string, source:"estimated"|"from Fly.io's count",
@@ -49,17 +48,17 @@ export function statement(path:string) {
 
 export function recordRun(path:string,run:Run,result?:ReturnType<typeof reconcile>) {
   const book=statement(path)
-  const used=emptyUsage()
-  let seconds=0
   for(const [i,j] of run.jobs.entries()) {
     const final=result?.lines.find(x=>x.index===i)
     if(result && (!final||final.start!==j.from||final.end!==j.to)) throw Error("Wrong job window")
-    for(const key of Object.keys(used) as (keyof typeof used)[]) used[key]+=j.raw[key]
-    seconds+=j.seconds
+    const {charge,over}=cap(final?.settled??j.live,j.price)
+    const source=final?"from Fly.io's count":"estimated"
     book.add({id:run.start+"-"+i,name:j.job,start:j.from,end:j.to,
-      source:final?"from Fly.io's count":"estimated",parts:final?.settled??j.live})
+      source,parts:charge})
+    if(total(over)>0 || total(j.live)>j.price) book.add({id:run.start+"-"+i+"-over",
+      name:"my miscount",start:j.from,end:j.to,source,parts:over})
   }
-  let parts=live(delta(run.raw,used),run.seconds-seconds)
+  let parts=awakeEstimate(run)
   if(result) {
     parts={cpu:0,memory:0,disk:0,storage:0}
     for(const line of result.lines.filter(l=>l.index<0)) {

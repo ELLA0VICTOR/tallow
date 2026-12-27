@@ -1,7 +1,13 @@
 import { readFileSync, statfsSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
 import { accumulate, emptyUsage, type Sample, type Usage } from "./cost.ts"
-import { delta, live, total } from "./counts.ts"
+import { delta, forecast, total, type Profile } from "./counts.ts"
+
+export function diskMB(){
+  const row=readFileSync("/proc/diskstats","utf8").split("\n").find(l=>l.trim().split(/\s+/)[2]==="nbd0")
+  if(!row) throw Error("No disk counter")
+  return Number(row.trim().split(/\s+/)[9])*512/1e6
+}
 
 export const root = "/sys/fs/cgroup"
 export const now = () => Number(process.hrtime.bigint()) / 1e9
@@ -34,6 +40,9 @@ export class Meter {
   seconds = 0
   carriedSeconds = 0
   baseline?: {usage:Usage,seconds:number}
+  profile?:Profile
+  origin=0
+  startMB=0
   dir: string
   disk: string
   baseBytes: number
@@ -43,7 +52,9 @@ export class Meter {
   error?: Error
   flushes = 0
 
-  constructor(path: string, dir = root, disk = "/", hotAtStart = 0) {
+  constructor(path: string, dir = root, disk = "/", hotAtStart = 0,profile?:Profile) {
+    this.profile=profile
+    if(profile) this.origin=diskMB()
     this.dir = dir
     this.disk = disk
     this.baseBytes = diskUsed(disk) - hotAtStart
@@ -96,8 +107,8 @@ export class Meter {
     this.seconds += current.time-this.previous.time
     accumulate(this.total, this.previous, current)
     this.previous = current
-    const cost = total(live(this.total, this.seconds))
-    if (edge || current.time - this.saved >= 5) {
+    const cost = total(forecast(this.total,this.seconds,this.profile?diskMB()-this.origin:0,this.profile))
+    if (edge || (!this.baseline && current.time - this.saved >= 60)) {
       this.db.prepare("INSERT INTO meter VALUES(NULL,?,?,?,?,?,?,?)").run(
         new Date().toISOString(), this.total.cpuSeconds, this.total.memoryByteSeconds / 1e9,
         this.total.hotByteSeconds, this.total.requests, cost, this.seconds
@@ -109,6 +120,7 @@ export class Meter {
   }
 
   begin(type: string, price: number) {
+    if (this.profile) this.startMB=diskMB()
     this.tick(true)
     this.baseline={usage:{...this.total},seconds:this.seconds}
     const row = this.db.prepare(
@@ -118,13 +130,15 @@ export class Meter {
     return row.lastInsertRowid
   }
 
+  storageProjection=0
+
   running(outputs:number) {
     if(!this.baseline) throw Error("No active job")
     this.tick()
     const raw=delta(this.total,this.baseline.usage)
     // Include the two durable updates still needed to close the job.
     raw.requests+=outputs+2
-    return total(live(raw,this.seconds-this.baseline.seconds))
+    return total(forecast(raw,this.seconds-this.baseline.seconds,this.profile?diskMB()-this.startMB:0,this.profile))
   }
 
   finish(id: number | bigint, cost: number, state: string, reason: string) {

@@ -9,11 +9,13 @@ export const preferred = [cloud[1], cloud[2], ...router]
 // Neurons per million input and output tokens, respectively.
 const rates = [[4625,30475],[9091,27273],[18182,27273],[26668,204805]]
 export const busy = "The free AI is busy. Nothing was charged for the AI. Try again later."
-export type Task = { kind: "page", text: string } | { kind: "csv", headers: string[] }
+export type Task = { kind: "page", text: string,full?:boolean } | { kind: "csv", headers: string[] }
 const types = ["date","number","email","text","boolean"]
 export function prepare(task: Task) {
   const page = task.kind === "page"
-  const data = page ? task.text.replace(/\s+/g, " ").trim().slice(0, 1200) : task.headers
+  const data = page ? task.full?task.text:task.text.replace(/\s+/g, " ").trim().slice(0, 1200) : task.headers
+  if(page && task.full && (task.text.split(/\s+/).length>3000 || Buffer.byteLength(task.text)>24000))
+    throw Error("Page too large")
   if (!page && (!task.headers.length || task.headers.length > 12 ||
     task.headers.some(s => !s.trim() || s.length > 48))) throw Error("Headers out of bounds")
   const key = page ? "quotes" : "types"
@@ -144,12 +146,11 @@ export class Allowance {
       count(CASE WHEN model LIKE '%:free' THEN 1 END) AS router, count(*) AS calls
       FROM calls WHERE day=?`).get(new Date(at).toISOString().slice(0,10)) as {neurons:number,router:number,calls:number}
   }
-  reserve(model:string, now:number) {
+  reserve(model:string, now:number, promptBound=6400) {
     const cf = cloud.includes(model)
     if (!cf && !router.includes(model)) throw Error("Model not permitted")
     const used = this.totals(now)
-    // Up to 1200 Unicode characters plus the template, schema and 512 output tokens.
-    const cap = cf ? Math.ceil(neurons(model,{prompt_tokens:6400,completion_tokens:512})) : 0
+    const cap = cf ? Math.ceil(neurons(model,{prompt_tokens:Math.max(6400,promptBound),completion_tokens:512})) : 0
     if (cf ? used.neurons+cap > 6000 : used.router >= 40) return
     return this.db.prepare("INSERT INTO calls VALUES(NULL,?,?,?,?,?)").run(
       new Date(now).toISOString().slice(0,10),model,now,cap,now+3000).lastInsertRowid
@@ -188,7 +189,7 @@ export function askFreeModel(job:Job, order:string[] = preferred, ledger:Allowan
       if (delay>3500 && !job.retried) return enqueue(Math.max(ledger.next(),now()+300000))
       if (delay>3500) return {attempts,error:busy}
       if (delay>0) await pause(delay)
-      const id = ledger.reserve(model,now())
+      const id = ledger.reserve(model,now(),Buffer.byteLength(JSON.stringify(payload(job.task,model)))+1024)
       if (id == null) continue
       used++
       let reply:Reply

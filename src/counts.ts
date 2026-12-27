@@ -7,6 +7,25 @@ export const liveRates = {
   cpu: 1.012, memoryBytes: 210_000_000, requests: 1.2 * 104.056 / 53
 } as const
 export type Parts = {cpu:number, memory:number, disk:number, storage:number}
+export type Profile = {event:number,second:number,mb:number,cpu:number,memory:number,margin:number}
+export function forecast(u:Usage,seconds:number,mb:number,r?:Profile):Parts{
+  if(!r) return live(u,seconds)
+  check(seconds,mb,r.event,r.second,r.mb,r.cpu,r.memory,r.margin)
+  const p=parts({...u,cpuSeconds:u.cpuSeconds*r.cpu,memoryByteSeconds:u.memoryByteSeconds+r.memory*seconds,
+    requests:1.2*Math.max(r.event*u.requests,r.second*seconds,r.mb*mb)})
+  if(r.margin) for(const key of Object.keys(p) as (keyof Parts)[]) p[key]*=1+r.margin
+  return p
+}
+export function cap(actual:Parts,limit:number){
+  check(limit)
+  const amount=total(actual)
+  const charge={...actual},over={cpu:0,memory:0,disk:0,storage:0}
+  if(amount>limit) for(const key of Object.keys(actual) as (keyof Parts)[]){
+    charge[key]*=limit/amount
+    over[key]=actual[key]-charge[key]
+  }
+  return {charge,over}
+}
 export type Bucket = {
   start:string, end:string, sprite_ref?:string, last_recorded_at?:string|null,
   cpu_time_sec:number, reserved_memory_byte_sec:number, hot_storage_byte_sec:number,
@@ -42,8 +61,12 @@ export function verified(report:Report,start:string,end:string,sprite="tallow-ho
   if(report.partial!==false || report.usage.length!==1 || !(Date.parse(start)<Date.parse(end)) ||
      Date.parse(report.start)!==Date.parse(start)||Date.parse(report.end)!==Date.parse(end)) throw Error("Incomplete usage interval")
   const [row]=report.usage
-  if (![sprite,"default/"+sprite].includes(row.sprite_ref??"") || !row.last_recorded_at ||
-      !Number.isFinite(Date.parse(row.last_recorded_at)) ||
+  // Fly apportions sub-second counters even when no sample timestamp falls inside
+  // a tiny slice. Only accept that shape with positive usage and full coverage.
+  const apportioned=row.last_recorded_at===null && Date.parse(end)-Date.parse(start)<1000 &&
+    row.reserved_memory_byte_sec>0 && row.hot_storage_byte_sec>0
+  if (![sprite,"default/"+sprite].includes(row.sprite_ref??"") ||
+      (!apportioned && (!row.last_recorded_at || !Number.isFinite(Date.parse(row.last_recorded_at)))) ||
       Date.parse(row.start)!==Date.parse(start)||Date.parse(row.end)!==Date.parse(end))
     throw Error("Mismatched usage evidence")
   return settled(row)

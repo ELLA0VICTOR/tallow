@@ -1,0 +1,450 @@
+{
+  "reports": [
+    {
+      "start": "2026-12-27T17:07:21.426Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:07:21.426Z",
+          "end": "2026-12-27T17:15:59.574Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:15:59.265Z",
+          "cpu_time_sec": 725.1301146840002,
+          "reserved_memory_byte_sec": 272621580255.232,
+          "hot_storage_byte_sec": 142911899134.954,
+          "storage_byte_sec": 151949223766.38,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 92.74,
+          "storage_read_requests": 0,
+          "storage_write_requests": 92.74,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 6366.71,
+          "storage_ingress_bytes": 160491.744,
+          "storage_egress_bytes": 35346.322
+        }
+      ],
+      "end": "2026-12-27T17:15:59.574Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:07:21.426Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:07:21.426Z",
+          "end": "2026-12-27T17:07:21.662Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": null,
+          "cpu_time_sec": 0.057494084000000015,
+          "reserved_memory_byte_sec": 132570103.808,
+          "hot_storage_byte_sec": 64067312.468000025,
+          "storage_byte_sec": 69187175.52799988,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 0.7080000000000002,
+          "storage_read_requests": 0,
+          "storage_write_requests": 0.7080000000000002,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 25.488000000000014,
+          "storage_ingress_bytes": 5505.880000000001,
+          "storage_egress_bytes": 0
+        }
+      ],
+      "end": "2026-12-27T17:07:21.662Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:07:21.662Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:07:21.662Z",
+          "end": "2026-12-27T17:10:03.646Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:10:03.265Z",
+          "cpu_time_sec": 163.91440295600003,
+          "reserved_memory_byte_sec": 80837068742.65599,
+          "hot_storage_byte_sec": 44676586649.462,
+          "storage_byte_sec": 47488201020.032,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 44.660000000000004,
+          "storage_read_requests": 0,
+          "storage_write_requests": 44.660000000000004,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 1856.504,
+          "storage_ingress_bytes": 92371.11799999999,
+          "storage_egress_bytes": 17127
+        }
+      ],
+      "end": "2026-12-27T17:10:03.646Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:10:03.646Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:10:03.646Z",
+          "end": "2026-12-27T17:10:03.876Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": null,
+          "cpu_time_sec": 0.2325366699999999,
+          "reserved_memory_byte_sec": 114379816.95999998,
+          "hot_storage_byte_sec": 63438072.84,
+          "storage_byte_sec": 67428179.5400002,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 0.22999999999999998,
+          "storage_read_requests": 0,
+          "storage_write_requests": 0.22999999999999998,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 0,
+          "storage_ingress_bytes": 2263.8900000000003,
+          "storage_egress_bytes": 0
+        }
+      ],
+      "end": "2026-12-27T17:10:03.876Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:10:03.876Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:10:03.876Z",
+          "end": "2026-12-27T17:11:46.370Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:11:46.265Z",
+          "cpu_time_sec": 203.775473266,
+          "reserved_memory_byte_sec": 51342963253.248,
+          "hot_storage_byte_sec": 28269660163.752,
+          "storage_byte_sec": 30047755799.012,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 14.604000000000001,
+          "storage_read_requests": 0,
+          "storage_write_requests": 14.604000000000001,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 1263,
+          "storage_ingress_bytes": 15351.552,
+          "storage_egress_bytes": 6413.11
+        }
+      ],
+      "end": "2026-12-27T17:11:46.370Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:11:46.370Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:11:46.370Z",
+          "end": "2026-12-27T17:11:46.596Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": null,
+          "cpu_time_sec": 0.45141036599999984,
+          "reserved_memory_byte_sec": 113550499.83999997,
+          "hot_storage_byte_sec": 62334802.008,
+          "storage_byte_sec": 66255515.54799843,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 0.9039999999999999,
+          "storage_read_requests": 0,
+          "storage_write_requests": 0.9039999999999999,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 0,
+          "storage_ingress_bytes": 1976.596,
+          "storage_egress_bytes": 430.07799999999986
+        }
+      ],
+      "end": "2026-12-27T17:11:46.596Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:11:46.596Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:11:46.596Z",
+          "end": "2026-12-27T17:14:16.308Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:14:16.268Z",
+          "cpu_time_sec": 151.837133368,
+          "reserved_memory_byte_sec": 101857045020.672,
+          "hot_storage_byte_sec": 41293220700.096,
+          "storage_byte_sec": 43916553699.768005,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 14.847999999999999,
+          "storage_read_requests": 0,
+          "storage_write_requests": 14.847999999999999,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 1601,
+          "storage_ingress_bytes": 14627.228,
+          "storage_egress_bytes": 5160.936
+        }
+      ],
+      "end": "2026-12-27T17:14:16.308Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:14:16.308Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:14:16.308Z",
+          "end": "2026-12-27T17:14:16.533Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": null,
+          "cpu_time_sec": 0.22563292499999998,
+          "reserved_memory_byte_sec": 153823334.4,
+          "hot_storage_byte_sec": 62058984.30000003,
+          "storage_byte_sec": 66005408.69999981,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 0.9000000000000001,
+          "storage_read_requests": 0,
+          "storage_write_requests": 0.9000000000000001,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 0,
+          "storage_ingress_bytes": 2023.4250000000002,
+          "storage_egress_bytes": 428.17500000000007
+        }
+      ],
+      "end": "2026-12-27T17:14:16.533Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:14:16.533Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:14:16.533Z",
+          "end": "2026-12-27T17:15:59.068Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:15:58.266Z",
+          "cpu_time_sec": 203.82812766700005,
+          "reserved_memory_byte_sec": 37886829047.808,
+          "hot_storage_byte_sec": 28280968689.780003,
+          "storage_byte_sec": 30079398138.02,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 12.344000000000001,
+          "storage_read_requests": 0,
+          "storage_write_requests": 12.344000000000001,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 1338.876,
+          "storage_ingress_bytes": 14164.298999999999,
+          "storage_egress_bytes": 4824.105
+        }
+      ],
+      "end": "2026-12-27T17:15:59.068Z",
+      "partial": false,
+      "interval": null
+    },
+    {
+      "start": "2026-12-27T17:15:59.068Z",
+      "usage": [
+        {
+          "start": "2026-12-27T17:15:59.068Z",
+          "end": "2026-12-27T17:15:59.574Z",
+          "sprite_ref": "default/tallow-house",
+          "last_recorded_at": "2026-12-27T17:15:59.265Z",
+          "cpu_time_sec": 0.8079033819999999,
+          "reserved_memory_byte_sec": 183350435.83999997,
+          "hot_storage_byte_sec": 139563760.248,
+          "storage_byte_sec": 148438830.23199844,
+          "suspend_storage_byte_sec": 0,
+          "storage_request_attempts": 3.542,
+          "storage_read_requests": 0,
+          "storage_write_requests": 3.542,
+          "storage_delete_requests": 0,
+          "network_ingress_bytes": 0,
+          "network_egress_bytes": 281.842,
+          "storage_ingress_bytes": 12207.755999999998,
+          "storage_egress_bytes": 962.9179999999999
+        }
+      ],
+      "end": "2026-12-27T17:15:59.574Z",
+      "partial": false,
+      "interval": null
+    }
+  ],
+  "result": {
+    "lines": [
+      {
+        "start": "2026-12-27T17:07:21.426Z",
+        "end": "2026-12-27T17:07:21.662Z",
+        "name": "being awake",
+        "index": -1,
+        "settled": {
+          "cpu": 6.148672872222224e-7,
+          "memory": 8.055475057777776e-7,
+          "disk": 1.1320219275759952e-8,
+          "storage": 0.000003540000000000001
+        },
+        "dollars": 0.0000049717350122757615
+      },
+      {
+        "start": "2026-12-27T17:07:21.662Z",
+        "end": "2026-12-27T17:10:03.646Z",
+        "name": "large1-0",
+        "index": 0,
+        "estimated": {
+          "cpu": 0.0017693811761266668,
+          "memory": 0.000452767261772778,
+          "disk": 0.00001339315604591134,
+          "storage": 0.0007579692242380086
+        },
+        "settled": {
+          "cpu": 0.0017529734760572224,
+          "memory": 0.0004911974663182222,
+          "disk": 0.000007894021738729995,
+          "storage": 0.0002233
+        },
+        "dollars": 0.002475364964114174,
+        "adjustment": 0.0005181458540691906
+      },
+      {
+        "start": "2026-12-27T17:10:03.646Z",
+        "end": "2026-12-27T17:10:03.876Z",
+        "name": "being awake",
+        "index": -1,
+        "settled": {
+          "cpu": 0.0000024868504986111098,
+          "memory": 6.950162488888887e-7,
+          "disk": 1.1209037297125906e-8,
+          "storage": 0.00000115
+        },
+        "dollars": 0.000004343075784797124
+      },
+      {
+        "start": "2026-12-27T17:10:03.876Z",
+        "end": "2026-12-27T17:11:46.370Z",
+        "name": "large1-1",
+        "index": 1,
+        "estimated": {
+          "cpu": 0.0022141384235911162,
+          "memory": 0.00028648497819691,
+          "disk": 0.00000847545425372079,
+          "storage": 0.00047959915615261535
+        },
+        "settled": {
+          "cpu": 0.002179265477983611,
+          "memory": 0.0003119798114346666,
+          "disk": 0.000004995039429267924,
+          "storage": 0.00007302
+        },
+        "dollars": 0.002569260328847546,
+        "adjustment": 0.00041943768334681657
+      },
+      {
+        "start": "2026-12-27T17:11:46.370Z",
+        "end": "2026-12-27T17:11:46.596Z",
+        "name": "being awake",
+        "index": -1,
+        "settled": {
+          "cpu": 0.000004827583080833331,
+          "memory": 6.899769955555553e-7,
+          "disk": 1.1014097518045456e-8,
+          "storage": 0.00000452
+        },
+        "dollars": 0.000010048574173906933
+      },
+      {
+        "start": "2026-12-27T17:11:46.596Z",
+        "end": "2026-12-27T17:14:16.308Z",
+        "name": "large1-2",
+        "index": 2,
+        "estimated": {
+          "cpu": 0.00163040320263333,
+          "memory": 0.000648789222237493,
+          "disk": 0.00001238118529800827,
+          "storage": 0.0007005446818750856
+        },
+        "settled": {
+          "cpu": 0.0016238137874077776,
+          "memory": 0.0006189230166186667,
+          "disk": 0.000007296206051423103,
+          "storage": 0.00007424
+        },
+        "dollars": 0.0023242730100778678,
+        "adjustment": 0.0006678452819660488
+      },
+      {
+        "start": "2026-12-27T17:14:16.308Z",
+        "end": "2026-12-27T17:14:16.533Z",
+        "name": "being awake",
+        "index": -1,
+        "settled": {
+          "cpu": 0.00000241301878125,
+          "memory": 9.346904e-7,
+          "disk": 1.0965362573275349e-8,
+          "storage": 0.000004500000000000001
+        },
+        "dollars": 0.000007858674543823276
+      },
+      {
+        "start": "2026-12-27T17:14:16.533Z",
+        "end": "2026-12-27T17:15:59.068Z",
+        "name": "large1-3",
+        "index": 3,
+        "estimated": {
+          "cpu": 0.002213660359851125,
+          "memory": 0.00028659963128063975,
+          "disk": 0.000008480478758836249,
+          "storage": 0.0004797910947406509
+        },
+        "settled": {
+          "cpu": 0.0021798285875498616,
+          "memory": 0.00023021510706133333,
+          "disk": 0.000004997037562003499,
+          "storage": 0.00006172000000000001
+        },
+        "dollars": 0.0024767607321731985,
+        "adjustment": 0.0005117708324580534
+      },
+      {
+        "start": "2026-12-27T17:15:59.068Z",
+        "end": "2026-12-27T17:15:59.574Z",
+        "name": "being awake",
+        "index": -1,
+        "settled": {
+          "cpu": 0.000008640077835277776,
+          "memory": 0.0000011141085511111109,
+          "disk": 2.465988205367699e-8,
+          "storage": 0.000017709999999999998
+        },
+        "dollars": 0.000027488846268442562
+      }
+    ],
+    "live": {
+      "cpu": 0.007827849932851683,
+      "memory": 0.0016786223141358237,
+      "disk": 0.000042848064286508985,
+      "storage": 0.0025620881570063603
+    },
+    "settled": {
+      "cpu": 0.007754863726481668,
+      "memory": 0.001656554741134222,
+      "disk": 0.000025251473380142407,
+      "storage": 0.0004637
+    },
+    "awake": 0.00005471090578324566,
+    "liveAwake": 0.00014854978122748046,
+    "charged": 0.012111408468280375,
+    "measured": 0.009900369940996032,
+    "ratio": 0.22332887967435897,
+    "sum": 0.009900369940996032,
+    "difference": 0,
+    "passes": false,
+    "safeToContinue": false
+  },
+  "statement": {
+    "lines": 10,
+    "head": "f0e1286c9f66b1552b4ec1fab4e525e174730f291c1a227f6b05f61b740d0b22",
+    "charged": 0.009900369940996032,
+    "pending": 0
+  }
+}
