@@ -2,7 +2,9 @@
 param(
     [Parameter(Mandatory)][DateTimeOffset]$Start,
     [Parameter(Mandatory)][DateTimeOffset]$End,
-    [ValidateSet('house','all','breakdown')][string]$View = 'house'
+    [ValidateSet('house','porch','all','breakdown')][string]$View = 'house',
+    [string]$Windows,
+    [ValidatePattern('^[1-9][0-9]*[smh]$')][string]$Interval
 )
 if ($End -le $Start) { throw 'Invalid usage interval' }
 if ($env:SPRITE_TOKEN -or $env:FLY_API_TOKEN -or $env:FLY_ACCESS_TOKEN) { throw 'Use saved Fly login' }
@@ -26,7 +28,21 @@ if ($limits.Count -ne 1 -or ($limits[0].body.else -join ',') -ne 'usage' -or
 }
 $from = $Start.UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
 $until = $End.UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-$path = if ($View -eq 'house') { 'usage/tallow-house' } else { 'usage' }
+$path = if ($View -in @('house','porch')) { "usage/tallow-$View" } else { 'usage' }
+if ($Windows) {
+    if ($View -notin @('house','porch')) {throw 'Batch is per Sprite only'}
+    $ranges = @(Get-Content -LiteralPath $Windows -Raw | ConvertFrom-Json | ForEach-Object { $_ })
+    if ($ranges.Count -gt 15) {throw 'Batch too large for short-lived token'}
+    $results = foreach($r in $ranges) {
+        $a = ([DateTimeOffset]$r.start).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        $b = ([DateTimeOffset]$r.end).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        if ($a -lt $from -or $b -gt $until -or $a -ge $b) {throw 'Invalid window'}
+        Get-TallowFlyData "$($path)?start=$a&end=$b"
+    }
+    ConvertTo-Json -InputObject @($results) -Depth 6 -Compress
+    exit
+}
 $query = "start=$from&end=$until"
+if ($Interval) { $query += "&interval=$Interval" }
 if ($View -eq 'breakdown') { $query += '&group_by=sprite' }
 Get-TallowFlyData "$($path)?$query" | ConvertTo-Json -Depth 6

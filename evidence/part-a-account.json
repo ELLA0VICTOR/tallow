@@ -1,0 +1,103 @@
+{
+  "limitsCents": {
+    "start": {
+      "house": 100,
+      "porch": 50
+    },
+    "end": {
+      "house": 100,
+      "porch": 50
+    }
+  },
+  "endState": {
+    "house": "cold",
+    "porch": "cold",
+    "billCents": 0,
+    "plan": "Free"
+  },
+  "stage": {
+    "start": "2026-12-27T16:00:43.000Z",
+    "usage": [
+      {
+        "start": "2026-12-27T16:00:43.000Z",
+        "end": "2026-12-27T16:14:10.000Z",
+        "sprite_ref": "default/tallow-house",
+        "last_recorded_at": "2026-12-27T16:13:18.000Z",
+        "cpu_time_sec": 969.9327829999996,
+        "reserved_memory_byte_sec": 305832398848,
+        "hot_storage_byte_sec": 94531218004,
+        "storage_byte_sec": 178853788252,
+        "suspend_storage_byte_sec": 0,
+        "storage_request_attempts": 1121,
+        "storage_read_requests": 531,
+        "storage_write_requests": 587,
+        "storage_delete_requests": 3,
+        "network_ingress_bytes": 0,
+        "network_egress_bytes": 11341,
+        "storage_ingress_bytes": 2392399,
+        "storage_egress_bytes": 148071834
+      },
+      {
+        "start": "2026-12-27T16:00:43.000Z",
+        "end": "2026-12-27T16:14:10.000Z",
+        "sprite_ref": "default/tallow-porch",
+        "last_recorded_at": "2026-12-27T16:13:00.232Z",
+        "cpu_time_sec": 0,
+        "reserved_memory_byte_sec": 0,
+        "hot_storage_byte_sec": 0,
+        "storage_byte_sec": 45951349878,
+        "suspend_storage_byte_sec": 0,
+        "storage_request_attempts": 0,
+        "storage_read_requests": 0,
+        "storage_write_requests": 0,
+        "storage_delete_requests": 0,
+        "network_ingress_bytes": 0,
+        "network_egress_bytes": 0,
+        "storage_ingress_bytes": 0,
+        "storage_egress_bytes": 0
+      }
+    ],
+    "end": "2026-12-27T16:14:10.000Z",
+    "partial": false,
+    "interval": null
+  },
+  "monthlyProvisional": {
+    "start": "2026-12-01T00:00:00.000Z",
+    "usage": [
+      {
+        "start": "2026-12-01T00:00:00.000Z",
+        "end": "2026-12-27T16:14:10.000Z",
+        "last_recorded_at": "2026-12-27T16:13:18.000Z",
+        "cpu_time_sec": 2231.095412000001,
+        "reserved_memory_byte_sec": 2064108810240,
+        "hot_storage_byte_sec": 427696385121,
+        "storage_byte_sec": 37470546519250,
+        "suspend_storage_byte_sec": null,
+        "image_storage_byte_sec": 0,
+        "storage_request_attempts": 12202,
+        "storage_read_requests": 2991,
+        "storage_write_requests": 9142,
+        "storage_delete_requests": 69,
+        "network_ingress_bytes": 167454303,
+        "network_egress_bytes": 1224511,
+        "storage_ingress_bytes": 1347114711,
+        "storage_egress_bytes": 777342768
+      }
+    ],
+    "end": "2026-12-27T16:14:10.000Z",
+    "partial": true,
+    "interval": null
+  },
+  "usageCents": [
+    {
+      "sprite": "default/tallow-house",
+      "workload": 1.5182951818460677,
+      "storageEstimate": 0.0001249279279159382
+    },
+    {
+      "sprite": "default/tallow-porch",
+      "workload": 0,
+      "storageEstimate": 0.00003209664710657671
+    }
+  ]
+}

@@ -2,7 +2,13 @@
 
 A prepaid assistant that prices a to-do list before starting work. The goal is a one-dollar lifetime computer budget.
 
-Stage 2 passed its connector tests. The final meter comparison failed, so Stage 3 is paused. No site or night list has been deployed.
+Stage 2 passed its connector tests. Stage 3 is paused. In the first large meter test, LIVE counted 1.385378¢ and Fly measured 1.480242¢. That undercount stopped testing. No site or night list has been deployed.
+
+## Meter check
+
+[See the component costs](evidence/part-a.md). LIVE uses separate CPU, memory, disk and request estimates. The Windows controller retrieves complete usage reports with a short-lived read-only token. Each job and every gap has its own query. The receipt chain adds a settlement for each estimate and includes time awake as one line. The latest entry per ID determines the charge.
+
+To verify offline, run `node --experimental-strip-types stage3/replay.ts evidence/part-a-1.json`. The command checks the recorded meter, Fly reports and receipt hashes, then exits with status 1 because the meter was low. Do not enable jobs with these rates.
 
 ## Stage 2 access
 
@@ -36,8 +42,8 @@ Replay the original comparison locally with
 For the next two comparisons use the same command with both file suffixes
 changed to 2 or 3. The third replay exits with a failure by design. Fly
 reported 99.188, 104.056 and 74.852 storage writes across these equal
-workloads. Our proxy counted 52, 53 and 52. The correction factor is not
-yet reliable across different batches.
+workloads. Our proxy counted 52, 53 and 52. The old whole-cost multiplier
+is kept only to replay earlier results.
 
 The rehearsal uses the Windows controller for delayed retries. The porch
 sends a small page excerpt or CSV headers and verifies the result in code.

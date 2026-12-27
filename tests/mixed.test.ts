@@ -3,7 +3,6 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { compare } from "../stage1/compare.ts"
 import { mixed } from "../stage1/jobs.ts"
-import { houseFactor } from "../src/meter.ts"
 import { dollars } from "../src/cost.ts"
 
 test("mixed run evidence preserves the undercounts and failed final gate",()=>{
@@ -28,5 +27,5 @@ test("mixed run evidence preserves the undercounts and failed final gate",()=>{
     assert.equal(c.measured<c.fly,n!==3)
     floor=c.nextFactor
   }
-  assert.equal(houseFactor,floor)
+  assert.equal(floor,1.38)
 })

@@ -1,8 +1,9 @@
 import { isDeepStrictEqual } from "node:util"
 import { appendFileSync, readFileSync } from "node:fs"
 import { Allowance, askFreeModel, cloud, gateways, router, transport, type Task, type Job } from "./porch.ts"
-import { accumulate, dollars, emptyUsage } from "../src/cost.ts"
-import { houseFactor, sample } from "../src/meter.ts"
+import { accumulate, emptyUsage } from "../src/cost.ts"
+import { sample } from "../src/meter.ts"
+import { live,total } from "../src/counts.ts"
 
 const pages = [
   "The library opens at nine. Membership costs nothing. The reading room closes at six.",
@@ -43,6 +44,7 @@ for (const id of rows) {
   const job:Job = {task,used:Number(prior||0),retried:Boolean(prior),computerDollars:0}
   const usage=emptyUsage()
   let before=sample(group,0,0)
+  const started=before.time
   const tick=()=>{
     const after=sample(group,0,0)
     accumulate(usage,before,after)
@@ -59,7 +61,7 @@ for (const id of rows) {
   const neurons=result.attempts.reduce((a,x)=>a+(x.neurons??0),0)
   neuronTotal+=neurons
   const row={mode,id,valid,ms:Date.now()-start,attempts:result.attempts,neurons,model:result.model,
-    aiCost:result.answer?0:undefined,computerDollars:dollars(usage,houseFactor),
+    aiCost:result.answer?0:undefined,computerDollars:total(live(usage,before.time-started)),
     due:trial?undefined:result.waiting?.due,used:result.waiting?.used,error:result.error,
     cooldownMs:Math.max(0,ledger.next()-Date.now())}
   appendFileSync("measurements.jsonl",JSON.stringify(row)+"\n",{mode:0o600})

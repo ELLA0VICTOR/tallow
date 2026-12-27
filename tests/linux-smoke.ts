@@ -4,7 +4,7 @@ import { Meter } from "../src/meter.ts"
 import { runJob } from "../src/worker.ts"
 
 const [db, group, cwd] = process.argv.slice(2)
-const m = new Meter(db, 1, group, cwd)
+const m = new Meter(db, group, cwd)
 try {
   for (const [name, cmd, expected] of [
     ["normal", "test \"$(id -un)\" = worker && test \"$(id -u)\" != 0", "done"],
@@ -19,7 +19,7 @@ try {
   }
   m.begin("interrupted", 0.0002)
 } finally { m.close() }
-const next = new Meter(db, 1, group, cwd)
+const next = new Meter(db, group, cwd)
 try {
   const last = next.db.prepare("SELECT * FROM job ORDER BY id DESC LIMIT 1").get()
   assert.equal(last?.state, "lost")

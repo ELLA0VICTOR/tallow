@@ -2,7 +2,7 @@ import { spawn } from "node:child_process"
 import { once } from "node:events"
 import { accessSync, constants, lstatSync, mkdirSync, readdirSync, readFileSync, rmdirSync, writeFileSync } from "node:fs"
 import { setTimeout as wait } from "node:timers/promises"
-import { accumulate, dollars, emptyUsage, Stopper } from "./cost.ts"
+import { accumulate, emptyUsage, Stopper } from "./cost.ts"
 import { memory, Meter, now, root, sample } from "./meter.ts"
 
 // Stage 1 programs write only flat output files in a fresh directory.
@@ -69,6 +69,8 @@ export async function runJob(meter: Meter, type: string, price: number, argv: st
     if (outputs(cwd).files) throw new Error("Job directory must be empty")
     let previous = sample(group, 0, 0)
     const id = meter.begin(type, price)
+    // Edge writes are a known fixed charge, not a sustained per-second rate.
+    stop.cost = meter.running(0)
     const child = spawn("/bin/sh", ["-c", enter, "enter", group, ...argv], {
       cwd, stdio: "ignore", env: { PATH: "/usr/bin:/bin", HOME: cwd, LANG: "C.UTF-8" }
     })
@@ -84,7 +86,7 @@ export async function runJob(meter: Meter, type: string, price: number, argv: st
       accumulate(usage, previous, current)
       previous = current
       samples++
-      return stop.shouldStop(dollars(usage, meter.factor), dt)
+      return stop.shouldStop(meter.running(usage.requests), dt)
     }
     try {
       // Never let an empty group at launch race the child's initial move.

@@ -8,5 +8,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["src", "stage1", "stage2", "tests"]
+  "include": ["src", "stage1", "stage2", "stage3", "tests"]
 }

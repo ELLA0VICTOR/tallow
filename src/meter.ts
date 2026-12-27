@@ -1,11 +1,9 @@
 import { readFileSync, statfsSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
-import { accumulate, dollars, emptyUsage, type Sample, type Usage } from "./cost.ts"
+import { accumulate, emptyUsage, type Sample, type Usage } from "./cost.ts"
+import { delta, live, total } from "./counts.ts"
 
 export const root = "/sys/fs/cgroup"
-// Minimum for new calibrated house runs. Historical replay keeps the
-// factor recorded at the time of the run. See evidence/mixed-fly-3.json.
-export const houseFactor = 1.38
 export const now = () => Number(process.hrtime.bigint()) / 1e9
 
 export function memory(dir: string) {
@@ -33,7 +31,9 @@ export class Meter {
   db: DatabaseSync
   total: Usage
   readonly carried: Usage
-  factor: number
+  seconds = 0
+  carriedSeconds = 0
+  baseline?: {usage:Usage,seconds:number}
   dir: string
   disk: string
   baseBytes: number
@@ -43,10 +43,9 @@ export class Meter {
   error?: Error
   flushes = 0
 
-  constructor(path: string, factor = 1, dir = root, disk = "/", hotAtStart = 0) {
+  constructor(path: string, dir = root, disk = "/", hotAtStart = 0) {
     this.dir = dir
     this.disk = disk
-    this.factor = factor
     this.baseBytes = diskUsed(disk) - hotAtStart
     this.previous = sample(dir, hotAtStart, 0)
     this.saved = this.previous.time
@@ -56,7 +55,7 @@ export class Meter {
       PRAGMA synchronous = FULL;
       CREATE TABLE IF NOT EXISTS meter (
         seq INTEGER PRIMARY KEY, ts TEXT, cpu_seconds REAL, mem_gb_seconds REAL,
-        disk REAL, requests INTEGER, dollars REAL, factor REAL
+        disk REAL, requests INTEGER, dollars REAL, elapsed REAL
       );
       CREATE TABLE IF NOT EXISTS job (
         id INTEGER PRIMARY KEY, type TEXT, price REAL, started_at TEXT, ended_at TEXT,
@@ -72,7 +71,7 @@ export class Meter {
       hotByteSeconds: Number(last.disk), requests: Number(last.requests)
     } : emptyUsage()
     this.carried = { ...this.total }
-    this.factor = Math.max(Number(last?.factor ?? 1), factor)
+    this.carriedSeconds = this.seconds = Number(last?.elapsed ?? 0)
     this.flushes = 1
     this.tick(true)
     this.timer = setInterval(() => {
@@ -94,13 +93,14 @@ export class Meter {
   tick(edge = false) {
     if (this.error) throw this.error
     const current = sample(this.dir, Math.max(0, diskUsed(this.disk) - this.baseBytes), this.flushes)
+    this.seconds += current.time-this.previous.time
     accumulate(this.total, this.previous, current)
     this.previous = current
-    const cost = dollars(this.total, this.factor)
+    const cost = total(live(this.total, this.seconds))
     if (edge || current.time - this.saved >= 5) {
       this.db.prepare("INSERT INTO meter VALUES(NULL,?,?,?,?,?,?,?)").run(
         new Date().toISOString(), this.total.cpuSeconds, this.total.memoryByteSeconds / 1e9,
-        this.total.hotByteSeconds, this.total.requests, cost, this.factor
+        this.total.hotByteSeconds, this.total.requests, cost, this.seconds
       )
       this.flushes++
       this.saved = current.time
@@ -110,11 +110,21 @@ export class Meter {
 
   begin(type: string, price: number) {
     this.tick(true)
+    this.baseline={usage:{...this.total},seconds:this.seconds}
     const row = this.db.prepare(
       "INSERT INTO job(type,price,started_at,state) VALUES(?,?,?,'running')"
     ).run(type, price, new Date().toISOString())
     this.flushes++
     return row.lastInsertRowid
+  }
+
+  running(outputs:number) {
+    if(!this.baseline) throw Error("No active job")
+    this.tick()
+    const raw=delta(this.total,this.baseline.usage)
+    // Include the two durable updates still needed to close the job.
+    raw.requests+=outputs+2
+    return total(live(raw,this.seconds-this.baseline.seconds))
   }
 
   finish(id: number | bigint, cost: number, state: string, reason: string) {
@@ -123,6 +133,7 @@ export class Meter {
     ).run(new Date().toISOString(), cost, state, reason, id)
     this.flushes++
     this.tick(true)
+    this.baseline=undefined
   }
 
   close() {

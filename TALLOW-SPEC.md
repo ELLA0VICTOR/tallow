@@ -66,10 +66,10 @@ A Sprite spend limit is per calendar month in UTC, at list price before credits.
 
 - Life starts at 100.00 cents. Tallow's own code stops accepting jobs when 10 cents are left. Those last 10 cents cover counting delay, cold storage, a last diary page and the goodbye.
 - Code ceilings: house 65 cents, porch 24 cents. Both sit under the Fly.io limits, so normally the code stops first and Fly.io is the wall behind it.
-- What the page shows as life left = 100 minus the larger of (own meter, Fly.io's count), summed over both Sprites.
+- Life left equals 100 cents minus the sum across both Sprites. Charge each interval once. Use LIVE until SETTLED replaces it, then return the difference. Keep outstanding holds unavailable for new orders.
 - When life ends, stop Codex, log out and remove any remaining Tallow Codex credentials and temporary home. Check the house and porch for leftover sign-ins. Then write `out` to state on the door, stop calling the Sprites and delete their automations, so nothing wakes them on Feb 1.
 
-### 4.3 The meter (own count, live)
+### 4.3 LIVE, the meter for pricing, holds and stops
 
 A Fly.io staff answer says memory is billed from the cgroup's `memory.current`, sampled about every 15 seconds, file cache included, in GB of 10^9, with a floor of 0.25 GB. CPU is billed on CPU time used.
 
@@ -83,11 +83,16 @@ cost_dollars = cpu_seconds * 0.0385/3600
 - Storage requests are estimates only inside the Sprite. Stage 1 counted SQLite flushes and output files. Fly's usage API reports storage writes separately. Hot disk usage inside the guest is also an estimate.
 - Write the running total to SQLite every 5 seconds and at each job edge, not every second, because storage requests are billed.
 - After a heavy job, release file cache if the kernel allows it (`memory.reclaim`), since held cache costs money. Measure whether it helps.
-- Multiply by a correction factor learned from Fly.io's own count (4.4). Stage 1 started at 1.0 and calibrated to 1.23077 (full value 1.2307726892267734). The first Stage 2 mixed run undercounted by 8.07%, raising the factor to 1.3388208136677167 for the next run. Run two counted 1.10% low. The requested repeat used 1.38, including a 1.95% margin above the raw calibration ratio. It counted 15.41% high, so the 10% gate remains open. Preserve all three results in evidence. Raise it if Tallow undercounts, and never go below 1.0.
+- Keep the old whole-cost factors only for historical replay. For the Part A tests, add 1.2% to CPU and 210,000,000 bytes to each second of floored memory. These cover the largest observed CPU ratio and average memory shortfall in the three short Stage 2 runs. Leave hot disk unchanged. Count 1.2 × (104.056 / 53) writes per proxy event, the highest observed writes per flush or output file plus 20%. Keep these rates fixed during the tests.
+- Require two runs costing at least 1¢ each. Target LIVE 0–15% above SETTLED. Record a gap over 15% through 25% as high and continue. Stop immediately on an undercount or a gap over 25%. The settled receipts plus time awake must match the complete run to 0.01¢.
 
-### 4.4 Fly.io's count (the independent one)
+**December 27 hold on Stage 3.** The first 548.73-second rehearsal cost 1.385378¢ LIVE and 1.480242¢ SETTLED. LIVE was 6.41% low. The four jobs cost 1.464443¢ and being awake cost 0.015799¢. The independent sum matched to less than 0.000001¢. Fly recorded 523.043 writes for 127 local events. Counting flushes and output files missed enough writes to understate storage by 0.111916¢. The new peak across full runs is 4.118449 writes per event, or 4.942139 with the margin. That rate is untested. Keep the original readings, stop here and require two fresh passes before enabling the core. See [the breakdown](evidence/part-a.md).
 
-- The door, not the Sprites, calls `GET https://api.sprites.dev/v1/usage/{sprite}?start=...` with a token that has only `usage.read` (CHECK). It returns CPU seconds and memory byte-seconds and lags about five minutes. Turn them into dollars with the same prices. Cache for 5 minutes.
+### 4.4 SETTLED, Fly.io's count
+
+- Run `stage3/settle.ts` on Windows. Later the door will do this. Verify the short-lived token has only `usage.read`. Request `GET https://api.sprites.dev/v1/usage/{sprite}?start=...&end=...` for the exact UTC boundaries. Omit interval for a single aggregate. Wait for the reporting lag and require `partial: false`, the right Sprite and matching timestamps.
+- Use CPU seconds, reserved memory byte-seconds and hot storage byte-seconds at the rates above. Keep reads, writes and deletes in the evidence. Use the [published write and list rate](https://fly.io/blog/a-penny-for-your-bots/) on the write counter. Do not apply the LIVE allowances.
+- Query every gap separately, sum those costs on one "being awake" receipt, and independently fetch the entire run. Append revisions from "estimated" to "from Fly.io's count" with the previous line's SHA-256 hash. Count only the latest revision per ID.
 - Show both numbers with their times: "Tallow's count, now" and "Fly.io's count, 6 minutes ago".
 - `fly sprites spend-limit NAME` also gives the month's spend in whole cents. Use it in the first test and for the final screenshot.
 
@@ -243,7 +248,7 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 3. Create `tallow-house` with the 100-cent limit, read it back. Run the meter through ten small jobs (sleep, CPU, memory, disk, one ffmpeg clip). Wait 10 minutes and compare with the usage API.
 4. **Pass:** Fly.io's limit stops a Sprite and keeps its files; own meter and Fly.io's count agree within 10 percent on the total; 20 of 20 runaway programs are stopped at or under their price; account usage under 25 cents. Between 10 and 25 percent apart: apply the correction factor and repeat once. Worse than that, or the limit does not stop the Sprite: STOP and report.
 
-**Stage 2. Connectors.** Victor approves Codex, GitHub, Box, Deepgram, Pinecone, Workers AI and OpenRouter. Verify each with real data from our code. Test ten visitor tasks at zero AI charge and a deliberate Workers AI outage. Require 10/10 and an honest fallback. Deny every cross-Sprite connector call, direct worker access, Codex access and unknown broker actions. Scan both Sprites, logs, repo and Git history. Compare two ten-job mixed runs with Fly after ten minutes each, raising the factor and repeating if still low. Require gaps within 10%, latest count at least Fly's, verified 100¢ and 50¢ limits, monthly usage under 50¢ and a zero bill.
+**Stage 2. Connectors.** Victor approves Codex, GitHub, Box, Deepgram, Pinecone, Workers AI and OpenRouter. Verify each with real data from our code. Test ten visitor tasks at zero AI charge and a deliberate Workers AI outage. Require 10/10 and an honest fallback. Deny every cross-Sprite connector call, direct worker access, Codex access and unknown broker actions. Scan both Sprites, logs, repo and Git history. Keep the original three short meter comparisons for diagnosis. Sections 4.3 and 4.4 replace the old percentage test. Require verified 100¢ and 50¢ limits, monthly usage under 50¢ and a zero bill.
 
 **Stage 3. The core.** Prices, reservations, stopping, recovery, receipts. **Pass:** section 11 money tests.
 
