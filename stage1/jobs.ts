@@ -34,3 +34,12 @@ export const trials: Trial[] = [
     kind, argv, price: 0.0001, expected: "stopped"
   }))).flat()
 ]
+
+// Repeat the same ten bounded inputs in both Stage 2 windows. Extend CPU
+// work to span multiple Fly samples, keeping the original price ceilings.
+export const mixed = trials.slice(0, 10).map(t => {
+  if (!t.kind.startsWith("cpu-")) return t
+  const seconds = Number(t.kind.slice(4)) * 8
+  return trial("cpu-" + seconds, "/usr/bin/python3", "-c",
+    `import time\nend=time.monotonic()+${seconds}\nwhile time.monotonic()<end: pass`)
+})

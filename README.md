@@ -2,11 +2,67 @@
 
 A prepaid assistant that prices a to-do list before starting work. The goal is a one-dollar lifetime computer budget.
 
-This repository contains the Stage 1 rehearsal. The site, connectors and night list come later.
+Stage 2 passed its connector tests. The final meter comparison failed, so Stage 3 is paused. No site or night list has been deployed.
+
+## Stage 2 access
+
+Fly's connector form uses a prefix. We combine it with a role label, then check
+that the authorized list contains exactly one Sprite. House uses `tallow-house`
+and `tallow:house`. Porch uses `tallow-porch` and `tallow:porch`. Never reuse a
+role label on a second matching Sprite. The OpenRouter connector uses a personal
+API key entered into Fly's browser form. Do not use a managed connection.
+
+The Fly catalog did not offer Codex. The house used the installed Codex app
+server and a ChatGPT device approval (section 7, fallback 2). The test used
+ephemeral auth, a temporary memory-backed home and an isolated account. It
+checked for an unexpected auth file before exiting. The login ended with the
+test and future use needs a fresh approval. A missing gateway connector cannot
+prove that a cross-Sprite call was refused.
+
+On each start, run `stage2/isolate.sh` as root before launching a worker. The
+kernel rules deny routed IPv4 and IPv6 for the worker UID and can disappear on
+a cold start. The launcher also creates a fresh network namespace for each
+job before dropping privileges. The separate `tallow-broker` user can reach
+the gateway. Run `stage2/worker-check.ts` with the gateway IP as the worker
+both inside and outside the private namespace. Check that the broker gets
+HTTP 200 from the connector catalog in the same session.
+
+The first Stage 2 mixed run completed all ten inputs. After ten minutes the
+complete Fly report showed 0.12254¢ at the spec rates. Tallow counted 0.11265¢
+with the previous factor, 8.07% low. Run two used 1.3388208136677167 and came in 1.10% low. The repeat at 1.38 was 15.41% high and failed the 10% gate.
+Replay the original comparison locally with
+`node --experimental-strip-types stage1/verify.ts evidence/mixed-1.json evidence/mixed-fly-1.json --mixed`.
+
+For the next two comparisons use the same command with both file suffixes
+changed to 2 or 3. The third replay exits with a failure by design. Fly
+reported 99.188, 104.056 and 74.852 storage writes across these equal
+workloads. Our proxy counted 52, 53 and 52. The correction factor is not
+yet reliable across different batches.
+
+The rehearsal uses the Windows controller for delayed retries. The porch
+sends a small page excerpt or CSV headers and verifies the result in code.
+The Workers AI connector must be confined to the four model routes and
+to the free account. The daily counters include failed attempts. They
+reserve neuron capacity before sending, retaining it if metering is missing.
+The door owns the five-minute wait and the fourth call is reserved for
+one retry. The queue holds sample IDs and costs, never credentials.
+
+Gemma passed 10/10 with an estimated 12.24 neurons total. GPT-OSS was
+second by neuron use. The first test parser missed Cloudflare's choices
+field and had a sentence splitting bug. Both were fixed before ranking.
+Blocking Workers AI sent a CSV request to Prime Intellect. The earlier
+OpenRouter-only run hit rate limits and returned the busy message.
+See `evidence/connectors.json` for the checks, limits and token counts.
+
+The house broker accepts a single action name on a pipe. The trusted caller
+chooses the payload and action before launch. The worker cannot choose a
+URL. The live check used Pinecone recall and refused an arbitrary HTTP action.
+Box's test folder is named `Tallow test`. The upload was 28 bytes and the
+download matched exactly. No draft PR was sent.
 
 ## December 26 rehearsal
 
-Fly stopped the test Sprite after 329.116 seconds. The 1¢ limit read back as reached and the file checksum matched after the limit rose to 4¢. The usage detail was partial and implies about 1.072¢ before restart. The test Sprite was deleted. Only the cold, private house remains.
+Fly stopped the test Sprite after 329.116 seconds. The 1¢ limit read back as reached and the file checksum matched after the limit rose to 4¢. The usage detail was partial and implies about 1.072¢ before restart. The test Sprite was deleted. Only the cold, private house remained at the end of Stage 1.
 
 | Run | Tallow estimate | Fly counters at spec rates | Absolute difference | Runaways stopped under 0.01¢ |
 | --- | ---: | ---: | ---: | ---: |

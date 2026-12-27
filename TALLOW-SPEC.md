@@ -12,14 +12,14 @@ Entry for Fly.io Hack-mas 2026. This file is the only source of truth. Facts mar
 
 **Why not just ChatGPT or Codex?** They can do several of these jobs one at a time. Tallow takes the whole list, tells the price of each job before starting, stops at that price, and hands back finished files with a check that plain code ran. Say this on the page. Never claim they cannot do these jobs.
 
-**What the dollar covers, said openly on the page, in the README and in the post:** "Tallow's dollar pays for its computer: processor, memory and disk on Fly.io. It is one dollar set aside from Victor's free five-dollar monthly allowance. The AI thinking for Victor's jobs runs on his own ChatGPT plan and is not counted. Visitors' jobs use a free AI model." Never call it Fly.io's welcome credit.
+**What the dollar covers, said openly on the page, in the README and in the post:** "Tallow's dollar pays for its computer: processor, memory and disk on Fly.io. It is one dollar set aside from Victor's free five-dollar monthly allowance. The AI thinking for Victor's jobs runs on his own ChatGPT plan and is not counted. Visitors use Cloudflare Workers AI on Workers Free, with free OpenRouter models as backup." Never call it Fly.io's welcome credit.
 
 ## 2. Rules that are never broken
 
 1. **The card is never charged.** The Fly.io account is on the Free plan with a card. Free use is 5 dollars a month. Past that the account moves to the paid plan and the WHOLE month is billed from the first cent. So the total of everything on the account stays far below 5 dollars.
 2. **No Sprite does any work before its Fly.io spend limit is set and read back.** Limits in section 4.
 3. Create nothing else on Fly.io: no Machines, volumes, Postgres, extra Sprites or paid add-ons. Never change the plan, buy credit, or touch the card.
-4. No secret on a Sprite, in the repo, in logs or on the page. Keys live in Sprites connectors or in Vercel settings. Never print them.
+4. No secret on a Sprite, in the repo, in logs or on the page. Keys live in Sprites connectors or in Vercel settings. The sole permitted sign-in exception is the house-only Codex identity in section 7. Never print them.
 5. Visitors never reach Victor's ChatGPT plan, Box, GitHub, Pinecone or files. OpenAI's terms do not let an account be made available to other people.
 6. Plain code decides every price, limit, start and stop. The AI never does.
 7. Never write Victor's email address, billing details or card digits anywhere.
@@ -34,13 +34,14 @@ visitor / Victor
       |
    the door        Vercel (free plan): page, prices, queue, rate limits, saved results
       |
-      +-- tallow-porch   Sprite: visitors' small jobs. Connector: OpenRouter only
-      +-- tallow-house   Sprite: Victor's jobs. Connectors: Codex, GitHub, Box, Deepgram, Pinecone
+      +-- tallow-porch   Sprite: visitors' small jobs. Connectors: Workers AI and OpenRouter only
+      +-- tallow-house   Sprite: Victor's jobs. Connectors: GitHub, Box, Deepgram, Pinecone. Codex runs locally.
 ```
 
 - **The door** is Next.js (App Router, TypeScript) on Vercel. It holds the public link, so the page still works when Tallow is asleep or has gone out. Storage: Upstash Redis from the Vercel Marketplace (state, counters, queue) and Vercel Blob (finished files), both on their free plans.
 - **tallow-porch** and **tallow-house** are two separate Sprites 2 computers. A connector is granted to a Sprite, not to a program, so separation has to be by Sprite. If a visitor breaks the porch, there is nothing of Victor's on it.
-- Sprite code: Node 22 + TypeScript, SQLite through `node:sqlite` or better-sqlite3. Python 3 allowed for documents and spreadsheets. ffmpeg on the house.
+- Sprite code uses Node 22.24.0, TypeScript and SQLite through `node:sqlite` or better-sqlite3. Python 3 is allowed for documents and spreadsheets. In Stage 1 we installed Node 22.24.0 and ffmpeg under `/opt/tallow/bin` on the house. Its base image came with Node 26 and no ffmpeg.
+- The porch uses a Custom API connector named `workersai` for Cloudflare Workers AI. Its base is the one account's `/client/v4/accounts/{account_id}/ai` at api.cloudflare.com. Fly adds Bearer authentication. Keep only Workers AI Read and Edit, expiry January 15, 2027. No Workers, DNS, billing or storage permissions. Require Workers Free and zero prepaid AI Gateway credit. Fly saved four exact model paths on December 27. Set those restrictions using the connector access policy and verify them by reading it back. The form did not expose path filters. No generic Workers management access. OpenRouter must use Victor's own key in Fly's API key form. Never enable managed billing.
 - Neither Sprite has a public URL that anyone can wake. The door calls the porch with a scoped Fly token that may only use the porch's service (CHECK `services` and `service.proxy` in the scoped tokens docs). If that cannot be made to work, use a public porch URL that rejects unsigned requests, and rely on the porch's own Fly limit.
 - The Sprites send state and results out to the door through a custom API connector named `door`, so the write key is never on the Sprite. House and porch have different keys, and the porch's key can write only visitor results.
 
@@ -66,7 +67,7 @@ A Sprite spend limit is per calendar month in UTC, at list price before credits.
 - Life starts at 100.00 cents. Tallow's own code stops accepting jobs when 10 cents are left. Those last 10 cents cover counting delay, cold storage, a last diary page and the goodbye.
 - Code ceilings: house 65 cents, porch 24 cents. Both sit under the Fly.io limits, so normally the code stops first and Fly.io is the wall behind it.
 - What the page shows as life left = 100 minus the larger of (own meter, Fly.io's count), summed over both Sprites.
-- When life ends, write `out` to state on the door, stop calling the Sprites and delete their automations, so nothing wakes them on Feb 1.
+- When life ends, stop Codex, log out and remove any remaining Tallow Codex credentials and temporary home. Check the house and porch for leftover sign-ins. Then write `out` to state on the door, stop calling the Sprites and delete their automations, so nothing wakes them on Feb 1.
 
 ### 4.3 The meter (own count, live)
 
@@ -78,10 +79,11 @@ cost_dollars = cpu_seconds * 0.0385/3600
              + hot disk (0.000683 per GiB hour) + storage requests (about 200,000 per dollar)
 ```
 
-- Read `/sys/fs/cgroup/cpu.stat` (usage_usec) and `/sys/fs/cgroup/memory.current` once a second while awake. Do not use `free` or /proc/meminfo.
+- Read the workload's `cpu.stat` (`usage_usec`) and `memory.current` once a second while awake. On the Stage 1 image, `/sys/fs/cgroup` shows only `/sprite-system`. The supervisor mounts cgroup v2 in a private mount namespace and reads `<mount>/sprite-workload/cpu.stat` and `<mount>/sprite-workload/memory.current`. Job counters come from each worker child cgroup. Check membership against `/proc/self/cgroup` and fail closed if the workload cannot be measured. Do not use `free` or `/proc/meminfo`.
+- Storage requests are estimates only inside the Sprite. Stage 1 counted SQLite flushes and output files. Fly's usage API reports storage writes separately. Hot disk usage inside the guest is also an estimate.
 - Write the running total to SQLite every 5 seconds and at each job edge, not every second, because storage requests are billed.
 - After a heavy job, release file cache if the kernel allows it (`memory.reclaim`), since held cache costs money. Measure whether it helps.
-- Multiply by a correction factor learned from Fly.io's own count (4.4). Start at 1.0, never go below 1.0.
+- Multiply by a correction factor learned from Fly.io's own count (4.4). Stage 1 started at 1.0 and calibrated to 1.23077 (full value 1.2307726892267734). The first Stage 2 mixed run undercounted by 8.07%, raising the factor to 1.3388208136677167 for the next run. Run two counted 1.10% low. The requested repeat used 1.38, including a 1.95% margin above the raw calibration ratio. It counted 15.41% high, so the 10% gate remains open. Preserve all three results in evidence. Raise it if Tallow undercounts, and never go below 1.0.
 
 ### 4.4 Fly.io's count (the independent one)
 
@@ -124,7 +126,7 @@ Five jobs that finish every time beat twenty that mostly do. Each ends in a file
 - **Limits:** only repos on a list Victor writes. Never merges. Never pushes to main. If the bug cannot be shown, it stops and says so.
 
 ### 5.2 Turn a recording into clips ready to post (Deepgram, Codex, ffmpeg)
-- **In:** a video or sound file from Box, up to 50 MiB because of the connector's upload cap; larger files are shrunk first or refused with the reason.
+- **In:** a video or sound file from Box. Keep Box multipart requests within 50 MiB total and each Deepgram call within 32,000,000 bytes. Shrink or split larger recordings first or refuse them with the reason.
 - **Does:** Deepgram returns words with times, Codex picks up to three moments, ffmpeg cuts upright clips with captions burned in.
 - **Out:** up to three MP4 files, 20 to 45 seconds, 720 by 1280, plus the full transcript.
 - **Check:** each clip starts and ends at a sentence edge, every caption word is in the transcript for that time, length and size are right, sound is present.
@@ -184,18 +186,22 @@ Four things, all on the porch, all small, each costing it a little life:
 - Results are visible only at the visitor's own unguessable link and deleted after 24 hours. Nothing a visitor types appears on the public page.
 - "Please don't paste private things. The free AI model may keep what it reads." shown next to the box, not in small print.
 
-**Free model:** OpenRouter's `:free` models through the first-party connector. Limits read on Dec 26: 20 a minute, 50 a day without buying credit. Never buy credit. When the day's free calls are gone, job 3 and job 4 still work and jobs 1 and 2 say "back tomorrow". Send at most one model call per visitor job.
+**Free AI.** `askFreeModel` runs one request at a time, at least three seconds apart. The December 27 test selected `@cf/google/gemma-4-26b-a4b-it` first and `@cf/openai/gpt-oss-20b` second. Try them in that order, then `prime-intellect/intellect-4:free`, then `z-ai/glm-5.3:free`. Use non-streaming JSON schema output, low or disabled thinking where supported, and zero price caps on OpenRouter with required parameters. Never buy credit. Send only the needed page excerpt or CSV headers. Validate every quote against the excerpt and every type and column count in code.
+- Compare `@cf/qwen/qwen3-30b-a3b-fp8`, `@cf/google/gemma-4-26b-a4b-it`, `@cf/openai/gpt-oss-20b` and `@cf/meta/llama-3.3-70b-instruct-fp8-fast` on the same five page and five CSV tasks. Rank by correct results first and neuron use second. December 27 results were 10/10 each for Gemma, GPT-OSS and Llama. Their respective average estimates were 1.225, 4.202 and 6.047 neurons. Qwen returned 410 on every request. [Cloudflare retired it November 20](https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/). Leave it out of the live route.
+- In the final ten-job run Gemma handled all ten at zero AI charge. Input and output token counts imply 12.236486 neurons, about 1.45 per page and 1.00 per CSV in these short examples. At that mix, the 6,000-neuron budget alone represents about 4,903 jobs before reserving headroom. Keep the 40 visitor jobs a day cap. With Cloudflare deliberately disabled, Prime Intellect returned the correct CSV types at zero cost. See `evidence/connectors.json`.
+- Count UTC daily usage persistently. Cloudflare has 10,000 free neurons per account each day. Stop Tallow at 6,000. Reserve before sending, use actual token counts and the [published model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/) to estimate consumed neurons, and keep the reservation if counts are missing. Stop OpenRouter at 40 calls per day including failed attempts. No paid variants.
+- Honor Retry-After on 429 and move to the next model. Four calls maximum per visitor job including the retry. To keep that ceiling, reserve the last available call for one retry at the door after at least five minutes. The Sprite exits while queued. Carry the measured computer cost forward. After exhaustion show “The free AI is busy. Nothing was charged for the AI. Try again later.” Jobs 3 and 4 still work.
 
 ## 7. Victor's side
 
 - One private page at `/house`: the to-do box, prices, agree button, results, stop button. Sign-in is a long random key he opens once, stored as a secure cookie; the door keeps only its hash. WorkOS sign-in may replace it at the end if everything else is finished and Victor agrees to open that account.
 - He picks which finished jobs are shown publicly. Nothing of his is public until he presses "show this one".
-- Connector access: turn off "allow all sprites" on every connector. House connectors match only `tallow-house`; OpenRouter only `tallow-porch`.
-- On the house, `worker` cannot reach the connector gateway. A small broker owned by another user makes the connector calls it needs, one named action at a time (`openDraftPR`, `boxUpload`, `transcribe`, `remember`, `recall`), so code inside a repo cannot use his accounts.
+- Connector access: turn off "allow all sprites" on every connector. House connectors match only `tallow-house`; Workers AI and OpenRouter only `tallow-porch`. Fly matches prefixes. Combine the prefix with the matching `tallow:house` or `tallow:porch` label and verify a single authorized Sprite. Never reuse those labels on matching names.
+- On both Sprites, give `worker` no routed network and run each worker in a private network namespace. Reinstall the UID rules after a cold start. On the house, `worker` cannot reach the connector gateway. A small broker owned by another user makes the connector calls it needs, one named action at a time (`openDraftPR`, `boxUpload`, `transcribe`, `remember`, `recall`), so code inside a repo cannot use his accounts. The supervisor binds exactly one action and its data. A worker may ask only for the granted name through its pipe. Refuse arbitrary HTTP, arguments and replay.
 
 **AI for his jobs, tried in this order, first one that works from our code (CHECK all):**
 1. The Codex connector on his ChatGPT plan. Fly.io says availability varies by account. Run the example from the connector's own page.
-2. The Codex program already on the Sprite, signed in by Victor with a device code. This leaves a sign-in on the house, so write that in the README, and remove it when Tallow goes out.
+2. The Codex program already on the Sprite, signed in by Victor with a device code. Stage 2 used this fallback with ephemeral login in a private memory-backed home under a separate UID. The sign-in ended with the process. The only exception allowed is Victor's private Codex session on the house. No porch copy, environment or command-line credential, worker access or logging. Remove it on shutdown. A fresh approval is required if the session has ended.
 3. OpenRouter free models, with a smaller job list. Tell Victor before choosing this.
 
 ## 8. The page
@@ -237,7 +243,7 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 3. Create `tallow-house` with the 100-cent limit, read it back. Run the meter through ten small jobs (sleep, CPU, memory, disk, one ffmpeg clip). Wait 10 minutes and compare with the usage API.
 4. **Pass:** Fly.io's limit stops a Sprite and keeps its files; own meter and Fly.io's count agree within 10 percent on the total; 20 of 20 runaway programs are stopped at or under their price; account usage under 25 cents. Between 10 and 25 percent apart: apply the correction factor and repeat once. Worse than that, or the limit does not stop the Sprite: STOP and report.
 
-**Stage 2. Connectors.** Victor approves Codex, GitHub, Box, Deepgram, Pinecone, OpenRouter. One real call each from our own code. **Pass:** each returns real data, no key is on the Sprite, and the porch gets refused on every house connector.
+**Stage 2. Connectors.** Victor approves Codex, GitHub, Box, Deepgram, Pinecone, Workers AI and OpenRouter. Verify each with real data from our code. Test ten visitor tasks at zero AI charge and a deliberate Workers AI outage. Require 10/10 and an honest fallback. Deny every cross-Sprite connector call, direct worker access, Codex access and unknown broker actions. Scan both Sprites, logs, repo and Git history. Compare two ten-job mixed runs with Fly after ten minutes each, raising the factor and repeating if still low. Require gaps within 10%, latest count at least Fly's, verified 100¢ and 50¢ limits, monthly usage under 50¢ and a zero bill.
 
 **Stage 3. The core.** Prices, reservations, stopping, recovery, receipts. **Pass:** section 11 money tests.
 
@@ -262,14 +268,14 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 - **Abuse:** private addresses, redirects to private addresses, DNS that changes, 50 MB files, zip bombs, CSV formulas starting with = + - @, pages with hidden orders, 200 requests in a minute, unsigned calls to the porch, the porch asking for GitHub.
 - **Page:** 360 pixels, keyboard only, reduced motion, sound off, Sprites asleep, Sprites gone.
 
-Working prototypes of the first three are in `tests/` next to this file: `meter.py`, `t1.py`, `t3.py`. They are a guide. Write your own.
+The optional prototype guides `meter.py`, `t1.py` and `t3.py` were absent from the Stage 1 checkout. Write independent tests in `tests/`.
 
 ## 12. What to hand in
 
 - **Repo** `ELLA0VICTOR/tallow`, MIT licence, first commit on or after Dec 26. README under 1,200 words, first screen: the one line, the live link, the video, "check it yourself" in four clicks, last night's real receipt. Then what the dollar covers, how the limit works, which connector does what, what failed, limits. No email address, billing screenshot or card digits.
 - **Form answers:** agent name; one or two sentences; connectors used; public repo; public demo link; post link tagging @flydotio; anything else.
 - **Demo, 60 seconds:** 0 to 5 the to-do list and "I gave an AI one dollar". 5 to 20 prices appear, he agrees, night falls. 20 to 40 morning: the clip plays, the pull request, the workbook, the receipt. 40 to 52 the overspend button, stopped at the price. 52 to 60 the candle and the link. Continuous lively voice, captions that match it, no on-screen labels about speed or edits. Only real results from the real run.
-- **Connector list to claim** only if each one did real work in the real run: Codex, GitHub, Box, Deepgram, Pinecone, OpenRouter.
+- **Connector list to claim** only if each one did real work in the real run: Codex (describe the local fallback separately), GitHub, Box, Deepgram, Pinecone, Cloudflare Workers AI, OpenRouter.
 
 ## 13. Not in this version
 

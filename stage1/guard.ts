@@ -29,7 +29,13 @@ export function readLimit(org: string, sprite: string, cents: number) {
     throw new Error("Use the saved Fly login and an explicit organization and Sprite")
   }
   const exe = process.platform === "win32" ? join(homedir(), ".fly", "bin", "flyctl.exe") : "flyctl"
-  const raw = execFileSync(exe, ["sprites", "spend-limit", sprite, "-o", org, "--json"],
-    { encoding: "utf8", timeout: 30_000, windowsHide: true, stdio: ["ignore","pipe","ignore"] })
-  return verify(JSON.parse(raw), sprite, cents)
+  let data: unknown
+  try {
+    const raw = execFileSync(exe, ["sprites", "spend-limit", sprite, "-o", org, "--json"],
+      { encoding: "utf8", timeout: 90_000, windowsHide: true, stdio: ["ignore","pipe","ignore"] })
+    data = JSON.parse(raw)
+  } catch {
+    throw new Error("Fly limit readback failed. No Sprite work authorized.")
+  }
+  return verify(data, sprite, cents)
 }

@@ -51,7 +51,7 @@ const enter = `
   set -eu
   echo "$$" > "$1/cgroup.procs"
   shift
-  exec /usr/bin/setpriv --reuid=worker --regid=worker --clear-groups \\
+  exec /usr/bin/unshare --net -- /usr/bin/setpriv --reuid=worker --regid=worker --clear-groups \\
     --no-new-privs --bounding-set=-all --inh-caps=-all --ambient-caps=-all -- "$@"
 `
 

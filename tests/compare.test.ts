@@ -14,6 +14,7 @@ test("Fly interval, percentage boundaries, and one repeat only", () => {
   assert.equal(compare(input(90), 1, report).action, "pass")
   assert.equal(compare(input(110), 1, report).action, "pass")
   assert.equal(compare(input(120), 1, report).nextFactor, 1)
+  assert.equal(compare(input(100), 1.23077, report).nextFactor, 1.23077)
   assert.equal(compare(input(75), 1, report).action, "repeat")
   assert.equal(compare(input(80), 1, report).nextFactor, 1.25)
   assert.equal(compare(input(80), 1, report, true).action, "fail")

@@ -3,6 +3,9 @@ import { DatabaseSync } from "node:sqlite"
 import { accumulate, dollars, emptyUsage, type Sample, type Usage } from "./cost.ts"
 
 export const root = "/sys/fs/cgroup"
+// Minimum for new calibrated house runs. Historical replay keeps the
+// factor recorded at the time of the run. See evidence/mixed-fly-3.json.
+export const houseFactor = 1.38
 export const now = () => Number(process.hrtime.bigint()) / 1e9
 
 export function memory(dir: string) {

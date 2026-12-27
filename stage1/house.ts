@@ -1,13 +1,15 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { chmodSync, chownSync, existsSync, mkdirSync, mkdtempSync, statSync } from "node:fs"
-import { Meter } from "../src/meter.ts"
+import { houseFactor, Meter } from "../src/meter.ts"
 import { runJob } from "../src/worker.ts"
-import { trials } from "./jobs.ts"
+import { trials as allTrials, mixed } from "./jobs.ts"
 
-const [parent, multiplier, size] = process.argv.slice(2)
+const [parent, multiplier, size, suite = "stage1"] = process.argv.slice(2)
+assert.ok(suite === "stage1" || suite === "mixed")
+const trials = suite === "mixed" ? mixed : allTrials
 assert.match(parent, /^\/run\/tallow-[a-zA-Z0-9]+\/sprite-workload$/)
-const factor = Number(multiplier)
+const factor = Math.max(houseFactor, Number(multiplier))
 assert.ok(factor >= 1 && Number.isFinite(factor))
 const uid = Number(execFileSync("id", ["-u","worker"]))
 const gid = Number(execFileSync("id", ["-g","worker"]))

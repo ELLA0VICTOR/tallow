@@ -1,0 +1,763 @@
+{
+  "date": "2026-12-27",
+  "limits": {
+    "houseCents": 100,
+    "porchCents": 50
+  },
+  "plan": "Free",
+  "billCents": 0,
+  "month": {
+    "start": "2026-12-01T00:00:00.000Z",
+    "usage": [
+      {
+        "start": "2026-12-01T00:00:00.000Z",
+        "end": "2026-12-27T15:37:56.000Z",
+        "last_recorded_at": "2026-12-27T15:37:55.253Z",
+        "cpu_time_sec": 1258.591445000002,
+        "reserved_memory_byte_sec": 1750212096000,
+        "hot_storage_byte_sec": 331219546910,
+        "storage_byte_sec": 36782635560300,
+        "suspend_storage_byte_sec": null,
+        "image_storage_byte_sec": 0,
+        "storage_request_attempts": 10882,
+        "storage_read_requests": 2424,
+        "storage_write_requests": 8397,
+        "storage_delete_requests": 61,
+        "network_ingress_bytes": 167454303,
+        "network_egress_bytes": 1213012,
+        "storage_ingress_bytes": 1209512599,
+        "storage_egress_bytes": 627362804
+      }
+    ],
+    "end": "2026-12-27T15:37:56.000Z",
+    "partial": true,
+    "interval": null
+  },
+  "meterRates": "TALLOW-SPEC.md 4.3",
+  "houseDenied": [
+    {
+      "provider": "openrouter",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "provider": "workersai",
+      "status": 403,
+      "denied": true
+    }
+  ],
+  "porchDenied": [
+    {
+      "provider": "github",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "provider": "deepgram",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "provider": "pinecone",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "provider": "box",
+      "status": 403,
+      "denied": true
+    }
+  ],
+  "scopeProbes": [
+    {
+      "method": "GET",
+      "status": 403,
+      "denied": true
+    },
+    {
+      "method": "PUT",
+      "status": 403,
+      "denied": true
+    }
+  ],
+  "broker": {
+    "recall": 200,
+    "matched": true,
+    "rawFetch": 403
+  },
+  "box": {
+    "folder": "Tallow test",
+    "matched": true,
+    "bytes": 28
+  },
+  "audit": {
+    "house": {
+      "sprite": 88,
+      "log": 11,
+      "cmdline": 8,
+      "environ": 8,
+      "journal_lines": 2192
+    },
+    "porch": {
+      "sprite": 67,
+      "log": 11,
+      "cmdline": 8,
+      "environ": 8,
+      "journal_lines": 1829
+    },
+    "recentFlyLines": 620,
+    "patternMatches": 0
+  },
+  "worker": {
+    "house": [
+      "EACCES",
+      "ENETUNREACH"
+    ],
+    "porch": [
+      "EACCES",
+      "ENETUNREACH"
+    ],
+    "codexLogin": "not logged in"
+  },
+  "codex": {
+    "mode": "ephemeral",
+    "answer": 42,
+    "credentialFile": false
+  },
+  "github": {
+    "publicRead": 200
+  },
+  "deepgram": {
+    "duration": 10.650562,
+    "words": 27,
+    "first": 0,
+    "last": 9.76
+  },
+  "cloudflare": {
+    "plan": "Workers Free",
+    "gatewayCredit": 0,
+    "permissions": [
+      "Workers AI Read",
+      "Workers AI Edit"
+    ],
+    "expires": "2027-01-15"
+  },
+  "preflight": {
+    "routerOnlyExpired": 10,
+    "forcedBusy": [
+      {
+        "mode": "forced",
+        "id": 5,
+        "valid": false,
+        "ms": 3589,
+        "attempts": [
+          {
+            "model": "prime-intellect/intellect-4:free",
+            "status": 429,
+            "valid": false
+          },
+          {
+            "model": "z-ai/glm-5.3:free",
+            "status": 429,
+            "valid": false
+          }
+        ],
+        "neurons": 0,
+        "computerDollars": 0.000008358958746974066,
+        "due": 1798384070682,
+        "used": 2
+      },
+      {
+        "mode": "forced",
+        "id": 5,
+        "valid": false,
+        "ms": 185,
+        "attempts": [
+          {
+            "model": "prime-intellect/intellect-4:free",
+            "status": 429,
+            "valid": false
+          }
+        ],
+        "neurons": 0,
+        "computerDollars": 6.404080893893808e-7,
+        "error": "The free AI is busy. Nothing was charged for the AI. Try again later."
+      }
+    ]
+  },
+  "trials": [
+    [
+      {
+        "id": 0,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 1,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 2,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 3,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 4,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 5,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 6,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 7,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 8,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      },
+      {
+        "id": 9,
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "status": 410,
+        "valid": false
+      }
+    ],
+    [
+      {
+        "id": 0,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.418196,
+        "valid": true,
+        "inputTokens": 84,
+        "outputTokens": 24
+      },
+      {
+        "id": 1,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.45456,
+        "valid": true,
+        "inputTokens": 85,
+        "outputTokens": 25
+      },
+      {
+        "id": 2,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.490924,
+        "valid": true,
+        "inputTokens": 86,
+        "outputTokens": 26
+      },
+      {
+        "id": 3,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.481833,
+        "valid": true,
+        "inputTokens": 85,
+        "outputTokens": 26
+      },
+      {
+        "id": 4,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.390923,
+        "valid": true,
+        "inputTokens": 84,
+        "outputTokens": 23
+      },
+      {
+        "id": 5,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.00001,
+        "valid": true,
+        "inputTokens": 80,
+        "outputTokens": 10
+      },
+      {
+        "id": 6,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.00001,
+        "valid": true,
+        "inputTokens": 80,
+        "outputTokens": 10
+      },
+      {
+        "id": 7,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.009101,
+        "valid": true,
+        "inputTokens": 81,
+        "outputTokens": 10
+      },
+      {
+        "id": 8,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.00001,
+        "valid": true,
+        "inputTokens": 80,
+        "outputTokens": 10
+      },
+      {
+        "id": 9,
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "status": 200,
+        "neurons": 1.00001,
+        "valid": true,
+        "inputTokens": 80,
+        "outputTokens": 10
+      }
+    ],
+    [
+      {
+        "id": 0,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 4.509136,
+        "valid": true,
+        "inputTokens": 134,
+        "outputTokens": 76
+      },
+      {
+        "id": 1,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 5.281871,
+        "valid": true,
+        "inputTokens": 136,
+        "outputTokens": 103
+      },
+      {
+        "id": 2,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 4.600046,
+        "valid": true,
+        "inputTokens": 136,
+        "outputTokens": 78
+      },
+      {
+        "id": 3,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 5.072778,
+        "valid": true,
+        "inputTokens": 135,
+        "outputTokens": 96
+      },
+      {
+        "id": 4,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 4.027313,
+        "valid": true,
+        "inputTokens": 133,
+        "outputTokens": 59
+      },
+      {
+        "id": 5,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 3.645491,
+        "valid": true,
+        "inputTokens": 127,
+        "outputTokens": 49
+      },
+      {
+        "id": 6,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 3.645491,
+        "valid": true,
+        "inputTokens": 127,
+        "outputTokens": 49
+      },
+      {
+        "id": 7,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 4.00004,
+        "valid": true,
+        "inputTokens": 127,
+        "outputTokens": 62
+      },
+      {
+        "id": 8,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 3.618218,
+        "valid": true,
+        "inputTokens": 127,
+        "outputTokens": 48
+      },
+      {
+        "id": 9,
+        "model": "@cf/openai/gpt-oss-20b",
+        "status": 200,
+        "neurons": 3.618218,
+        "valid": true,
+        "inputTokens": 127,
+        "outputTokens": 48
+      }
+    ],
+    [
+      {
+        "id": 0,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 7.225846,
+        "valid": true,
+        "inputTokens": 102,
+        "outputTokens": 22
+      },
+      {
+        "id": 1,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 7.688792,
+        "valid": true,
+        "inputTokens": 104,
+        "outputTokens": 24
+      },
+      {
+        "id": 2,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 7.893597,
+        "valid": true,
+        "inputTokens": 104,
+        "outputTokens": 25
+      },
+      {
+        "id": 3,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 7.893597,
+        "valid": true,
+        "inputTokens": 104,
+        "outputTokens": 25
+      },
+      {
+        "id": 4,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 6.994373,
+        "valid": true,
+        "inputTokens": 101,
+        "outputTokens": 21
+      },
+      {
+        "id": 5,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 4.554842,
+        "valid": true,
+        "inputTokens": 94,
+        "outputTokens": 10
+      },
+      {
+        "id": 6,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 4.554842,
+        "valid": true,
+        "inputTokens": 94,
+        "outputTokens": 10
+      },
+      {
+        "id": 7,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 4.554842,
+        "valid": true,
+        "inputTokens": 94,
+        "outputTokens": 10
+      },
+      {
+        "id": 8,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 4.554842,
+        "valid": true,
+        "inputTokens": 94,
+        "outputTokens": 10
+      },
+      {
+        "id": 9,
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "status": 200,
+        "neurons": 4.554842,
+        "valid": true,
+        "inputTokens": 94,
+        "outputTokens": 10
+      }
+    ]
+  ],
+  "visitors": [
+    {
+      "mode": "visitors",
+      "id": 0,
+      "valid": true,
+      "ms": 1250,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.418196,
+          "valid": true,
+          "inputTokens": 84,
+          "outputTokens": 24
+        }
+      ],
+      "neurons": 1.418196,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.0000030082772497785584,
+      "cooldownMs": 2996
+    },
+    {
+      "mode": "visitors",
+      "id": 1,
+      "valid": true,
+      "ms": 3769,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.463651,
+          "valid": true,
+          "inputTokens": 86,
+          "outputTokens": 25
+        }
+      ],
+      "neurons": 1.463651,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.000008583970474296806,
+      "cooldownMs": 2996
+    },
+    {
+      "mode": "visitors",
+      "id": 2,
+      "valid": true,
+      "ms": 12938,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.490924,
+          "valid": true,
+          "inputTokens": 86,
+          "outputTokens": 26
+        }
+      ],
+      "neurons": 1.490924,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.00002784489429567706,
+      "cooldownMs": 2997
+    },
+    {
+      "mode": "visitors",
+      "id": 3,
+      "valid": true,
+      "ms": 3829,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.481833,
+          "valid": true,
+          "inputTokens": 85,
+          "outputTokens": 26
+        }
+      ],
+      "neurons": 1.481833,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.000008135883835807363,
+      "cooldownMs": 2997
+    },
+    {
+      "mode": "visitors",
+      "id": 4,
+      "valid": true,
+      "ms": 4050,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.381832,
+          "valid": true,
+          "inputTokens": 83,
+          "outputTokens": 23
+        }
+      ],
+      "neurons": 1.381832,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.00000861581811070315,
+      "cooldownMs": 2996
+    },
+    {
+      "mode": "visitors",
+      "id": 5,
+      "valid": true,
+      "ms": 3525,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.00001,
+          "valid": true,
+          "inputTokens": 80,
+          "outputTokens": 10
+        }
+      ],
+      "neurons": 1.00001,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.0000074983569707812545,
+      "cooldownMs": 2996
+    },
+    {
+      "mode": "visitors",
+      "id": 6,
+      "valid": true,
+      "ms": 3517,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.00001,
+          "valid": true,
+          "inputTokens": 80,
+          "outputTokens": 10
+        }
+      ],
+      "neurons": 1.00001,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.000007505339532395865,
+      "cooldownMs": 2997
+    },
+    {
+      "mode": "visitors",
+      "id": 7,
+      "valid": true,
+      "ms": 3519,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.00001,
+          "valid": true,
+          "inputTokens": 80,
+          "outputTokens": 10
+        }
+      ],
+      "neurons": 1.00001,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.000007500683563333368,
+      "cooldownMs": 2995
+    },
+    {
+      "mode": "visitors",
+      "id": 8,
+      "valid": true,
+      "ms": 3892,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.00001,
+          "valid": true,
+          "inputTokens": 80,
+          "outputTokens": 10
+        }
+      ],
+      "neurons": 1.00001,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.00000828355845278664,
+      "cooldownMs": 2994
+    },
+    {
+      "mode": "visitors",
+      "id": 9,
+      "valid": true,
+      "ms": 3527,
+      "attempts": [
+        {
+          "model": "@cf/google/gemma-4-26b-a4b-it",
+          "status": 200,
+          "neurons": 1.00001,
+          "valid": true,
+          "inputTokens": 80,
+          "outputTokens": 10
+        }
+      ],
+      "neurons": 1.00001,
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "aiCost": 0,
+      "computerDollars": 0.000007515119049739544,
+      "cooldownMs": 2997
+    }
+  ],
+  "blockedCloud": {
+    "mode": "forced",
+    "id": 5,
+    "valid": true,
+    "ms": 559,
+    "attempts": [
+      {
+        "model": "prime-intellect/intellect-4:free",
+        "status": 200,
+        "valid": true
+      }
+    ],
+    "neurons": 0,
+    "model": "prime-intellect/intellect-4:free",
+    "aiCost": 0,
+    "computerDollars": 0.0000014222345529037315,
+    "cooldownMs": 2997
+  },
+  "ledger": {
+    "neurons": 704.132971,
+    "router": 20,
+    "calls": 102
+  }
+}

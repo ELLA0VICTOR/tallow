@@ -36,5 +36,5 @@ export function compare(own: Usage, factor: number, report: Report, repeated = f
   const action = difference <= 0.1 + Number.EPSILON ? "pass"
     : !repeated && difference <= 0.25 + Number.EPSILON ? "repeat" : "fail"
   return { measured, fly, difference, action, factor,
-    nextFactor: Math.max(1, fly / dollars(own)), coversUntil: row.last_recorded_at }
+    nextFactor: Math.max(1, factor, fly / dollars(own)), coversUntil: row.last_recorded_at }
 }

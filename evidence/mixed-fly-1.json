@@ -1,0 +1,27 @@
+{
+  "start": "2026-12-26T22:10:47.037Z",
+  "usage": [
+    {
+      "start": "2026-12-26T22:10:47.037Z",
+      "end": "2026-12-26T22:11:44.167Z",
+      "sprite_ref": "default/tallow-house",
+      "last_recorded_at": "2026-12-26T22:11:44.000Z",
+      "cpu_time_sec": 49.191479693000005,
+      "reserved_memory_byte_sec": 33175357472.768,
+      "hot_storage_byte_sec": 10017862220.522999,
+      "storage_byte_sec": 12477574313.96,
+      "suspend_storage_byte_sec": 0,
+      "storage_request_attempts": 115.355,
+      "storage_read_requests": 16.167,
+      "storage_write_requests": 99.188,
+      "storage_delete_requests": 0,
+      "network_ingress_bytes": 0,
+      "network_egress_bytes": 2696.554,
+      "storage_ingress_bytes": 239446.703,
+      "storage_egress_bytes": 269897.514
+    }
+  ],
+  "end": "2026-12-26T22:11:44.167Z",
+  "partial": false,
+  "interval": null
+}

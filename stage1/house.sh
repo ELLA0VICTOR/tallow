@@ -54,4 +54,4 @@ if [ "$1" = check ]; then
   echo "Workload counters and controllers ready"
   exit 0
 fi
-bin/node --experimental-strip-types stage1/house.ts "$parent" "$1" "$(du -sb /opt/tallow | cut -f1)"
+bin/node --experimental-strip-types stage1/house.ts "$parent" "$1" "$(du -sb /opt/tallow | cut -f1)" "${2:-stage1}"
