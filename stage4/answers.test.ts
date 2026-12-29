@@ -68,3 +68,29 @@ test("pricing uses comparable successful runs and retains the live reserve",()=>
   assert.equal(quote({...s,history},"voice",20).price_cents,0.06)
   assert.equal(quote({...s,history},"voice",20).usual_seconds,6)
 })
+
+
+import {watchChange} from "./house/jobs.ts"
+test("a watch saves before dispatch and cannot promise a new price",async()=>{
+  const steps:string[]=[]
+  const save=async()=>{steps.push("saved")}
+  const order={id:"held-1",kind:"brief" as const,price:6000000,held:true}
+  const enqueue=async()=>{steps.push("queued")}
+  await watchChange(false,save,{order,enqueue})
+  assert.deepEqual(steps,[])
+  await watchChange(true,save,{order,enqueue})
+  assert.deepEqual(steps,["saved","queued"])
+  await assert.rejects(watchChange(true,save,{order:{...order,held:false},enqueue}))
+  assert.equal(steps.length,3)
+})
+
+
+import {assess} from "./house/anything.ts"
+test("open work refuses outside actions before quoting and uses plain size bands",()=>{
+  for(const s of ["Pay a bill","Buy a ticket","Post publicly","Message him","Send an email","Log in as me",
+      "Access a new account","Sign-in as someone else","p\u200bay now","Transfer funds"])
+    assert.equal(assess(s).price,undefined)
+  assert.equal(assess("Make a packing list").price,5000000)
+  assert.equal(assess("x".repeat(300)).price,15000000)
+  assert.equal(assess("x".repeat(3000)).price,40000000)
+})

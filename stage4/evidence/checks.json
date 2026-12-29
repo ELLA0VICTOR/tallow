@@ -1,0 +1,135 @@
+{
+  "watch": {
+    "url": "https://fly.io/hackmas/",
+    "snapshot_sha256": "4d96e283fcd9e6429bd863e5bddb76ac3ec5805a2a8f2ccdba4fb6cb5416e5fc",
+    "ignored": 20,
+    "harmless": 20,
+    "detected": 10,
+    "changed": 10,
+    "automation": {
+      "enabled": false,
+      "name": "tallow-check-4-dec29",
+      "last_triggered_at": "2026-12-29T15:54:38Z",
+      "last_exit_code": 0,
+      "last_finished_at": "2026-12-29T15:54:43Z",
+      "last_error": null
+    },
+    "started_from": "cold",
+    "removed": true
+  },
+  "pdf": [
+    {
+      "pages": 32,
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+    },
+    {
+      "pages": 48,
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+    },
+    {
+      "pages": 64,
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "pages": 48,
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+    },
+    {
+      "pages": 36,
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+    }
+  ],
+  "video_review": {
+    "method": "Viewed three decoded frames per clip including the first take. Original wide picture fits above captions. Transitions within the source are preserved. Speech recognition sometimes misheard proper nouns.",
+    "contact_sheets": [
+      {
+        "id": "cl03-0-clip-1",
+        "sha256": "c1535fbf375e8742eba33d961d4d246b1221eea5af686f3b440fcbacb0a326ee"
+      },
+      {
+        "id": "cl03-0-clip-2",
+        "sha256": "b4e13a8e8e4213b2af48a28901d2da7f2fcedeafedee0e454539452c45643e7c"
+      },
+      {
+        "id": "cl03-1-clip-1",
+        "sha256": "9306b30301486392f0eb3b9bc8ee6532894dabe14a1c136f3ec846561de7f068"
+      },
+      {
+        "id": "cl03-1-clip-2",
+        "sha256": "8b4b53193ca810d31d46ca409e9bf9ae7ad472ef2570e6836aac5bf84463b0e3"
+      },
+      {
+        "id": "cl03-2-clip-1",
+        "sha256": "dcc453175cf28898a984a6804d58f50e2959ec3a3e2b6fecb99bef7569421308"
+      },
+      {
+        "id": "cl03-2-clip-2",
+        "sha256": "345169b693cadaf293e0bc141404e2c07c1e6cc5e9563964467ed19188a96683"
+      },
+      {
+        "id": "cl03-3-clip-1",
+        "sha256": "8348f5d22fb5af477893ef10bc769a7cf3b01e52a525011d3789f9da407690d8"
+      },
+      {
+        "id": "cl03-3-clip-2",
+        "sha256": "b2581b872b1df09fd0b0c4c4dc5cda1d467df51fcd644ff0b3a87981ee5d9c3e"
+      },
+      {
+        "id": "cl03-4-clip-1",
+        "sha256": "e217c18817beaa86035e6990d3d8bc7c05dad11d538f475c9c94a225374ba694"
+      },
+      {
+        "id": "cl04-0-clip-1",
+        "sha256": "c1535fbf375e8742eba33d961d4d246b1221eea5af686f3b440fcbacb0a326ee"
+      },
+      {
+        "id": "cl04-0-clip-2",
+        "sha256": "85d090a1c2efc2037789edc87d4591803c1b59cea042a92682811466f1550f3b"
+      },
+      {
+        "id": "cl04-1-clip-1",
+        "sha256": "b2d3b3c557265551aa81fab28d8efae02a943cdbdf927fa9848355af06446e39"
+      },
+      {
+        "id": "cl04-1-clip-2",
+        "sha256": "fec51c5309d59062425a2eaed19bc0645fecd616cb8e0f00522409f880827d6e"
+      },
+      {
+        "id": "cl04-2-clip-1",
+        "sha256": "813f6f6a451dcb891ab167d4c387cf23e93985444894d2428d3a0be960b64b09"
+      },
+      {
+        "id": "cl04-2-clip-2",
+        "sha256": "1eb28ef866ece74a039790e33e7aa5364932b30123f9d156383de48f71872528"
+      },
+      {
+        "id": "cl04-3-clip-1",
+        "sha256": "002a4f0777614f69d3333395b16be8e8a373ae2364db34b0cfb7162f40d1fb0f"
+      },
+      {
+        "id": "cl04-3-clip-2",
+        "sha256": "bc2a0805b8103da8d8be491a4741d19efeea192e30044c962280b94a5e037b7a"
+      },
+      {
+        "id": "cl04-4-clip-1",
+        "sha256": "552aa51bdd948d8267705ede92f5ff50eeb394e88e80b890d5f96d0ad9170e0f"
+      },
+      {
+        "id": "cl04-4-clip-2",
+        "sha256": "58daedcb7be054e2797eeb68e969a9e376b49704dd900180f0551fc8e00429f1"
+      },
+      {
+        "id": "night2-0-clip-1",
+        "sha256": "8114937c961d54ddcaa3f2e5c17282c742f32b5e6148af99122728fdb64f8bce"
+      },
+      {
+        "id": "night2-0-clip-2",
+        "sha256": "2931db1faaf5dc3716ca2d7327f38d50d6ce0eed368709d15e1c4529413e62b4"
+      }
+    ]
+  },
+  "sound": {
+    "method": "Ten synthetic voices with Flite and eSpeak. Timing compares embedded subtitles with returned word times.",
+    "example_sha256": "e144cef05a994a23059bb41bf2e02a58af495482704831934fb65ba6ad80c415"
+  }
+}

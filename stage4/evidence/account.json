@@ -1,0 +1,16 @@
+{
+  "unit": "cents",
+  "plan": "Free Plan",
+  "billing_snapshot": {"usage": 15, "credit_used": 15, "total": 0},
+  "spend_limits": {
+    "tallow-house": {"limit": 100, "reached": false, "status": "cold"},
+    "tallow-porch": {"limit": 50, "reached": false, "status": "cold"}
+  },
+  "usage_snapshot": {
+    "through": "2026-12-29T18:35:30Z",
+    "month": {"start": "2026-12-01T00:00:00Z", "partial": true, "total": 20.2860118},
+    "stage": {"start": "2026-12-29T15:32:15Z", "partial": true, "tallow-house": 4.061075, "tallow-porch": 1.2629831},
+    "note": "Independent Fly usage queries at published rates. Both results were provisional. Billing has its own reporting delay."
+  },
+  "receipts": {"settled": 110, "over_quote": 0, "estimated": 3, "outstanding_holds": 0}
+}

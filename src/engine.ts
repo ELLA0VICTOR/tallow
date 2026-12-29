@@ -93,7 +93,7 @@ export class Engine extends Meter {
     return total(measured.live)
   }
   override finish(_:number|bigint,_cost:number,state:string,_reason:string){
-    if(state!=="done"&&state!=="failed"&&state!=="stopped") throw Error("Invalid terminal state")
+    if(state!=="done"&&state!=="partly"&&state!=="failed"&&state!=="stopped") throw Error("Invalid terminal state")
     this.tick()
     const to=stamp()
     const measured=this.currentUsage(0)

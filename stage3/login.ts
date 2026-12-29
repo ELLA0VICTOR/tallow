@@ -8,13 +8,17 @@ import { readLimit } from "../stage1/guard.ts"
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 })
 const pub = publicKey.export({ type: "spki", format: "der" }).toString("base64")
+// Explicit device reapproval in the existing broker home. No backup,
+// desktop credentials or second credential file on disk.
+const replace=process.argv[2]==="--switch"
 const script = [
   "set -eu",
   "umask 077",
   "test ! -L /opt/tallow/identity",
   "install -d -o tallow-broker -g tallow-broker -m 700 /opt/tallow/identity",
-  "test ! -e /opt/tallow/identity/auth.json",
-  "exec flock -n /run/tallow-auth.lock setpriv --reuid=tallow-broker --regid=tallow-broker --clear-groups --no-new-privs env -i HOME=/opt/tallow/identity /opt/tallow/bin/node --experimental-strip-types /opt/tallow/broker-login.ts " + pub
+  "test ! -L /opt/tallow/identity/auth.json",
+  replace?"test -f /opt/tallow/identity/auth.json":"test ! -e /opt/tallow/identity/auth.json",
+  "exec flock -n /run/tallow-auth.lock setpriv --reuid=tallow-broker --regid=tallow-broker --clear-groups --no-new-privs env -i HOME=/opt/tallow/identity /opt/tallow/bin/node --experimental-strip-types /opt/tallow/broker-login.ts " + pub + (replace?" switch":"")
 ].join("\n")
 console.log(readLimit("personal", "tallow-house", 100))
 const fly = spawn(join(homedir(), ".fly", "bin", "flyctl.exe"), [

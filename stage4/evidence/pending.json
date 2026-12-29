@@ -1,0 +1,187 @@
+[
+  {
+    "id": "night1-2",
+    "kind": "brief",
+    "price": 6000000,
+    "live": 1174561,
+    "source": "estimated",
+    "state": "done",
+    "seconds": 29.892797367,
+    "reason": "Checked the finished result",
+    "check": {
+      "points": 6,
+      "removed": 0,
+      "memory": false
+    },
+    "events": [
+      {
+        "t_ms": 0,
+        "type": "woke",
+        "say": "Ready to start",
+        "cents": 0
+      },
+      {
+        "t_ms": 97,
+        "type": "reading",
+        "say": "Reading the numbered pages",
+        "cents": 0.0144667
+      },
+      {
+        "t_ms": 6258,
+        "type": "thinking",
+        "say": "Reading evidence from 12 pages",
+        "cents": 0.0169185
+      },
+      {
+        "t_ms": 25517,
+        "type": "making",
+        "say": "Laying out the brief with page numbers",
+        "cents": 0.1148003
+      },
+      {
+        "t_ms": 27826,
+        "type": "checking",
+        "say": "Verified 6 quotes against their pages",
+        "cents": 0.1161601
+      },
+      {
+        "t_ms": 27827,
+        "type": "making",
+        "say": "Saving 1 checked files to Box",
+        "cents": 0.1161605
+      },
+      {
+        "t_ms": 29899,
+        "type": "sealed",
+        "say": "Checked the finished result",
+        "cents": 0.1174561
+      },
+      {
+        "t_ms": 29899,
+        "type": "asleep",
+        "say": "Resting between jobs",
+        "cents": 0.1174561
+      }
+    ],
+    "from": "2026-12-29T18:14:32.957Z",
+    "to": "2026-12-29T18:15:02.850Z"
+  },
+  {
+    "id": "night1-3",
+    "kind": "paperwork",
+    "price": 10000000,
+    "live": 967538,
+    "source": "estimated",
+    "state": "done",
+    "seconds": 15.697175548999997,
+    "reason": "Checked the finished result",
+    "check": {
+      "synthetic": true,
+      "box": true,
+      "missing": 2,
+      "doubles": 1,
+      "review": 0
+    },
+    "events": [
+      {
+        "t_ms": 0,
+        "type": "woke",
+        "say": "Ready to start",
+        "cents": 0
+      },
+      {
+        "t_ms": 523,
+        "type": "reading",
+        "say": "Reading 5 documents",
+        "cents": 0.0148133
+      },
+      {
+        "t_ms": 1285,
+        "type": "thinking",
+        "say": "Checking invoice totals and dates",
+        "cents": 0.0155424
+      },
+      {
+        "t_ms": 7210,
+        "type": "making",
+        "say": "Sorting copies into a workbook",
+        "cents": 0.0904093
+      },
+      {
+        "t_ms": 8105,
+        "type": "checking",
+        "say": "Checked 5 rows against their files",
+        "cents": 0.0914684
+      },
+      {
+        "t_ms": 8106,
+        "type": "making",
+        "say": "Saving 6 checked files to Box",
+        "cents": 0.0914687
+      },
+      {
+        "t_ms": 15702,
+        "type": "sealed",
+        "say": "Checked the finished result",
+        "cents": 0.0967538
+      },
+      {
+        "t_ms": 15702,
+        "type": "asleep",
+        "say": "Resting between jobs",
+        "cents": 0.0967538
+      }
+    ],
+    "from": "2026-12-29T18:15:21.443Z",
+    "to": "2026-12-29T18:15:37.140Z"
+  },
+  {
+    "id": "night1-4",
+    "kind": "watch",
+    "price": 500000,
+    "live": 149065,
+    "source": "estimated",
+    "state": "done",
+    "seconds": 0.43899032699999996,
+    "reason": "Checked the finished result",
+    "check": {
+      "changed": false,
+      "old": "8158c91a1129d76c3499e8594d1ac7fbe0f21a6c7ccf739cef56cf416e1aaac6",
+      "current": "8158c91a1129d76c3499e8594d1ac7fbe0f21a6c7ccf739cef56cf416e1aaac6"
+    },
+    "events": [
+      {
+        "t_ms": 0,
+        "type": "woke",
+        "say": "Ready to start",
+        "cents": 0
+      },
+      {
+        "t_ms": 263,
+        "type": "reading",
+        "say": "Reading the watched page",
+        "cents": 0.0147679
+      },
+      {
+        "t_ms": 263,
+        "type": "checking",
+        "say": "Comparing readable text with the saved copy",
+        "cents": 0.014768
+      },
+      {
+        "t_ms": 441,
+        "type": "sealed",
+        "say": "Checked the finished result",
+        "cents": 0.0149065
+      },
+      {
+        "t_ms": 441,
+        "type": "asleep",
+        "say": "Resting between jobs",
+        "cents": 0.0149065
+      }
+    ],
+    "from": "2026-12-29T18:15:56.890Z",
+    "to": "2026-12-29T18:15:57.329Z"
+  }
+]

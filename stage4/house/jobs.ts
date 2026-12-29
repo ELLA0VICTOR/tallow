@@ -49,13 +49,19 @@ export async function bug(io:HouseIO,plan:BugPlan) {
   return result
 }
 
-export async function brief(io:HouseIO,file:string,question:string,recall=false){
+export async function brief(io:HouseIO,file:string,question:string,recall=false,knownId?:string){
+  let hits:number[]|undefined
+  if(recall && knownId && io.recall){
+    io.event("reading","Looking up the previous reading")
+    hits=await io.recall(knownId,question)
+  }
   io.event("reading","Reading the numbered pages")
   const doc=await step<{id:string,pages:Page[],count:number}>(io,"extract",{file,question})
   if(!io.remember || !io.recall) throw Error("Document memory is unavailable.")
   let pages=doc.pages
   if(recall){
-    const ids=new Set(await io.recall(doc.id,question))
+    if(knownId && doc.id!==knownId)throw Error("The document changed.")
+    const ids=new Set(hits??await io.recall(doc.id,question))
     pages=pages.filter(p=>ids.has(p.page))
     if(!pages.length) throw Error("I could not find this document in memory.")
   }else{
@@ -82,7 +88,7 @@ export async function paperwork(io:HouseIO,files:(Paper|string)[],bank:Charge[]=
   io.event("thinking","Checking invoice totals and dates")
   const answer=await io.think(prompt)
   io.event("making","Sorting copies into a workbook")
-  const result=await step<{file:string,copies:string[],missing:number,doubles:number,review:number}>(io,"paperwork",{...input,answer})
+  const result=await step<{file:string,copies:string[],missing:number,doubles:number,review:number,strays:number}>(io,"paperwork",{...input,answer})
   io.event("checking","Checked "+result.copies.length+" rows against their files")
   return result
 }
@@ -91,4 +97,18 @@ export async function watch(io:HouseIO,before:string,after:string){
   io.event("reading","Reading the watched page")
   io.event("checking","Comparing readable text with the saved copy")
   return step<{changed:boolean,oldHash:string,newHash:string,file:string}>(io,"watch",{before,after})
+}
+
+
+export type FollowUp={id:string,kind:"clips"|"brief"|"bug"|"paperwork",price:number,held:boolean}
+export async function watchChange<T>(change:boolean,save:()=>Promise<unknown>,follow?:{
+  order:FollowUp,enqueue:(order:FollowUp)=>Promise<T>}){
+  if(!change)return
+  await save()
+  if(!follow)return
+  const {order}=follow
+  if(!order.held||!Number.isSafeInteger(order.price)||order.price<100000||order.price>650000000||
+    !["clips","brief","bug","paperwork"].includes(order.kind))throw Error("Follow-up lacks an agreed hold")
+  // Enqueue under the original hold. The next job starts after the watch closes.
+  return follow.enqueue(order)
 }

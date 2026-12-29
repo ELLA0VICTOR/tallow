@@ -241,14 +241,23 @@ def compare(rows,answer,bank):
     for r in rows:
         ai=claims.get(r['index'],{})
         key=r['id'] or (ai.get('id') if isinstance(ai.get('id'),str) else '') or ''
-        double=r['digest'] in digests or (bool(key) and key in seen)
-        seen.add(key)
-        digests.add(r['digest'])
         try:
             verified=r['total'] is not None and amount(ai.get('amount'))==r['total']
         except (Refused,InvalidOperation):
             verified=False
         notes=[]
+        if verified and key and key not in statement and r.get('ext') in ('.png','.jpg','.jpeg'):
+            # Correct an O/0 OCR ambiguity only against a unique independently
+            # supplied reference and two matching amount readings.
+            candidates=[ref for ref in statement if ref.replace('O','0')==key.replace('O','0')]
+            if len(candidates)==1 and statement[candidates[0]]==r['total']:
+                key=candidates[0]
+                notes.append('OCR reference matched by amount')
+            elif candidates:
+                notes.append('please check reference')
+        double=r['digest'] in digests or (bool(key) and key in seen)
+        seen.add(key)
+        digests.add(r['digest'])
         if double: notes.append('duplicate')
         if not verified: notes.append('please check')
         if statement:

@@ -1,0 +1,414 @@
+{
+  "list": [
+    {
+      "kind": "clips",
+      "index": 5,
+      "id": "night2-0",
+      "price": 9400000,
+      "task": "clips5",
+      "count": 111
+    },
+    {
+      "kind": "bug",
+      "index": 1,
+      "id": "night2-1",
+      "price": 10000000,
+      "task": "bug1",
+      "count": 1
+    },
+    {
+      "kind": "brief",
+      "index": 1,
+      "id": "night2-2",
+      "price": 8800000,
+      "task": "brief1",
+      "count": 32
+    },
+    {
+      "kind": "paperwork",
+      "index": 2,
+      "id": "night2-3",
+      "price": 10000000,
+      "task": "paperwork2",
+      "count": 5
+    },
+    {
+      "kind": "watch",
+      "index": 0,
+      "id": "night2-4",
+      "price": 500000,
+      "task": "watch",
+      "count": 1
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 1,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "reading",
+      "say": "clips agreed at 0.94 cents",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "reading",
+      "say": "bug agreed at 1 cents",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "reading",
+      "say": "brief agreed at 0.88 cents",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "reading",
+      "say": "paperwork agreed at 1 cents",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "reading",
+      "say": "watch agreed at 0.05 cents",
+      "cents": 0
+    },
+    {
+      "t_ms": 4,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0
+    },
+    {
+      "t_ms": 24,
+      "type": "reading",
+      "say": "Getting the recording from Box",
+      "cents": 0.014444
+    },
+    {
+      "t_ms": 1726,
+      "type": "reading",
+      "say": "Checking the recording and its sound",
+      "cents": 0.015488
+    },
+    {
+      "t_ms": 4076,
+      "type": "listening",
+      "say": "Listening to 111 seconds",
+      "cents": 0.0166347
+    },
+    {
+      "t_ms": 5375,
+      "type": "thinking",
+      "say": "Comparing 213 complete passages",
+      "cents": 0.0175479
+    },
+    {
+      "t_ms": 16865,
+      "type": "making",
+      "say": "Fitting the picture and timing the captions",
+      "cents": 0.1356869
+    },
+    {
+      "t_ms": 27439,
+      "type": "checking",
+      "say": "Checked picture and sound in 2 clips",
+      "cents": 0.1638297
+    },
+    {
+      "t_ms": 27441,
+      "type": "making",
+      "say": "Saving 5 checked files to Box",
+      "cents": 0.1638333
+    },
+    {
+      "t_ms": 33950,
+      "type": "sealed",
+      "say": "Checked the finished result",
+      "cents": 0.0633792
+    },
+    {
+      "t_ms": 33950,
+      "type": "asleep",
+      "say": "Resting between jobs",
+      "cents": 0.0633792
+    },
+    {
+      "t_ms": 53412,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0.0633792
+    },
+    {
+      "t_ms": 53431,
+      "type": "reading",
+      "say": "Preparing the approved revision offline",
+      "cents": 0.077819
+    },
+    {
+      "t_ms": 54772,
+      "type": "reading",
+      "say": "Reading the approved source and tests",
+      "cents": 0.08026559999999999
+    },
+    {
+      "t_ms": 55316,
+      "type": "thinking",
+      "say": "Planning a regression test and a small fix",
+      "cents": 0.08063229999999999
+    },
+    {
+      "t_ms": 55318,
+      "type": "making",
+      "say": "Running the original and changed test suites",
+      "cents": 0.0806337
+    },
+    {
+      "t_ms": 106041,
+      "type": "checking",
+      "say": "Checked the new test and all previous tests",
+      "cents": 0.2038206
+    },
+    {
+      "t_ms": 106042,
+      "type": "making",
+      "say": "Opening a draft against the review branch",
+      "cents": 0.20382129999999998
+    },
+    {
+      "t_ms": 107360,
+      "type": "sealed",
+      "say": "Checked the finished result",
+      "cents": 0.19103509999999999
+    },
+    {
+      "t_ms": 107360,
+      "type": "asleep",
+      "say": "Resting between jobs",
+      "cents": 0.19103509999999999
+    },
+    {
+      "t_ms": 126609,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0.1910351
+    },
+    {
+      "t_ms": 126628,
+      "type": "reading",
+      "say": "Reading the numbered pages",
+      "cents": 0.2054734
+    },
+    {
+      "t_ms": 143868,
+      "type": "thinking",
+      "say": "Reading evidence from 12 pages",
+      "cents": 0.22638980000000003
+    },
+    {
+      "t_ms": 151936,
+      "type": "making",
+      "say": "Laying out the brief with page numbers",
+      "cents": 0.31541450000000004
+    },
+    {
+      "t_ms": 152292,
+      "type": "checking",
+      "say": "Verified 6 quotes against their pages",
+      "cents": 0.3158247
+    },
+    {
+      "t_ms": 152294,
+      "type": "making",
+      "say": "Saving 1 checked files to Box",
+      "cents": 0.3158271
+    },
+    {
+      "t_ms": 154146,
+      "type": "sealed",
+      "say": "Checked the finished result",
+      "cents": 0.22628610000000002
+    },
+    {
+      "t_ms": 154146,
+      "type": "asleep",
+      "say": "Resting between jobs",
+      "cents": 0.22628610000000002
+    },
+    {
+      "t_ms": 173903,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0.2262861
+    },
+    {
+      "t_ms": 174504,
+      "type": "reading",
+      "say": "Reading 5 documents",
+      "cents": 0.24116769999999998
+    },
+    {
+      "t_ms": 175337,
+      "type": "thinking",
+      "say": "Checking invoice totals and dates",
+      "cents": 0.24194159999999998
+    },
+    {
+      "t_ms": 182751,
+      "type": "making",
+      "say": "Sorting copies into a workbook",
+      "cents": 0.31817019999999996
+    },
+    {
+      "t_ms": 183473,
+      "type": "checking",
+      "say": "Checked 5 rows against their files",
+      "cents": 0.3191464
+    },
+    {
+      "t_ms": 183473,
+      "type": "making",
+      "say": "Saving 6 checked files to Box",
+      "cents": 0.3191466
+    },
+    {
+      "t_ms": 190769,
+      "type": "sealed",
+      "say": "Checked the finished result",
+      "cents": 0.2518296
+    },
+    {
+      "t_ms": 190769,
+      "type": "asleep",
+      "say": "Resting between jobs",
+      "cents": 0.2518296
+    },
+    {
+      "t_ms": 208198,
+      "type": "woke",
+      "say": "Ready to start",
+      "cents": 0.2518296
+    },
+    {
+      "t_ms": 208458,
+      "type": "reading",
+      "say": "Reading the watched page",
+      "cents": 0.2665917
+    },
+    {
+      "t_ms": 208458,
+      "type": "checking",
+      "say": "Comparing readable text with the saved copy",
+      "cents": 0.2665917
+    },
+    {
+      "t_ms": 208647,
+      "type": "sealed",
+      "say": "Checked the finished result",
+      "cents": 0.2532223
+    },
+    {
+      "t_ms": 208647,
+      "type": "asleep",
+      "say": "Resting between jobs",
+      "cents": 0.2532223
+    },
+    {
+      "t_ms": 208652,
+      "type": "sealed",
+      "say": "Morning receipt for 5 jobs",
+      "cents": 0.2532223
+    }
+  ],
+  "receipt": {
+    "rows": [
+      {
+        "id": "night2-0",
+        "kind": "clips",
+        "state": "done",
+        "price": 0.94,
+        "cost": 0.0633792,
+        "cost_is": "from Fly.io's count",
+        "check": {
+          "clips": [
+            {
+              "seconds": 35.56,
+              "wordCount": 111,
+              "start": 2.6399999,
+              "end": 38.17
+            },
+            {
+              "seconds": 36.37,
+              "wordCount": 114,
+              "start": 66.7,
+              "end": 103.065
+            }
+          ],
+          "box": true
+        }
+      },
+      {
+        "id": "night2-1",
+        "kind": "bug",
+        "state": "done",
+        "price": 1,
+        "cost": 0.1276559,
+        "cost_is": "from Fly.io's count",
+        "check": {
+          "url": "https://github.com/ELLA0VICTOR/trove/pull/1",
+          "before": "# tests 1\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0",
+          "after": "# tests 1\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0"
+        }
+      },
+      {
+        "id": "night2-2",
+        "kind": "brief",
+        "state": "done",
+        "price": 0.88,
+        "cost": 0.035251,
+        "cost_is": "from Fly.io's count",
+        "check": {
+          "points": 6,
+          "removed": 0,
+          "memory": false
+        }
+      },
+      {
+        "id": "night2-3",
+        "kind": "paperwork",
+        "state": "done",
+        "price": 1,
+        "cost": 0.0255435,
+        "cost_is": "from Fly.io's count",
+        "check": {
+          "synthetic": true,
+          "box": true,
+          "missing": 1,
+          "doubles": 1,
+          "review": 0,
+          "strays": 1
+        }
+      },
+      {
+        "id": "night2-4",
+        "kind": "watch",
+        "state": "done",
+        "price": 0.05,
+        "cost": 0.0013927,
+        "cost_is": "from Fly.io's count",
+        "check": {
+          "changed": false,
+          "old": "8158c91a1129d76c3499e8594d1ac7fbe0f21a6c7ccf739cef56cf416e1aaac6",
+          "current": "8158c91a1129d76c3499e8594d1ac7fbe0f21a6c7ccf739cef56cf416e1aaac6"
+        }
+      }
+    ],
+    "price": 3.87,
+    "cost": 0.2532223
+  }
+}

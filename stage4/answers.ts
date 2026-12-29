@@ -5,17 +5,17 @@ import {randomUUID} from "node:crypto"
 const titles={film:"film",bugfix:"draft fix",papers:"workbook",letter:"brief",watch:"watch report",robbery:"runaway test"}
 type Kind=keyof typeof titles
 type Work=Exclude<Task,"isolation">
-const types:Record<Work,Kind>={voice:"film",clips:"film",bug:"bugfix",paperwork:"papers",brief:"letter",
+const types:Record<Work,Kind>={small:"letter",medium:"letter",large:"letter",voice:"film",clips:"film",bug:"bugfix",paperwork:"papers",brief:"letter",
   recall:"letter",page:"letter",watch:"watch",robbery:"robbery"}
 type Person="visitor"|"victor"
 export type RecordView={
-  id:string, task:Work, by:Person, state:"held"|"running"|"done"|"failed"|"stopped"|"lost",
+  id:string, task:Work, by:Person, state:"partly"|"held"|"running"|"done"|"failed"|"stopped"|"lost",
   price:number,cost:number,settled:boolean,seconds:number,check:string,events:Event[],
   finished_at:string|null,file_url:string|null,preview_url:string|null,public_url:string|null,listed:boolean
 }
 export type Snapshot={
   remaining:number,awake:boolean,fly_count:{cents:number,at:string},porch_open:boolean,opens_at:string|null,
-  jobs:RecordView[], history:{kind:Task,units:number,live?:number,state:string,seconds:number,count?:number}[]
+  jobs:RecordView[], history:{kind:Task,units:number,live?:number,review?:string,state:string,seconds:number,count?:number}[]
 }
 
 // The door authenticates the viewer and verifies possession of the private link
@@ -32,7 +32,7 @@ export function state(s:Snapshot){
 }
 export function quote(s:Snapshot,task:Work,count=1,quote_id:string=randomUUID()){
   if(!Number.isSafeInteger(count)||count<1||count>1e6||!Object.hasOwn(types,task))throw Error("Invalid job")
-  const samples=s.history.filter(v=>v.kind===task&&v.state==="done")
+  const samples=s.history.filter(v=>v.kind===task&&v.state==="done"&&!v.review)
   const price=priceFor(task,s.history,count)
   const usual=samples.length?Math.round(samples.reduce((n,v)=>n+v.seconds/(v.count??1),0)*count/samples.length):null
   const refused=price>s.remaining?"There is not enough wax left.":null

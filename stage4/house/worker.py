@@ -10,7 +10,27 @@ sys.dont_write_bytecode = True
 from common import Refused
 
 
+def text_file(answer):
+    import re
+    from common import require
+    require(isinstance(answer,dict) and set(answer)=={'state','text','missing'})
+    state,text,missing=(answer[k] for k in ['state','text','missing'])
+    require(state in ('done','partly','refused') and isinstance(text,str) and isinstance(missing,str))
+    require(len(text)<=64000 and len(missing)<=600 and '\x00' not in text+missing)
+    require((state=='done')==(not missing.strip()) and (state=='refused')==(not text.strip()))
+    require(not re.search(r'(?i)\b(?:sk-[a-z0-9_-]{15,}|bearer\s+\S{12,}|gh[pousr]_[a-z0-9_]{15,}|api[_ ]?key\s*[:=])',text+missing))
+    outcome={'done':'Done, here is the file.','partly':'Partly done, here is what is missing.',
+             'refused':"I can't do that, and here is why."}[state]
+    body=(outcome+'\n'+missing.strip()+'\n\n'+text.strip()+'\n').encode('utf8')
+    with open('answer.txt','xb') as f:
+        f.write(body)
+    require(Path('answer.txt').read_bytes()==body)
+    return dict(state=state,file='answer.txt')
+
+
 def dispatch(action, args):
+    if action=='text_file':
+        return text_file(**args)
     if action in ('probe', 'audio', 'sentences', 'clips'):
         import media
         return getattr(media, action)(**args)

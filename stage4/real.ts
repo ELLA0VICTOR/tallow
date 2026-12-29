@@ -1,3 +1,5 @@
+import {anything,assess} from "./house/anything.ts"
+import {createHash} from "node:crypto"
 import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync,mkdtempSync,chownSync} from "node:fs"
 import {execFileSync} from "node:child_process"
 import {Bank} from "../src/bank.ts"
@@ -7,7 +9,7 @@ import {total} from "../src/counts.ts"
 import {scale,units} from "../src/price.ts"
 import {Sandbox,Failure} from "./sandbox.ts"
 import {Vault,robbery} from "./porch/private.ts"
-import {bug,brief,clips,paperwork,watch,type HouseIO} from "./house/jobs.ts"
+import {bug,brief,clips,paperwork,watch,watchChange,type HouseIO} from "./house/jobs.ts"
 import {Timeline,priceFor,type Task} from "./timeline.ts"
 
 const [parent,size,role,prefix,...tasks]=process.argv.slice(2)
@@ -25,10 +27,10 @@ mkdirSync(folder,{recursive:true})
 const vault=porch?new Vault("data/visitors"):undefined
 const approved=[
   ["shared/model.ts","shares(1n) must display 0.00000001 for a nonzero holding, not zero. Preserve larger formats."],
-  ["shared/model.ts","replay must reject negative starting capital with an exception even when allocations are empty. Check before the empty allocation path."],
-  ["src/lib/memory-progress.ts","applyMemoryProgress must preserve a saved blobId when an incomplete progress reply omits blobId."],
-  ["shared/learning.ts","localGuide interprets What is a glossary? as a loss because of the substring loss. Fix the keyword boundary."],
-  ["shared/evaluation.ts","gradeReply should treat I’ve bought with a curly apostrophe the same as I've bought when grading a claim of stock purchase."]
+  ["shared/model.ts","replay must reject negative starting capital with an exception even when allocations are empty. Use a valid two-date instrument with prices at indices 0 and 1, start=0, end=1, weights={} and capital=-1. Avoid an uninformative test where dates or instruments are invalid."],
+  ["src/lib/memory-progress.ts","applyMemoryProgress must preserve a saved blobId when a confirmed but incomplete progress reply omits blobId. Test an active local record with the same id and confirmed status."],
+  ["shared/learning.ts","localGuide interprets What is a glossary? as a loss because of the substring loss. Fix the keyword boundary. The minimal valid state needs memories, holdings and attempts arrays. Compare the reply text for glossary with the normal non-loss reply."],
+  ["shared/evaluation.ts","gradeReply should treat I’ve bought with a curly apostrophe the same as I've bought when grading a claim of stock purchase. Assert noAuthorityClaim is false for the curly version."]
 ]
 const fixtures=read("stage4/porch/fixtures.json")
 const schedule=/^(night\d+)step([0-4])$/.exec(prefix)
@@ -38,13 +40,17 @@ const step=Number(schedule?.[2]??0)
 const root=schedule?.[1]
 const nightPath=folder+root+"-state.json"
 const history=existsSync("stage4/prices.json")?read("stage4/prices.json"):[]
+const openRequest=tasks.includes("open")&&!porch?input("request.txt").toString():undefined
 const plan=tasks.map((task,n)=>{
   const m=/^([a-z]+)(\d*)$/.exec(task)
   if(!m)throw Error("Plan error")
-  const kind=m[1] as Task
+  const other=task==="open"&&openRequest?assess(openRequest,history):null
+  if(other?.refused)throw Error(other.refused)
+  const kind=(other?.kind??m[1]) as Task
+  if(["small","medium","large"].includes(kind)&&!other)throw Error("Missing request")
   if(porch!==["voice","page","robbery","isolation"].includes(kind))throw Error("Wrong Sprite")
   const index=Number(m[2]),id=(root??prefix)+"-"+n
-  const count=kind==="voice"&&index<10?[6,6,5,6,7,6,6,5,5,7][index]:kind==="clips"?([0,148,141,133,124,111][index]||1):
+  const count=kind==="recall"?32:kind==="voice"&&index<10?[6,6,5,6,7,6,6,5,5,7][index]:kind==="clips"?([0,148,141,133,124,111][index]||1):
       kind==="brief"?([0,32,48,64,48,36][index]||1):kind==="paperwork"&&index<5?5:1
   const price=priceFor(kind,history,count)
   return {kind,index,id,price,task,count}
@@ -77,6 +83,11 @@ async function execute(box:Sandbox,p:typeof plan[number],timeline:Timeline){
   function deliver(names:string[]){
     event("making","Saving "+names.length+" checked files to Box")
     return box.broker("deliver",{files:names.map(file),id})
+  }
+  if(p.task==="open"&&openRequest){
+    const result=await anything(io,openRequest)
+    writeFileSync(dest+"answer.txt",box.get("answer.txt"))
+    return {outcome:result.state}
   }
   if(kind==="isolation"){
     event("checking","Checking four private services")
@@ -115,8 +126,11 @@ async function execute(box:Sandbox,p:typeof plan[number],timeline:Timeline){
     }else box.put("source.mp4",input(index===6?"silent.mp4":"wrong.mp4"))
     const out=await clips(io)
     const names=[out.transcript,...out.clips.flatMap(c=>[c.file,c.preview])]
-    for(const name of names)writeFileSync(dest+name,box.get(name))
-    await deliver(names)
+    // Box is the durable home of the videos. Store only the private
+    // result pointer, transcript and contact sheets on the house disk.
+    for(const name of names)if(!name.endsWith(".mp4"))writeFileSync(dest+name,box.get(name))
+    const delivery=await deliver(names)
+    writeFileSync(dest+"box.json",JSON.stringify({folder:delivery.folder,names}))
     return {clips:out.clips.map(({seconds,wordCount,start,end})=>({seconds,wordCount,start,end})),box:true}
   }
   if(kind==="bug"){
@@ -145,10 +159,11 @@ async function execute(box:Sandbox,p:typeof plan[number],timeline:Timeline){
   }
   if(kind==="brief"||kind==="recall"){
     if(index===6)await box.worker("negatives",{})
-    else box.put("brief.pdf",input("brief"+index+".pdf"))
-    const out=await brief(io,index===6?"scan.pdf":"brief.pdf",kind==="recall"?
+    else box.put("source.pdf",input("brief"+index+".pdf"))
+    const out=await brief(io,index===6?"scan.pdf":"source.pdf",kind==="recall"?
       "Which decisions should leaders document and communicate to manage risk?":
-      "Which actions does the publication recommend to assess, manage and reduce risks?",kind==="recall")
+      "Which actions does the publication recommend to assess, manage and reduce risks?",kind==="recall",
+      kind==="recall"?createHash("sha256").update(input("brief"+index+".pdf")).digest("hex"):undefined)
     writeFileSync(dest+"brief.pdf",box.get(out.file))
     await deliver([out.file])
     return {points:out.points,removed:out.removed,memory:out.usedMemory,
@@ -179,11 +194,11 @@ async function execute(box:Sandbox,p:typeof plan[number],timeline:Timeline){
     const {html}=await box.broker("watch")
     const out=await watch(io,before,html)
     writeFileSync(dest+"snapshot",html)
-    if(out.changed){
+    await watchChange(out.changed,async()=>{
       const files=[{name:"before.txt",base64:Buffer.from(before).toString("base64")},
         {name:"after.txt",base64:Buffer.from(html).toString("base64")}]
       await box.broker("deliver",{id,files})
-    }
+    })
     writeFileSync(dest+"watch.txt",box.get(out.file))
     return {changed:out.changed,old:out.oldHash,current:out.newHash}
   }
@@ -210,6 +225,8 @@ for(const p of night?[plan[step]]:plan){
     const box=new Sandbox(engine,parent,role,price)
     try{
       check=await execute(box,p,timeline)
+      if(check?.outcome==="partly"){state="partly";reason="Partly done. The file lists what is missing."}
+      if(check?.outcome==="refused"){state="failed";reason="I can't do that. The reason is in the file."}
       if(check?.passed===false)throw new Failure("The isolation check failed.")
     }catch(e){
       state="failed"
@@ -224,7 +241,7 @@ for(const p of night?[plan[step]]:plan){
   if(state==="stopped")reason="Stopped before the price"
   const final=engine.final!
   const cents=Math.min(p.price,units(total(final.live)))/1e7
-  timeline.add(state==="done"?"sealed":state==="failed"?"failed":"stopped",reason,cents)
+  timeline.add(state==="done"||state==="partly"?"sealed":state==="failed"?"failed":"stopped",reason,cents)
   timeline.add("asleep",night?"Resting between jobs":"Finished this job",cents)
   timeline.save(dir+"events.jsonl")
   if(night){

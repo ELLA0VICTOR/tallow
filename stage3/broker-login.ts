@@ -7,8 +7,13 @@ import { existsSync,statSync,chmodSync } from "node:fs"
 
 const home = process.env.HOME!
 const login=process.argv[2]!=="verify"
+const replace=login&&process.argv[3]==="switch"
 if (home!=="/opt/tallow/identity" || process.getuid?.()!==statSync(home).uid || !process.getuid?.() ||
-    (statSync(home).mode & 0o777)!==0o700 || login===existsSync(home+"/auth.json")) throw Error("Wrong identity")
+    (statSync(home).mode & 0o777)!==0o700 || (!login||replace)!==existsSync(home+"/auth.json")) throw Error("Wrong identity")
+if(replace){
+  const st=statSync(home+"/auth.json")
+  if(!st.isFile()||st.uid!==process.getuid?.()||(st.mode & 0o777)!==0o600)throw Error("Wrong identity")
+}
 const server = spawn("/opt/s2-default/bin/codex", [
   "app-server", "--stdio", "-c", 'cli_auth_credentials_store="file"',
   "-c", 'forced_login_method="chatgpt"', "-c", "analytics.enabled=false"

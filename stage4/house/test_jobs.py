@@ -88,6 +88,25 @@ class Jobs(unittest.TestCase):
             self.assertIn('please check',rows[2]['status'])
             self.assertIn('missing from bank',rows[2]['status'])
 
+    def test_text_file(self):
+        for state,text,missing in [('done','A list',''),('partly','A draft','Need dates'),
+                                   ('refused','','Requires a payment')]:
+            with TemporaryDirectory() as tmp,chdir(tmp):
+                out=dispatch('text_file',dict(answer=dict(state=state,text=text,missing=missing)))
+                self.assertEqual(out['state'],state)
+                self.assertIn(text or missing,Path(out['file']).read_text())
+        with self.assertRaises(Refused):
+            dispatch('text_file',dict(answer=dict(state='done',text='',missing='')))
+
+    def test_photo_reference(self):
+        rows=[dict(index=1,total=1000,digest='abc',text='sample',id='TO01',ext='.jpg')]
+        answer=dict(rows=[dict(index=1,amount='10.00')])
+        bank=[dict(id='T001',amount='10.00')]
+        self.assertEqual(compare(rows,answer,bank)[1],[])
+        self.assertEqual(compare(rows,answer,[*bank,dict(id='T0O1',amount='10.00')])[1],['T001','T0O1'])
+        self.assertEqual(compare(rows,answer,[dict(id='T001',amount='12.00')])[1],['T001'])
+        self.assertEqual(compare(rows,dict(rows=[]),bank)[1],['T001'])
+
     def test_workbook(self):
         from openpyxl import load_workbook
         for seed in range(1,5):

@@ -129,18 +129,21 @@ The early margin matters. During the first house test, a 680 KiB disk burst push
 Five jobs that finish every time beat twenty that mostly do. Each ends in a file or a link Victor can open. Each has a check in plain code. A failed check is shown as failed.
 
 ### 5.1 Fix a bug and prove it (GitHub, Codex)
+- Stage 4 approval covers only ELLA0VICTOR/trove at a1b50e14cca005e85dd7bb9869df563d3ca808a5. Prepare an offline checkout of this revision and its locked dependencies. Draft targets must be tallow-review. The five approved branches are tallow/trove-1 through tallow/trove-5. Replays recheck the patch and the existing draft.
 - **In:** a repo of Victor's and an issue number or one sentence.
 - **Does:** clones, writes a test that shows the bug, fixes the code, runs the whole test suite, opens a DRAFT pull request.
 - **Check:** the new test fails on the old code and passes on the new code, and no test that passed before fails now. Both outputs go in the pull request.
 - **Limits:** only repos on a list Victor writes. Never merges. Never pushes to main. If the bug cannot be shown, it stops and says so.
 
 ### 5.2 Turn a recording into clips ready to post (Deepgram, Codex, ffmpeg)
+- Stage 4 uses five compressed recordings under 45 MiB each in Tallow in. Keep the full frame in an upper band and place highlighted captions below. Check sample frames from every output. The media worker writes to memory-backed scratch space, then the broker verifies durable uploads in Box. Timing checks cannot catch a misheard proper noun.
 - **In:** a video or sound file from Box. Keep Box multipart requests within 50 MiB total and each Deepgram call within 32,000,000 bytes. Shrink or split larger recordings first or refuse them with the reason.
 - **Does:** Deepgram returns words with times, Codex picks up to three moments, ffmpeg cuts upright clips with captions burned in.
 - **Out:** up to three MP4 files, 20 to 45 seconds, 720 by 1280, plus the full transcript.
 - **Check:** each clip starts and ends at a sentence edge, every caption word is in the transcript for that time, length and size are right, sound is present.
 
 ### 5.3 Sort a pile of paperwork (Box, Codex)
+- The December 29 rehearsal found no eligible personal receipts. All five piles are fictional. Each includes a photo, two number formats, a missing document, one extra document and one duplicate. Accept an OCR O/0 correction only against one unique reference with a bank amount matching both readings.
 - **In:** a Box folder of receipts, invoices (PDF or photo) and optionally a bank list.
 - **Does:** reads each one, renames copies as date, name, amount, files them in a new folder, builds one Excel workbook.
 - **Check:** each row links to its file; each amount is found twice, once by the AI and once by OCR or PDF text, or it is marked "please check"; totals add up; anything in one list and not the other is named, including doubles.
@@ -153,6 +156,7 @@ Five jobs that finish every time beat twenty that mostly do. Each ends in a file
 - **Pinecone's real work:** Tallow stores what it has read. A later question about the same document searches memory first and gets a smaller price. The receipt shows the price with and without that memory.
 
 ### 5.5 Keep watch and act (Sprites automations, Box)
+- Preserve the agreed follow-up hold before dispatch. The rehearsal compares a real snapshot of https://fly.io/hackmas/ with the live page. A paused automation triggered one real wake and was removed. The live text was unchanged.
 - **In:** a page, how often to look, and one of the four jobs above to do when it changes.
 - **Does:** a Sprites automation wakes it, compares the readable text, goes back to sleep. On a real change it saves before and after to Box and starts the follow-up job at the price agreed.
 - **Demo use:** it watches the Hack-mas page for the day's new partner challenge.
@@ -160,6 +164,7 @@ Five jobs that finish every time beat twenty that mostly do. Each ends in a file
 - **Limits:** at most 4 looks a day per page, 2 pages.
 
 ### 5.6 Anything else
+- The Stage 4 worker can produce a private text file. Unsupported work gets an explanation or a partial file. It cannot execute generated commands or access a service. The small, medium and large request bands end at 280, 2,500 and 20,000 normalized characters.
 - Victor types any job. Tallow picks a small, medium or large ceiling by plain rules, shows it, then tries on its real computer with Codex.
 - It must end one of three ways: "Done, here is the file", "Partly done, here is what is missing", or "I can't do that, and here is why". No fourth.
 - Refused before pricing: anything that pays, sends messages, posts publicly, logs in as someone, or touches accounts that are not connected.
@@ -168,6 +173,8 @@ Five jobs that finish every time beat twenty that mostly do. Each ends in a file
 Victor writes several jobs on one screen. Tallow prices each one, shows the total, and he presses one button to agree. It runs them in order, sleeps in between and leaves a morning receipt: job, price, real cost, check result, link to the file. A job that fails does not stop the others.
 
 ### 5.8 Starting prices (measured in a local prototype at Fly.io's prices; not on Fly.io)
+
+**December 29 measurements.** See [per-job prices](stage4/prices.json), [results and timelines](stage4/evidence/results.jsonl), [unsettled estimates](stage4/evidence/pending.json) and [the completed night](stage4/evidence/night2.json). Rejected jobs and incomplete fixture checks stay out of the pricing sample. Only exact, complete Fly intervals replace estimates. The stopping estimate is especially conservative for very short jobs. Keep the existing Stage 3 meter. A cold Codex start added a 2.814 MB write burst during the first night. Include the corresponding 400 ms stop margin in the fixed reserve. Release the unused portion. The memory follow-up offers 75 percent of the full quote, rounded down to whole hundredths of a cent.
 
 | Piece of work | Local cost |
 |---|---|

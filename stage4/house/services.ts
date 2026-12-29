@@ -30,11 +30,16 @@ function sameFile(file:Entry,data:Buffer){
 async function box(action:string,data:any){
   const base=await houseGateway("box")+"/2.0"
   async function request(suffix:string,body?:object){
-    const res=await fetch(base+suffix,{redirect:"error",signal:AbortSignal.timeout(90_000),
-      method:body?"POST":"GET",headers:body?{"content-type":"application/json"}:{},
-      body:body?JSON.stringify(body):undefined})
-    ensure(res.ok,"Box request failed ("+res.status+").")
-    return res
+    for(let n=0;;n++){
+      const res=await fetch(base+suffix,{redirect:"error",signal:AbortSignal.timeout(90_000),
+        method:body?"POST":"GET",headers:body?{"content-type":"application/json"}:{},
+        body:body?JSON.stringify(body):undefined})
+      if(res.ok)return res
+      await res.body?.cancel()
+      // Retry a transient read once. An ambiguous write must not be duplicated.
+      ensure(!body&&n===0&&[500,502,503,504].includes(res.status),"Box request failed ("+res.status+").")
+      await new Promise(resolve=>setTimeout(resolve,1000))
+    }
   }
   async function entries(id:string){
     const rows:Entry[]=[]
@@ -135,10 +140,16 @@ async function memory(action:"remember"|"recall", data:{id:string,pages?:Page[],
   ensure(typeof id==="string" && /^[a-f0-9]{64}$/.test(id))
   const namespace="tallow-reading"
   const base=await houseGateway("pinecone")+"/indexes/tallow-stage2-check"
-  async function post(path:string,payload:object){
+  async function post(path:string,payload:object,retry=true):Promise<{upsertedCount?:number,matches?:{id:string,metadata:Page&{doc:string}}[]}>{
     const reply=await fetch(base+path,{method:"POST",redirect:"error",signal:AbortSignal.timeout(20_000),
       headers:{"content-type":"application/json","X-Pinecone-Api-Version":"2025-10"},
       body:JSON.stringify({namespace,...payload})})
+    if(retry && [502,503,504].includes(reply.status)){
+      // Public extract IDs are deterministic. A repeat upsert is idempotent.
+      await reply.body?.cancel()
+      await new Promise(resolve=>setTimeout(resolve,1000))
+      return post(path,payload,false)
+    }
     ensure(reply.ok,"Document memory request failed ("+reply.status+").")
     return await reply.json() as {upsertedCount?:number,matches?:{id:string,metadata:Page&{doc:string}}[]}
   }

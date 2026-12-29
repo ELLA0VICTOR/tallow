@@ -4,7 +4,7 @@ import { appendFileSync, readFileSync, existsSync } from "node:fs"
 import { limits,scale,units,validate } from "./price.ts"
 
 export type Offer={id:string,kind:string,price:number}
-type Closed="done"|"failed"|"stopped"|"lost"
+type Closed="done"|"partly"|"failed"|"stopped"|"lost"
 const mono=()=>Number(process.hrtime.bigint()/1000000n)
 const boot=()=>process.platform==="linux"?readFileSync("/proc/sys/kernel/random/boot_id","utf8").trim():"test"
 const sha=(s:string)=>createHash("sha256").update(s).digest("hex")
