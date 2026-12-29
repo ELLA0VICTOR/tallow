@@ -20,13 +20,13 @@ function outputs(cwd: string) {
   return { bytes, files }
 }
 
-function populated(group: string) {
+export function populated(group: string) {
   const match = /^populated ([01])$/m.exec(readFileSync(group + "/cgroup.events", "utf8"))
   if (!match) throw new Error("Cannot check worker processes")
   return match[1] === "1"
 }
 
-async function drain(group: string) {
+export async function drain(group: string) {
   const deadline = now() + 2
   do {
     writeFileSync(group + "/cgroup.kill", "1")

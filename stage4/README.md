@@ -1,0 +1,13 @@
+# Stage 4 rehearsals
+
+The checked-in material contains code, synthetic fixtures, redacted job timelines, prices and Fly counters. Private inputs, media, repository checkouts, the controller's raw runs and private result links stay outside version control.
+
+## Boundaries
+
+- Run TypeScript tests with `npm test` and type checks with `npm run check`. The media tests need ffmpeg with libass and libx264. House tests use `python -B -m unittest discover -s stage4/house` with Pillow, reportlab, openpyxl and pypdf.
+- Install the guarded bundle under /opt/tallow on an existing Sprite after checking the account, monthly spend and limit. Run setup.sh as root for the corresponding role. Keep data root-only. Use trusted code and the exclusive supervisor lock. The worker gets a separate network namespace and a fresh job folder. All calls to a broker are constructed by the supervisor. No connector secret belongs in an input.
+- The CLI in real.ts is a rehearsal driver for named, numbered fixtures. It never takes an arbitrary shell command or GitHub destination. Its underlying job functions accept the actual inputs. Prices are in billionths of a dollar in the ledger and cents in the five page functions. The maximum observed live reserve above the settled cost is included in the fixed part. Workers are stopped using the Stage 3 estimator, which can be several times the final bill on subsecond tasks.
+- cold.ps1 times the fixed ten-case suites on Windows after checking the Sprite is cold. It includes the limit read, wake, execution and delivery of the ready signal. The example videos use synthetic Flite and eSpeak voices. Drift measures the encoded subtitle track against speech recognition times. Speech recognition can mishear a word.
+- night.ps1 drives five cold starts with one durable list of holds. Each step verifies the original plan before continuing. The last wake saves the combined JSONL timeline. The temporary watch automation was paused, run once on demand and removed. No repeating schedule was left behind.
+- settle.ps1 asks for exact Fly windows after the reporting delay. prices.ts rechecks them and builds the evidence and per-Sprite controller adjustments. close.ts runs under the exclusive lock on that Sprite, updates the bank and materializes the final timelines. A partial interval remains pending. A cold start edge of at most 15 ms with only storage counters must also balance individually against the full run across six counters. The check cannot substitute for a job interval.
+- The visitor vault expires links after 24 hours on read and sweeps on startup, read of an expired link and write. Physical removal during continuous sleep requires the future door's scheduled sweep. There is no public directory or page in this stage.

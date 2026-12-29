@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync } from "no
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { verified, type Report } from "../src/counts.ts"
-import { reconcile, windows, type Run } from "../src/reconcile.ts"
+import { boundary, reconcile, windows, type Run } from "../src/reconcile.ts"
 import { recordRun,statement } from "./receipts.ts"
 
 const [path,destination]=process.argv.slice(2)
@@ -33,14 +33,15 @@ try {
       let text:string
       try {
         text=execFileSync("powershell.exe",["-NoProfile","-ExecutionPolicy","Bypass","-File","stage1/usage.ps1",
-          "-Start",run.start,"-End",run.end,"-Windows",batch],{encoding:"utf8",timeout:150000,
+          "-Start",run.start,"-End",run.end,"-View",run.sprite==="tallow-porch"?"porch":"house","-Windows",batch],{encoding:"utf8",timeout:150000,
           windowsHide:true,stdio:["ignore","pipe","ignore"]})
       } catch { throw Error("Usage query failed for batch "+i) }
       data=JSON.parse(text)
     }
     if(data.length!==targets.length) throw Error("Incomplete response")
     for (const [k,target] of targets.entries()) {
-      try { verified(data[k],target.start,target.end) } catch {
+      try { verified(data[k],target.start,target.end,run.sprite) } catch {
+        try{boundary(run,data[k],target.start,target.end);continue}catch{}
         console.error({index:i+k,partial:data[k]?.partial,rows:data[k]?.usage?.length})
         throw Error("No complete settlement")
       }

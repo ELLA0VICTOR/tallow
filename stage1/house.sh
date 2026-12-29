@@ -54,7 +54,14 @@ if [ "$1" = check ]; then
   echo "Workload counters and controllers ready"
   exit 0
 fi
-if [ "$1" = core ]; then
+if [ "$1" = real ]; then
+  shift
+  if [ "$1" = house ]; then
+    exec 8>/run/tallow-auth.lock
+    flock -n 8
+  fi
+  bin/node --experimental-strip-types stage4/real.ts "$parent" "$(du -sb /opt/tallow | cut -f1)" "$@"
+elif [ "$1" = core ]; then
   shift
   bin/node --experimental-strip-types stage3/core.ts "$parent" "$(du -sb /opt/tallow | cut -f1)" "$@"
 elif [ "$1" = stage3 ]; then

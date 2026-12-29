@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "https://science.nasa.gov/mars/facts/",
+    "https://science.nasa.gov/saturn/facts/",
+    "https://science.nasa.gov/neptune/facts/",
+    "https://science.nasa.gov/earth/facts/",
+    "https://science.nasa.gov/jupiter/facts/",
+    "https://science.nasa.gov/venus/facts/",
+    "https://science.nasa.gov/mercury/facts/",
+    "https://science.nasa.gov/uranus/facts/",
+    "https://science.nasa.gov/moon/facts/",
+    "https://science.nasa.gov/sun/facts/"
+  ],
+  "voices": [
+    ["slt","We reached the market before sunrise. The first stall sold hot bread with orange jam."],
+    ["rms","On Friday the train leaves at seven. Please meet me near the green ticket office."],
+    ["awb","At the top of the hill the clouds began to clear. Even the smallest boats were visible."],
+    ["kal","Our little garden needs more water in summer. The yellow flowers open each morning."],
+    ["en-us+f5","I keep a small notebook beside the window. It is where I write down my plans for the day."],
+    ["en-gb-scotland+f2","The winter fair opens in the village tonight. There will be warm soup for everyone."],
+    ["en-us+m3","Three tables arrived this morning. We still need some chairs and a long blue rug."],
+    ["en-gb-x-rp+f3","At noon the sun was bright enough to light every room in the house."],
+    ["en-gb-x-gbclan+m5","Our guide took us along a narrow path to a stone bridge across the river."],
+    ["en-gb-x-gbcwmd+f4","The school library is open late on Tuesday. Bring your card and choose a book."]
+  ]
+}

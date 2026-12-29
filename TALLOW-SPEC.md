@@ -34,14 +34,14 @@ visitor / Victor
       |
    the door        Vercel (free plan): page, prices, queue, rate limits, saved results
       |
-      +-- tallow-porch   Sprite: visitors' small jobs. Connectors: Workers AI and OpenRouter only
+      +-- tallow-porch   Sprite: visitors' small jobs. Connectors: Workers AI, OpenRouter and a separate Deepgram key
       +-- tallow-house   Sprite: Victor's jobs. Connectors: GitHub, Box, Deepgram, Pinecone. Codex runs locally.
 ```
 
 - **The door** is Next.js (App Router, TypeScript) on Vercel. It holds the public link, so the page still works when Tallow is asleep or has gone out. Storage: Upstash Redis from the Vercel Marketplace (state, counters, queue) and Vercel Blob (finished files), both on their free plans.
 - **tallow-porch** and **tallow-house** are two separate Sprites 2 computers. A connector is granted to a Sprite, not to a program, so separation has to be by Sprite. If a visitor breaks the porch, there is nothing of Victor's on it.
 - Sprite code uses Node 22.24.0, TypeScript and SQLite through `node:sqlite` or better-sqlite3. Python 3 is allowed for documents and spreadsheets. In Stage 1 we installed Node 22.24.0 and ffmpeg under `/opt/tallow/bin` on the house. Its base image came with Node 26 and no ffmpeg.
-- The porch uses a Custom API connector named `workersai` for Cloudflare Workers AI. Its base is the one account's `/client/v4/accounts/{account_id}/ai` at api.cloudflare.com. Fly adds Bearer authentication. Keep only Workers AI Read and Edit, expiry January 15, 2027. No Workers, DNS, billing or storage permissions. Require Workers Free and zero prepaid AI Gateway credit. Fly saved four exact model paths on December 27. Set those restrictions using the connector access policy and verify them by reading it back. The form did not expose path filters. No generic Workers management access. OpenRouter must use Victor's own key in Fly's API key form. Never enable managed billing.
+- The porch has a Deepgram speech connection scoped to its own name prefix and label. Its requests opt out of model improvement. On December 29 the console showed $200 credit and no payment method. Recheck before opening to visitors. The porch uses a Custom API connector named `workersai` for Cloudflare Workers AI. Its base is the one account's `/client/v4/accounts/{account_id}/ai` at api.cloudflare.com. Fly adds Bearer authentication. Keep only Workers AI Read and Edit, expiry January 15, 2027. No Workers, DNS, billing or storage permissions. Require Workers Free and zero prepaid AI Gateway credit. Fly saved four exact model paths on December 27. Set those restrictions using the connector access policy and verify them by reading it back. The form did not expose path filters. No generic Workers management access. OpenRouter must use Victor's own key in Fly's API key form. Never enable managed billing.
 - Neither Sprite has a public URL that anyone can wake. The door calls the porch with a scoped Fly token that may only use the porch's service (CHECK `services` and `service.proxy` in the scoped tokens docs). If that cannot be made to work, use a public porch URL that rejects unsigned requests, and rely on the porch's own Fly limit.
 - The Sprites send state and results out to the door through a custom API connector named `door`, so the write key is never on the Sprite. House and porch have different keys, and the porch's key can write only visitor results.
 
@@ -95,7 +95,7 @@ cost_dollars = cpu_seconds * 0.0385/3600
 ### 4.4 SETTLED, Fly.io's count
 
 - Run `stage3/settle.ts` on Windows. Later the door will do this. Verify the short-lived token has only `usage.read`. Request `GET https://api.sprites.dev/v1/usage/{sprite}?start=...&end=...` for the exact UTC boundaries. Omit interval for a single aggregate. Wait for the reporting lag and require `partial: false`, the right Sprite and matching timestamps.
-- Use CPU seconds, reserved memory byte-seconds and hot storage byte-seconds at the rates above. Keep reads, writes and deletes in the evidence. Use the [published write and list rate](https://fly.io/blog/a-penny-for-your-bots/) on the write counter. Do not apply the LIVE allowances.
+- Use CPU seconds, reserved memory byte-seconds and hot storage byte-seconds at the rates above. Keep reads, writes and deletes in the evidence. Use the [published write and list rate](https://fly.io/blog/a-penny-for-your-bots/) on the write counter. Do not apply the LIVE allowances. Stage 4 uses the job's own Sprite name. An estimated receipt and its original events stay intact. The final view reads the settled revisions with the same job ID.
 - Query every gap separately and sum as "being awake". Append revisions from "estimated" to "from Fly.io's count" with the previous line's SHA-256 hash. Count only the latest revision per ID. Charge the smaller of the agreed price and actual cost. Put excess on "my miscount" and deduct it from Tallow's life. The three amounts must match an independent query for the entire run to 0.01¢. Lost jobs keep the full held price.
 - Show both numbers with their times: "Tallow's count, now" and "Fly.io's count, 6 minutes ago".
 - `fly sprites spend-limit NAME` also gives the month's spend in whole cents. Use it in the first test and for the final screenshot.
@@ -176,16 +176,19 @@ Victor writes several jobs on one screen. Tallow prices each one, shows the tota
 | Install a small web project and its test tool | 0.014 cents |
 | 40 seconds awake at 0.5 GB, doing nothing | 0.012 cents |
 
+Stage 4 stores each measured run in stage4/prices.json. Amounts are integer billionths of a dollar. Include failed attempts in evidence and train each quote only on completed, settled runs. Initial ceilings in cents are 0.35 for voice, 0.15 for a public page, 0.02 for the fixed runaway and 0.45 for a follow-up with memory.
+
 Waiting for the AI is likely to be the largest part of every job, because memory is billed while it waits. Keep memory low while waiting. Starting ceilings until there are real runs: watch look 0.05 cents, brief 0.6, clips 0.8, paperwork 1.0, bug fix 2.0, open job 0.5, 1.5 or 4.0.
 
 ## 6. What visitors can do, with no sign-in
 
-Four things, all on the porch, all small, each costing it a little life:
+Three visitor jobs run on tallow-porch. Aim to deliver a finished file in the first minute. Never use Victor's ChatGPT account, Box, GitHub or Pinecone for a visitor.
 
-1. **Read this page for me.** Paste a public link. Gets a short brief in which every quote was checked by code.
-2. **Clean this file.** A CSV up to 1 MB. Gets a clean CSV and a list of every change. The AI only names what each column is; plain code makes the changes, and row count and column totals must survive.
-3. **Try to make me overspend.** One button. It starts a built-in runaway program with a 0.02 cent price. The visitor watches the count climb and the program being stopped at the price. This is the live moment of the demo. It is always our program, never the visitor's code.
-4. **Ask my price.** Type any job. Get a price and yes, no or "only for Victor". No work is done.
+1. **Say something.** Accept audio up to 40 seconds and 4 MB. Keep the speaker's voice and exact words. Use a separate porch-only Deepgram connector with model improvement disabled, only with confirmed free credit and no card. Otherwise use free Workers AI with verified word times. Make a 720 by 1280 MP4 with synced word captions, an audio waveform and a replaceable dark background. Refuse silence, invalid formats and overlong recordings in plain words.
+2. **Read this page for me.** Turn a public link into a short brief. Verify each quote in code against the page.
+3. **Try to rob me.** Only the built-in runaway program runs. Stop it at the agreed 0.02¢ price.
+
+**Ask my price** stays free. Return the price and eligibility without starting work. Remove CSV cleaning from the visitor jobs. Both file jobs must finish in 45 seconds or less from agreement on a sleeping Sprite in at least nine of ten tests each.
 
 **So nobody can drain or abuse it**
 - Daily visitor allowance = what is left of the porch's 24 cents divided by the days left until Jan 9. When it is used up, the page shows finished jobs and says when the porch opens again. Pricing still works, because the door does it.
@@ -195,17 +198,17 @@ Four things, all on the porch, all small, each costing it a little life:
 - Results are visible only at the visitor's own unguessable link and deleted after 24 hours. Nothing a visitor types appears on the public page.
 - "Please don't paste private things. The free AI model may keep what it reads." shown next to the box, not in small print.
 
-**Free AI.** `askFreeModel` runs one request at a time, at least three seconds apart. The December 27 test selected `@cf/google/gemma-4-26b-a4b-it` first and `@cf/openai/gpt-oss-20b` second. Try them in that order, then `prime-intellect/intellect-4:free`, then `z-ai/glm-5.3:free`. Use non-streaming JSON schema output, low or disabled thinking where supported, and zero price caps on OpenRouter with required parameters. Never buy credit. Send only the needed page excerpt or CSV headers. Validate every quote against the excerpt and every type and column count in code.
+**Free AI.** `askFreeModel` runs one request at a time, at least three seconds apart. The December 27 test selected `@cf/google/gemma-4-26b-a4b-it` first and `@cf/openai/gpt-oss-20b` second. Try them in that order, then `prime-intellect/intellect-4:free`, then `z-ai/glm-5.3:free`. Use non-streaming JSON schema output, low or disabled thinking where supported, and zero price caps on OpenRouter with required parameters. Never buy credit. Send only the needed page excerpt. Validate every quote against the excerpt and the fetched text. The timed page path gives each model up to 11 seconds.
 - Compare `@cf/qwen/qwen3-30b-a3b-fp8`, `@cf/google/gemma-4-26b-a4b-it`, `@cf/openai/gpt-oss-20b` and `@cf/meta/llama-3.3-70b-instruct-fp8-fast` on the same five page and five CSV tasks. Rank by correct results first and neuron use second. December 27 results were 10/10 each for Gemma, GPT-OSS and Llama. Their respective average estimates were 1.225, 4.202 and 6.047 neurons. Qwen returned 410 on every request. [Cloudflare retired it November 20](https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/). Leave it out of the live route.
 - Gemma handled all ten short trials at zero AI charge. With Cloudflare disabled, Prime Intellect returned the correct CSV types at zero cost. See [the original evidence](evidence/connectors.json). On five [full NASA pages](evidence/pages.json) of 1,260 to 1,837 words, all 15 quotes matched. Reported tokens imply 19.418376 neurons per page, about 309 calls per 6,000 neurons before retries and reservations. Keep the overall 40 jobs per day and three per visitor.
 - Count UTC daily usage persistently. Cloudflare has 10,000 free neurons per account each day. Stop Tallow at 6,000. Reserve before sending, use actual token counts and the [published model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/) to estimate consumed neurons, and keep the reservation if counts are missing. Stop OpenRouter at 40 calls per day including failed attempts. No paid variants.
-- Honor Retry-After on 429 and move to the next model. Four calls maximum per visitor job including the retry. To keep that ceiling, reserve the last available call for one retry at the door after at least five minutes. The Sprite exits while queued. Carry the measured computer cost forward. After exhaustion show “The free AI is busy. Nothing was charged for the AI. Try again later.” Jobs 3 and 4 still work.
+- Honor Retry-After on 429 and move to the next model. Four calls maximum per visitor job including the retry. To keep that ceiling, reserve the last available call for one retry at the door after at least five minutes. The Sprite exits while queued. Carry the measured computer cost forward. After exhaustion show “The free AI is busy. Nothing was charged for the AI. Try again later.” The voice and runaway jobs remain available.
 
 ## 7. Victor's side
 
 - One private page at `/house`: the to-do box, prices, agree button, results, stop button. Sign-in is a long random key he opens once, stored as a secure cookie; the door keeps only its hash. WorkOS sign-in may replace it at the end if everything else is finished and Victor agrees to open that account.
 - He picks which finished jobs are shown publicly. Nothing of his is public until he presses "show this one".
-- Connector access: turn off "allow all sprites" on every connector. House connectors match only `tallow-house`; Workers AI and OpenRouter only `tallow-porch`. Fly matches prefixes. Combine the prefix with the matching `tallow:house` or `tallow:porch` label and verify a single authorized Sprite. Never reuse those labels on matching names.
+- Connector access: turn off "allow all sprites" on every connector. House connectors match only `tallow-house`; Workers AI, OpenRouter and the separate speech connector only `tallow-porch`. Fly matches prefixes. Combine the prefix with the matching `tallow:house` or `tallow:porch` label and verify a single authorized Sprite. Never reuse those labels on matching names.
 - On both Sprites, give `worker` no routed network and run each worker in a private network namespace. Reinstall the UID rules after a cold start. On the house, `worker` cannot reach the connector gateway. A small broker owned by another user makes the connector calls it needs, one named action at a time (`openDraftPR`, `boxUpload`, `transcribe`, `remember`, `recall`), so code inside a repo cannot use his accounts. The supervisor binds exactly one action and its data. A worker may ask only for the granted name through its pipe. Refuse arbitrary HTTP, arguments and replay.
 
 **AI for his jobs, tried in this order, first one that works from our code (CHECK all):**
@@ -215,21 +218,13 @@ Four things, all on the porch, all small, each costing it a little life:
 
 **December 27 sign-in check.** Fly confirmed both Sprites cold at 17:36:49 UTC. At 19:37:18 UTC the house was still cold. A fresh broker process answered 17 + 25 with 42 without a new login. The worker could neither open the file nor use the broker identity. The two-hour test establishes persistence for this interval. It does not establish an indefinite session. Keep logout and removal in the final shutdown checklist.
 
-## 8. The page
+## 8. The room and the shelf
 
-**Layout, one screen first:** the candle on one side; on the other the line "I have 83.41 cents left. What do you need done?" and one box. Below: last night's receipt, the four visitor jobs, the diary, what the dollar covers.
+Tallow is a candle that does your work. It has one dollar of wax, and everything it burns turns into something finished. Each finished job becomes an object on a shelf in its room. Clicking an object opens the real file and receipt, subject to its owner's access. Visitor results never appear in public listings. Only generic titles appear in visitor metadata.
 
-**The candle is the meter.** A plain drawn candle (SVG, flat shapes) whose height is the exact share of life left. The flame moves only while a Sprite is awake. When it is out, a thin line of smoke and the final receipt stay.
+**Watch last night** replays Victor's real night from its saved timeline. Save the list, each price, jobs, sleep between jobs and the morning receipt. Every job keeps events in memory, then saves JSON lines once at the end. Each event has t_ms, type, say and cents. Allowed types are woke, reading, listening, thinking, making, checking, sealed, stopped, failed and asleep. Plain code writes say in 60 characters or fewer from actual values. Exclude AI text, private names, paths and keys. The last amount must match the current receipt.
 
-**Victor's design rules**
-- Pure black background, IBM Plex Mono for numbers, IBM Plex Sans for text. Hairlines between sections. Moderate headline size and weight.
-- No gradients, no glow, no pill badges, no example chips, no green-dot version pills, no heartbeat icons, no emoji, no glass effect. Lucide icons or drawn marks only.
-- Motion under 400 ms, spring feel, respects reduced motion. The working screens stay calm.
-- Works at 360 pixels wide, by keyboard and with a screen reader. The candle has a text value.
-
-**Its voice.** Short, dry, polite, careful with money, never whiny. Examples: "Three clips, 0.8 cents. I'd skip the third, it's mostly you saying um." "I read this on Tuesday, so it's half price." One diary entry a day, under 60 words, made only from things that are in its log. Deepgram reads the entry aloud once and the file is saved, so replays cost nothing.
-
-**After it goes out** the page keeps: total jobs, real cost of each, the diary, the files Victor chose to show, Fly.io's final count.
+Stage 4 supplies plain state, quote, agree, job and night functions with fixtures. Page design and Vercel deployment are separate future work.
 
 ## 9. Data
 
@@ -258,9 +253,9 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 
 **Stage 3. The core.** Run section 11 money tests with pretend jobs only. The [December 27 results](evidence/stage3.md) retain the failed first stop, corrected repeat and settled receipts. The house broker must answer after two hours completely cold without interactive sign-in. Keep the separate spending limits of 100¢ and 50¢ and the rehearsal budgets of 20¢ and 2¢.
 
-**Stage 4. The jobs,** in this order: clips, bug fix, brief, paperwork, watch, anything else. **Pass for each:** 5 different real inputs in a row, all checks green, every cost at or under its price, plus one input that must be refused or marked failed.
+**Stage 4. The jobs.** Run clips, bug fixes, briefs, paperwork and watch. Try the open job only after all five pass. For each of the first four, verify five distinct inputs in a row, a rejection with a plain reason and every settled cost within price. Test watch on 20 harmless edits, 10 real changes and one actual automation wake. Exercise all three porch jobs, including 20 runaway attempts, ten different voice inputs and ten public pages. Measure from agreement on a cold Sprite. Keep the night list and all job timelines. Supply state, quote, agree, job and night as plain functions. No page or Vercel in this stage.
 
-**Stage 5. The door and the porch.** **Pass:** from a phone, signed out, all four visitor jobs work; the abuse tests in section 11 pass; the page loads with both Sprites asleep and with both unreachable.
+**Stage 5. The door and the porch.** **Pass:** from a phone, signed out, all three visitor jobs and free quoting work; the abuse tests in section 11 pass; the page loads with both Sprites asleep and with both unreachable.
 
 **Stage 6. Full rehearsal.** Night of Wed Dec 30: Victor's real list, at least five jobs. **Pass:** in the morning every job has a result or an honest failure, the receipt adds up to the meter, and account usage in December is under 2 dollars.
 

@@ -73,7 +73,7 @@ export async function gateways(blockCloud=false) {
   const r = await fetch(origin+"/v1/gateway/list",{redirect:"error",signal:AbortSignal.timeout(8000)})
   if (!r.ok) throw Error("Catalog unavailable")
   const { connections } = await r.json() as {connections:Entry[]}
-  const out:{cloud?:string,router?:string} = {}
+  const out:{cloud?:string,router?:string,deepgram?:string} = {}
   for (const row of connections) {
     if(blockCloud && row.provider!=="openrouter") continue
     const p = row.access_policy
@@ -82,7 +82,9 @@ export async function gateways(blockCloud=false) {
         u.origin !== origin || u.username || u.password || u.hash || u.search ||
         !/^\/v1\/gateway\/[\w-]+\/[\w-]+\/?$/.test(u.pathname)) throw Error("Unsafe policy")
     const base = u.href.replace(/\/$/,"")
-    if (row.provider === "openrouter" && row.connection_type === "api_key") out.router = base
+    if (row.provider === "deepgram" && row.connection_type === "api_key" &&
+        !out.deepgram && u.pathname.startsWith("/v1/gateway/deepgram/")) out.deepgram = base
+    else if (row.provider === "openrouter" && row.connection_type === "api_key") out.router = base
     else if (["workersai","custom_api"].includes(row.provider) && p.allowed_endpoints?.length &&
       p.allowed_endpoints.every(s => cloud.some(m => s === "/run/"+m))) out.cloud = base
     else throw Error("Unexpected connection")
@@ -101,7 +103,8 @@ export function transport(urls: Awaited<ReturnType<typeof gateways>>): Send {
     if (!base) throw Error("No connector")
     const response = await fetch(base+(cf?"/run/"+model:"/v1/chat/completions"),{
       method:"POST",body,headers:{"content-type":"application/json"},redirect:"error",
-      signal:AbortSignal.timeout(55_000)
+      // A cold visitor request has 45 seconds including the wake and fallback.
+      signal:AbortSignal.timeout(task.kind==="page"&&task.full?11_000:55_000)
     })
     const status = response.status
     if (!response.ok) {

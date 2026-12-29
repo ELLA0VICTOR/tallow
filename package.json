@@ -7,7 +7,7 @@
   },
   "scripts": {
     "check": "tsc",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts stage4/*.test.ts stage4/porch/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

@@ -1,7 +1,7 @@
-import { delta, forecast, total, verified, cap, type Profile, type Parts, type Report } from "./counts.ts"
+import { delta, forecast, total, verified, settled as settledBucket, cap, type Profile, type Parts, type Report } from "./counts.ts"
 import { emptyUsage, type Usage } from "./cost.ts"
 
-export type Run = { start:string, end:string, seconds:number, raw:Usage, live:Parts,mb?:number,profile?:Profile,
+export type Run = { sprite?:"tallow-house"|"tallow-porch", start:string, end:string, seconds:number, raw:Usage, live:Parts,mb?:number,profile?:Profile,
   jobs:Array<{job:string,from:string,to:string,seconds:number,raw:Usage,live:Parts,mb?:number,price:number,state:string,remaining:boolean}> }
 export function awakeEstimate(run:Run) {
   const used=emptyUsage()
@@ -34,6 +34,22 @@ export function windows(run:Run) {
   gap(run.end)
   return spans
 }
+// A cold start can produce a storage-only boundary before the first CPU
+// sample. Require both the original exact gap and an independent proof by
+// subtraction. Never extend this exception to a job or a whole run.
+export function boundary(run:Run,report:Report,start:string,end:string){
+  if(!run.sprite || !(end===run.end || start===run.start) ||
+     !windows(run).some(w=>w.index===-1&&w.start===start&&w.end===end) ||
+     !(Date.parse(end)-Date.parse(start)<=15 && Date.parse(end)>Date.parse(start)) ||
+     report.partial!==false || report.start!==start || report.end!==end ||
+     report.usage.length!==1)throw Error("Invalid boundary")
+  const row=report.usage[0]
+  if(![run.sprite,"default/"+run.sprite].includes(row.sprite_ref??"") ||
+     row.start!==start || row.end!==end || row.last_recorded_at!==null ||
+     row.cpu_time_sec!==0 || row.reserved_memory_byte_sec!==0 || row.hot_storage_byte_sec!==0)
+    throw Error("Unverified boundary")
+  return settledBucket(row)
+}
 export function reconcile(run:Run,reports:Report[]) {
   const spans=windows(run)
   for(const row of [run,...run.jobs]) {
@@ -42,16 +58,30 @@ export function reconcile(run:Run,reports:Report[]) {
       if(row.live[k]!==expected[k]) throw Error("Changed live reading")
   }
   if(reports.length!==spans.length+1) throw Error("Missing settlement reports")
-  const settled=verified(reports[0],run.start,run.end)
+  const settled=verified(reports[0],run.start,run.end,run.sprite)
   const measured=total(settled)
   if(!(measured>0)) throw Error("Empty report")
+  let residual=false
   const lines=spans.map((span,i)=>{
-    const cost=verified(reports[i+1],span.start,span.end)
+    let cost:Parts
+    try{cost=verified(reports[i+1],span.start,span.end,run.sprite)}catch{
+      if(residual||span.index!==-1)throw Error("Unverified interval")
+      cost=boundary(run,reports[i+1],span.start,span.end)
+      residual=true
+    }
     const job=run.jobs[span.index]
     return {...span,estimated:job?.live,settled:cost,dollars:total(cost),
       ...(job && total(cost)>job.price?{miscount:total(cap(cost,job.price).over)}:{}),
       adjustment:job?total(job.live)-total(cost):undefined}
   })
+  if(residual){
+    for(const key of ["cpu_time_sec","reserved_memory_byte_sec","hot_storage_byte_sec","storage_read_requests",
+       "storage_write_requests","storage_delete_requests"] as const){
+      const sum=reports.slice(1).reduce((v,r)=>v+r.usage[0][key],0)
+      const whole=reports[0].usage[0][key]
+      if(Math.abs(sum-whole)>1e-10*Math.max(1,whole))throw Error("Boundary does not reconcile")
+    }
+  }
   const jobs=lines.filter(l=>l.index>=0)
   const awake=lines.filter(l=>l.index<0).reduce((a,l)=>a+l.dollars,0)
   const sum=jobs.reduce((a,l)=>a+l.dollars,awake)
