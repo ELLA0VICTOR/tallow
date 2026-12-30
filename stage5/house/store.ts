@@ -30,9 +30,9 @@ export function validatePlan(body:Plan,now=Date.now()):Plan {
     validate(Math.round(price_cents*cents))
     requireValid(typeof source==="string" && !sensitive.test(source))
     if (kind==="text") requireValid(!source && !assess(ask).refused)
-    if (kind==="bug") requireValid(/^[1-5]$/.test(source))
+    if (kind==="bug") requireValid(/^[1-6]$/.test(source))
     if (kind==="clips") requireValid(sourceId.test(source))
-    if (kind==="paperwork") requireValid(!source || source==="My receipts")
+    if (kind==="paperwork") requireValid(!source || source==="My receipts" || source==="Dec30")
     if (kind==="brief") requireValid(ask.length<=1200)
     if (kind==="watch" || (kind==="brief" && !sourceId.test(source))) {
       const page=publicURL(source)
@@ -111,7 +111,7 @@ export class Plans extends Bank {
   }
   deliver(id:string,value:Delivery) {
     requireValid(value.files.every(f=>filePattern.test(f)))
-    requireValid(!value.external || /^https:\/\/github\.com\/ELLA0VICTOR\/trove\/pull\/[1-5]$/.test(value.external))
+    requireValid(!value.external || /^https:\/\/github\.com\/ELLA0VICTOR\/trove\/pull\/[1-9]\d*$/.test(value.external))
     this.db.prepare("INSERT INTO deliveries VALUES(?,?)").run(id,JSON.stringify(value))
   }
   view(id:string) {

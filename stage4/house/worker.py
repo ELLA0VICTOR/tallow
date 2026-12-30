@@ -29,6 +29,9 @@ def text_file(answer):
 
 
 def dispatch(action, args):
+    if action=='rules_text':
+        from watch import readable
+        return dict(text=readable(args["html"]))
     if action=='text_file':
         return text_file(**args)
     if action in ('probe', 'audio', 'sentences', 'clips'):

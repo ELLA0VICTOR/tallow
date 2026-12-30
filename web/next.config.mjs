@@ -1,6 +1,6 @@
 import {fileURLToPath} from 'node:url'
 export default {
- devIndicators:false,
+ devIndicators:false,experimental:{inlineCss:true},
  poweredByHeader:false,turbopack:{root:fileURLToPath(new URL('.',import.meta.url))},
  async headers(){return [
   ...['room','fonts','sound'].map(dir=>({source:'/'+dir+'/:path*',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]})),

@@ -266,7 +266,7 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 
 December 29 and 30 implementation details supersede the earlier prototype.
 
-- The public address is https://tallow-by-victor.vercel.app. During rehearsal keep the public and private switches time limited. The daily visit limit is three accepted jobs per visitor and per IP, with a UTC reset. Never change it for calibration.
+- The public address is https://trytallow.vercel.app. During rehearsal keep the public and private switches time limited. The daily visit limit is three accepted jobs per visitor and per IP, with a UTC reset. Never change it for calibration.
 - Voice prices in cents are 0.05 through 8 seconds, 0.06 through 20, 0.07 through 25, 0.08 through 32 and 0.09 through 40. Public reading costs at most 0.03 cents. Keep the measured data in stage5/testing. Encode the voice separately with a 450 ms lead and 800 ms tail. Verify decoded sound and captions before delivery.
 
 - Deploy only web/ with the Vercel CLI. Keep design/ and private inputs outside the build. The Hobby project uses private Blob and free Upstash Redis. The door has separate scoped Fly credentials for private porch HTTP, usage reads and house scheduling. Fly requires start, stop and exec for automation writes. Authenticate requests with the door signature and a fresh nonce. Only the public verification key goes to the Sprites. No public Sprite ingress.

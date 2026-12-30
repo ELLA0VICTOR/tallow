@@ -41,12 +41,13 @@ async function schedule(plan:any){
  const names:string[]=[]
  try{
  for(let i=0;i<plan.jobs.length;i++){
- const date=new Date(start+i*240000),name=prefix+plan.id.slice(0,12)+'-'+i
+ const secondLook=plan.jobs[i].kind==='watch' && plan.jobs.slice(0,i).some((j:any)=>j.kind==='watch'&&j.source===plan.jobs[i].source)
+ const date=new Date(secondLook&&plan.start_at==='2026-12-30T22:30:00.000Z' ? '2026-12-31T05:05:00Z' : start+i*240000),name=prefix+plan.id.slice(0,12)+'-'+i
  const expression=[date.getUTCMinutes(),date.getUTCHours(),date.getUTCDate(),date.getUTCMonth()+1,'*'].join(' ')
  const action={type:'exec',argv:['sudo','-n','bash','/opt/tallow/stage5/house/wake.sh',plan.id,String(i)],after:'sleep',timeout:220}
  names.push(name)
  const result=await fly(name,'HOUSE','PUT',{when:{type:'cron',expression,timezone:'UTC'},action})
- if(Math.abs(Date.parse(result.data?.next_run_at)-date.valueOf())>60000)throw Error()
+ if(!Number.isFinite(Date.parse(result.data?.next_run_at))||Math.abs(Date.parse(result.data?.next_run_at)-date.valueOf())>60000)throw Error()
  }
  await redis().set('alarms:'+plan.id,names)
  }catch{
@@ -80,7 +81,8 @@ export async function house(req:NextRequest,path:string){
  const ids=await db.lrange<string>('plans',0,19)
  const plans=ids.length?await db.mget<any[]>(...ids.map(id=>'plan:'+id)):[]
  for(const p of plans.slice(0,3))if(p&&['done','partly','stopped'].includes(p.state))await reconcileHouse(p)
- return json({plans:plans.filter(Boolean)})
+ const draft=await db.get<any>('house-draft')
+ return json({plans:plans.filter(Boolean),draft:draft&&Date.parse(draft.start_at)>Date.now()&&!await db.exists('accepted:'+draft.id)?draft:null})
  }
  if(!post && /^file\/[a-f0-9-]{36}\/\d\/[\w-]+\.(xlsx|txt|mp4|pdf)$/.test(path)){
  const r=await remote('/'+path)
@@ -111,6 +113,8 @@ export async function house(req:NextRequest,path:string){
  plan=await (await remote('/plan',{id,jobs:offer.jobs,...(offer.start_at?{start_at:offer.start_at}:{now:true})})).json()
  await db.set('plan:'+id,plan);await db.lpush('plans',id)
  if(offer.start_at)await schedule(offer)
+ const draft=await db.get<any>('house-draft')
+ if(draft?.id===id)await db.del('house-draft')
  return json(plan)
  }
  if(!plan)deny('Unknown list.')

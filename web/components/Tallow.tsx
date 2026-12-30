@@ -39,7 +39,7 @@ function fit(fresh:boolean){
   while(size>.6&&over()){size-=.04;s.style.setProperty('--k',size.toFixed(2))}
 }
 
-export default function Tallow(){
+export default function Tallow({poster}:{poster:ReactNode}){
   const [scene]=useState(()=>new Scene())
   const [screen,show]=useState<Screen>({mode:'home'})
   const [state,setState]=useState<door.State>()
@@ -310,7 +310,7 @@ export default function Tallow(){
         if(element.closest('.mark')){e.preventDefault();scrollTo({top:0});home()}
         else if(mode==='home'&&element.closest('#act button'))origin.current=element.closest('button')!.id
       }}>
-        <Room scene={scene}>
+        <Room scene={scene} poster={poster}>
           <div id="say" tabIndex={-1}>
             <div id="head"><div className="in" key={mode}>{head}</div></div>
             <div id="act"><div className="in" key={mode} style={{animationDelay:'.05s'}}>{act}

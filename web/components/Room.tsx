@@ -123,7 +123,7 @@ export class Scene {
   }
 }
 
-export function Room({scene,children}:{scene:Scene;children:React.ReactNode}){
+export function Room({scene,children,poster}:{scene:Scene;children:React.ReactNode;poster:React.ReactNode}){
   const [ready,setReady]=useState(false)
   const [music,setMusic]=useState(false)
   const [tuned,setTuned]=useState(false)
@@ -137,8 +137,11 @@ export function Room({scene,children}:{scene:Scene;children:React.ReactNode}){
       if(alive)setReady(false)
     }
     const canvas=document.getElementById('room')!
-    void import('../lib/sound.js').then(s=>{if(alive)scene.sound=s})
-    void import('../lib/room.js').then(async mod=>{
+    const first=document.querySelector<HTMLImageElement>('#poster img')
+    const painted=(first?.decode()??Promise.resolve()).catch(()=>{}).then(()=>
+      new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+    void painted.then(()=>import('../lib/sound.js')).then(s=>{if(alive)scene.sound=s})
+    void painted.then(()=>import('../lib/room.js')).then(async mod=>{
       if(!alive)return
       const engine=await mod.createRoom(canvas,{
         base:'/room/',onLayout:()=>requestAnimationFrame(scene.layout)
@@ -179,7 +182,7 @@ export function Room({scene,children}:{scene:Scene;children:React.ReactNode}){
     })
   }
   return <>
-    <picture id="poster" aria-hidden="true"><source media="(max-aspect-ratio:92/100)" srcSet="/room/poster-tall.jpg"/><img src="/room/poster-wide.jpg" fetchPriority="high" alt=""/></picture>
+    {poster}
     <canvas id="room" role="img" aria-label="A room at night, lit by one candle. A ginger cat sleeps on the windowsill, snow falls on a village outside, and a wooden cabinet on the wall holds the finished jobs."/>
     <header><a className="mark" href="#" aria-label="Tallow, start again"><svg viewBox="0 0 24 34" width="17" height="24" aria-hidden="true"><path d="M12 1c1.2 4.6 6 7.3 6 12.6A6 6 0 0 1 12 20a6 6 0 0 1-6-6.4C6 8.900 10.600 6.200 12 1Z"/><path d="M6 24h12v9H6z"/></svg><span>Tallow</span></a>
       <nav><span id="tune" aria-hidden="true" className={tuned?'off':''}>Silent Night, by the fire<svg viewBox="0 0 60 30"><path d="M3 20C18 28 38 26 55 12M43 9l13 2-4 13"/></svg></span><button id="sound" type="button" onClick={sound} className={music?'on':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500L19 3.500V16"/><ellipse cx="6.500" cy="18" rx="2.600" ry="2.100"/><ellipse cx="16.500" cy="16" rx="2.600" ry="2.100"/></svg><span>{music?'Stop music':'Play music'}</span></button><a href="#how">How it works</a></nav></header>

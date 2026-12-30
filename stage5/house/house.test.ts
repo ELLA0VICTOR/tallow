@@ -147,3 +147,25 @@ test("only fresh signed calls can schedule, read or stop, and an immediate list 
     store.db.close()
   }
 })
+
+test("reserve two separate watch readings alongside the private jobs without starting any work",()=>{
+  const store=new Plans(":memory:")
+  const p=plan()
+  p.start_at="2026-12-30T22:30:00.000Z"
+  const watch={kind:"watch" as const,ask:"Check the page",source:"https://fly.io/hackmas/",price_cents:.03}
+  p.jobs=[
+    {kind:"clips",ask:"Choose three clips",source:"12345",price_cents:.95},
+    {kind:"bug",ask:"Reject zero proceeds",source:"6",price_cents:1},
+    {kind:"brief",ask:"Check the rules",source:watch.source,price_cents:.88},
+    {kind:"paperwork",ask:"Sort receipts",source:"Dec30",price_cents:.86},
+    watch,{...watch,ask:"Compare against the first reading"}
+  ]
+  const result=store.add(p,now)
+  assert.equal(result.receipt.held,3.75)
+  assert.equal(result.rows.length,6)
+  assert.ok(result.rows.every(row=>row.state==="held"))
+  assert.equal(store.stop(p.id).receipt.given_back,3.75)
+  p.jobs[1].source="7"
+  assert.throws(()=>validatePlan(p,now))
+  store.db.close()
+})

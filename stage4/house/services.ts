@@ -95,7 +95,7 @@ async function box(action:string,data:any){
     return {ok:true}
   }
   if(action==="receipts"){
-    const target=await folder("My receipts")
+    const target=await folder(data?.batch==="Dec30"?"Tallow Dec30":"My receipts")
     const files:Array<{base64:string,ext:string}>=[]
     if(!target)return {files}
     const items=(await entries(target)).filter(x=>x.type==="file" && /\.(?:pdf|png|jpe?g)$/i.test(x.name))
@@ -193,7 +193,8 @@ const approved=[
   ["shared/model.ts","Reject negative replay capital even without weights"],
   ["src/lib/memory-progress.ts","Keep the saved blob ID on an incomplete reply"],
   ["shared/learning.ts","Do not interpret glossary as a loss"],
-  ["shared/evaluation.ts","Recognize purchases written with a curly apostrophe"]
+  ["shared/evaluation.ts","Recognize purchases written with a curly apostrophe"],
+  ["shared/model.ts","Reject sales that would return zero proceeds"]
 ]
 const owner="ELLA0VICTOR",repo="trove",base="tallow-review"
 const approvedCommit="a1b50e14cca005e85dd7bb9869df563d3ca808a5"

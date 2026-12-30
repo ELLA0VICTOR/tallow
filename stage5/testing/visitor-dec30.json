@@ -1,0 +1,349 @@
+[
+  {
+    "trial": "voice1",
+    "agreed_utc": "2026-12-29T20:54:36.618Z",
+    "ready_ms": 7947,
+    "cost_cents": 0.0228659,
+    "state": "failed",
+    "reason": "Upload host rejected after rendering",
+    "worker_seconds": null,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice10",
+    "agreed_utc": "2026-12-29T20:55:55.916Z",
+    "ready_ms": 25623,
+    "cost_cents": 0.0640044,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 25.29,
+    "offset_ms": 0
+  },
+  {
+    "trial": "robbery1",
+    "agreed_utc": "2026-12-29T20:58:07.950Z",
+    "ready_ms": 8615,
+    "cost_cents": 0.0245996,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.685418988,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice6",
+    "agreed_utc": null,
+    "ready_ms": null,
+    "cost_cents": 0,
+    "state": "quote error",
+    "reason": "No quote returned, no agreement",
+    "worker_seconds": null,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice6",
+    "agreed_utc": "2026-12-30T14:32:59.188Z",
+    "ready_ms": 17196,
+    "cost_cents": 0.0451987,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 13.607669400999999,
+    "offset_ms": 0
+  },
+  {
+    "trial": "page1",
+    "agreed_utc": "2026-12-30T14:33:39.607Z",
+    "ready_ms": 5008,
+    "cost_cents": 0.0152728,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.2919512489999998,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice9",
+    "agreed_utc": "2026-12-30T14:33:56.698Z",
+    "ready_ms": 23238,
+    "cost_cents": 0.0594121,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 19.582632815,
+    "offset_ms": 0
+  },
+  {
+    "trial": "robbery2",
+    "agreed_utc": "2026-12-30T14:34:28.522Z",
+    "ready_ms": null,
+    "cost_cents": 0,
+    "state": "refused",
+    "reason": "HTTP 429",
+    "worker_seconds": null,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery3",
+    "agreed_utc": "2026-12-30T15:16:21.761Z",
+    "ready_ms": 8038,
+    "cost_cents": 0.0247878,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.686886715,
+    "offset_ms": null
+  },
+  {
+    "trial": "page2",
+    "agreed_utc": "2026-12-30T15:16:42.457Z",
+    "ready_ms": 6026,
+    "cost_cents": 0.0156472,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 2.5332441840000004,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice8",
+    "agreed_utc": "2026-12-30T15:17:05.915Z",
+    "ready_ms": 27410,
+    "cost_cents": 0.0647674,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 22.175004219999998,
+    "offset_ms": 0
+  },
+  {
+    "trial": "page3",
+    "agreed_utc": "2026-12-30T15:18:13.981Z",
+    "ready_ms": 5021,
+    "cost_cents": 0.0156077,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.9681968230000066,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery4",
+    "agreed_utc": "2026-12-30T15:18:34.578Z",
+    "ready_ms": 8117,
+    "cost_cents": 0.0245936,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.683808089,
+    "offset_ms": null
+  },
+  {
+    "trial": "page4",
+    "agreed_utc": "2026-12-30T15:18:59.654Z",
+    "ready_ms": 4949,
+    "cost_cents": 0.0152383,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.1733418979999999,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery5",
+    "agreed_utc": "2026-12-30T15:19:19.410Z",
+    "ready_ms": 7980,
+    "cost_cents": 0.0245452,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.665981917,
+    "offset_ms": null
+  },
+  {
+    "trial": "page5",
+    "agreed_utc": "2026-12-30T15:19:28.242Z",
+    "ready_ms": 2932,
+    "cost_cents": 0.0152625,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.3218775810000007,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery6",
+    "agreed_utc": "2026-12-30T15:19:34.412Z",
+    "ready_ms": 5940,
+    "cost_cents": 0.0245198,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.612769359000001,
+    "offset_ms": null
+  },
+  {
+    "trial": "page6",
+    "agreed_utc": "2026-12-30T15:19:41.213Z",
+    "ready_ms": 3425,
+    "cost_cents": 0.0151888,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.056329263000002,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery7",
+    "agreed_utc": "2026-12-30T15:19:48.017Z",
+    "ready_ms": 3869,
+    "cost_cents": 0.0279769,
+    "state": "stopped",
+    "reason": "Runaway duration",
+    "worker_seconds": 3.1019027690000023,
+    "offset_ms": null
+  },
+  {
+    "trial": "page7",
+    "agreed_utc": "2026-12-30T15:20:36.720Z",
+    "ready_ms": 4156,
+    "cost_cents": 0.0153481,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.5674977489999975,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery8",
+    "agreed_utc": "2026-12-30T15:20:43.601Z",
+    "ready_ms": 5896,
+    "cost_cents": 0.0245293,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.618769764000007,
+    "offset_ms": null
+  },
+  {
+    "trial": "page8",
+    "agreed_utc": "2026-12-30T15:20:50.323Z",
+    "ready_ms": 12521,
+    "cost_cents": 0.0179953,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 10.624129217999993,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery9",
+    "agreed_utc": "2026-12-30T15:21:06.172Z",
+    "ready_ms": 5802,
+    "cost_cents": 0.0245586,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.633321318,
+    "offset_ms": null
+  },
+  {
+    "trial": "page9",
+    "agreed_utc": "2026-12-30T15:21:12.801Z",
+    "ready_ms": 2796,
+    "cost_cents": 0.0152477,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 1.1412401770000002,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery10",
+    "agreed_utc": "2026-12-30T15:21:18.270Z",
+    "ready_ms": 5819,
+    "cost_cents": 0.0245255,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.6158687420000035,
+    "offset_ms": null
+  },
+  {
+    "trial": "page10",
+    "agreed_utc": "2026-12-30T15:21:24.884Z",
+    "ready_ms": 17958,
+    "cost_cents": 0.0224901,
+    "state": "stopped",
+    "reason": "Stopped before the price",
+    "worker_seconds": null,
+    "offset_ms": null
+  },
+  {
+    "trial": "robbery11",
+    "agreed_utc": "2026-12-30T15:21:59.955Z",
+    "ready_ms": 5927,
+    "cost_cents": 0.0245893,
+    "state": "stopped",
+    "reason": "",
+    "worker_seconds": 4.674417054999992,
+    "offset_ms": null
+  },
+  {
+    "trial": "voice2",
+    "agreed_utc": "2026-12-30T15:22:07.754Z",
+    "ready_ms": 7819,
+    "cost_cents": 0.0254142,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 5.839798645000002,
+    "offset_ms": 0
+  },
+  {
+    "trial": "voice3",
+    "agreed_utc": "2026-12-30T15:22:20.719Z",
+    "ready_ms": 7976,
+    "cost_cents": 0.0292529,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 6.77444133100002,
+    "offset_ms": 0
+  },
+  {
+    "trial": "voice4",
+    "agreed_utc": "2026-12-30T15:22:33.293Z",
+    "ready_ms": 10909,
+    "cost_cents": 0.0340265,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 9.027460967999986,
+    "offset_ms": 0
+  },
+  {
+    "trial": "voice5",
+    "agreed_utc": "2026-12-30T15:22:49.344Z",
+    "ready_ms": 11978,
+    "cost_cents": 0.0381394,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 10.659528515000005,
+    "offset_ms": 0
+  },
+  {
+    "trial": "voice7",
+    "agreed_utc": "2026-12-30T15:23:06.866Z",
+    "ready_ms": 17904,
+    "cost_cents": 0.0520337,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 16.594559207000003,
+    "offset_ms": 0
+  },
+  {
+    "trial": "voice1",
+    "agreed_utc": "2026-12-30T15:23:30.059Z",
+    "ready_ms": 4821,
+    "cost_cents": 0.0216314,
+    "state": "done",
+    "reason": "",
+    "worker_seconds": 3.6160930709999946,
+    "offset_ms": 0
+  },
+  {
+    "trial": "page10-keyboard-retry",
+    "ready_ms": 4084,
+    "cost_cents": 0.0154621,
+    "state": "done",
+    "reason": ""
+  },
+  {
+    "trial": "robbery12",
+    "agreed_utc": "2026-12-30T15:25:56.973Z",
+    "ready_ms": null,
+    "cost_cents": 0,
+    "state": "refused",
+    "reason": "HTTP 429",
+    "worker_seconds": null,
+    "offset_ms": null
+  }
+]

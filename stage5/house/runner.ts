@@ -29,7 +29,7 @@ async function main(){
     const order=store.order(key)!
     if(order.state!=="held")continue
     if(store.stopped(id))break
-    if(which!=="all" && which!=="next" && Number(which)!==i)break
+    if(which!=="all" && which!=="next" && Number(which)!==i)continue
     const price=Number(order.price)/scale
     const engine=new Engine(parent,+bytes,store,prefix+"-"+i,profile)
     const timeline=new Timeline()

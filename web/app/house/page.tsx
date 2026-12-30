@@ -7,7 +7,7 @@ declare global {
 }
 
 const labels={
-  text:"Write a text file",clips:"Make clips",brief:"Brief a PDF",
+  text:"Write a text file",clips:"Make clips",brief:"Read a document",
   bug:"Check a draft fix",paperwork:"Sort receipts",watch:"Watch a page"
 }
 type Kind=keyof typeof labels
@@ -103,10 +103,10 @@ function Source({row,index,options,loaded,onChange,onLoad}:{
       </label>
       {kind==="brief" && <label>Read from
         <select value={row.viaBox?"box":"url"} onChange={e=>onChange({...row,source:"",viaBox:e.target.value==="box"})}>
-          <option value="url">Public PDF link</option><option value="box">Box</option>
+          <option value="url">Public link</option><option value="box">Box</option>
         </select>
       </label>}
-      {location && <label className="h-wide">{kind==="brief"?"Public PDF link":"Public page"}
+      {location && <label className="h-wide">{kind==="brief"?"Public link":"Public page"}
         <input required type="url" value={row.source} placeholder="https://" autoComplete="off"
           onChange={e=>onChange({...row,source:e.target.value})}/>
       </label>}
@@ -121,8 +121,8 @@ function Source({row,index,options,loaded,onChange,onLoad}:{
       </button>}
     </div>
     {pick && !loaded && <p className="h-note">Looking up your choices wakes the house.</p>}
-    {kind==="brief" && <p className="h-note">Use a searchable PDF of 20 to 300 pages.</p>}
-    {kind==="paperwork" && <p className="h-note">Tallow reads “My receipts” on Box. Originals stay in place.</p>}
+    {kind==="brief" && <p className="h-note">{row.source==='https://fly.io/hackmas/'?'Read the current Hack-mas rules.':'Use a searchable PDF of 20 to 300 pages.'}</p>}
+    {kind==="paperwork" && <p className="h-note">Tallow reads {row.source==="Dec30"?"the Dec 30 folder":"“My receipts”"} on Box. Originals stay in place.</p>}
     {kind==="bug" && <p className="h-note">Only approved drafts can be checked. Nothing will be merged.</p>}
     {kind==="watch" && <p className="h-note">Tallow takes a first reading if it has no saved copy.</p>}
   </li>
@@ -169,7 +169,7 @@ function Receipt({plan,onAction,busy}:{plan:Plan,onAction:(action:"stop"|"status
     <ol>
       {rows.map((r,i)=><li key={r.id}>
         <div className="h-line"><b>{i+1}.</b><p>{r.ask}</p><b>{price(r.price)}</b></div>
-        <p className="h-note">{r.check}</p>
+        <p className="h-note">{["failed","stopped","lost","partly"].includes(r.state)?labelsForState[r.state]+". ":""}{r.check}</p>
         {!pending(r.state) && <p>{count(r)} <b>{cost(r.cost)}</b></p>}
         <div className="h-links">{r.files?.map(file=>{
           const href=link(file.url)
@@ -215,8 +215,16 @@ export default function House(){
         const pending=window.houseExchange
         delete window.houseExchange
         if(pending)await read(await pending)
-        const history=await api<{plans:Plan[]}>("history")
+        const history=await api<{plans:Plan[],draft?:Offer & {start_at:string,choices:Options}}>("history")
         setPlans(history.plans)
+        const d=history.draft
+        if(d){
+          setRows(d.jobs.map(j=>({...j,viaBox:j.kind==="clips"||j.kind==="brief"&&/^\d+$/.test(j.source)})))
+          setText(d.jobs.map(j=>j.ask).join("\n"))
+          setOptions(d.choices)
+          setWhen(stamp(new Date(d.start_at)))
+          setOffer(d)
+        }
         setMin(stamp(new Date()))
         setAccess("open")
       }catch(err){

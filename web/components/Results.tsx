@@ -55,6 +55,7 @@ async function receipt(scene:Scene,title:string,r:Receipt){
   lines.forEach((l,i)=>g.fillText(l,X+60,y+6+i*36,540))
   g.fillStyle='#6b563b'
   if(scene.state)g.fillText(life(scene.state.life_cents)+' cents of wax left.',X+60,Y+PH-62)
+  g.font='400 20px "IBM Plex Mono"';g.fillText('trytallow.vercel.app',X+60,Y+PH-28)
   const seal=await image('/room/seal.webp').catch(()=>null)
   if(seal)g.drawImage(seal,X+PW-292,Y+PH-262,236,236)
   return c.toDataURL('image/png')
