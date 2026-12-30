@@ -20,13 +20,22 @@ export function Voice({scene,back,submit,busy,message,voices=[]}:Props){
     if(recording||opening||busy||!voices.length)return
     setOpening(true)
     setError('')
-    const item=voices[Math.floor(Math.random()*voices.length)]
+    // Cycle through the approved samples without repeats on this visit.
+    let index=Math.floor(Math.random()*voices.length)
+    try{
+      const next=sessionStorage.getItem('tallow:next-voice')
+      if(next!==null&&voices[Number(next)])index=Number(next)
+    }catch{}
+    const item=voices[index]
     const ac=sample.current=new AbortController()
     try{
       const response=await fetch(item.url,{signal:ac.signal,credentials:'same-origin'})
       if(!response.ok)throw Error()
       const audio=await response.blob()
-      if(!ac.signal.aborted)submit(audio,item.seconds)
+      if(!ac.signal.aborted){
+        try{sessionStorage.setItem('tallow:next-voice',String((index+1)%voices.length))}catch{}
+        submit(audio,item.seconds)
+      }
     }catch{
       if(!ac.signal.aborted)setError("I couldn't open that recording. Try again.")
     }finally{
