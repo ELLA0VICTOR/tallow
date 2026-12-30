@@ -140,7 +140,36 @@ export function Room({scene,children,poster}:{scene:Scene;children:React.ReactNo
     const first=document.querySelector<HTMLImageElement>('#poster img')
     const painted=(first?.decode()??Promise.resolve()).catch(()=>{}).then(()=>
       new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
-    void painted.then(()=>import('../lib/sound.js')).then(s=>{if(alive)scene.sound=s})
+    // Use the existing room context so a blocked autoplay never starts a second track.
+    const listeners=new AbortController()
+    void painted.then(()=>import('../lib/sound.js')).then(s=>{
+      if(!alive)return
+      scene.sound=s
+      if(!(window.AudioContext||'webkitAudioContext' in window))return
+      sound()
+      const audio=s._test().A as AudioContext|null
+      if(!audio)return
+      const gestures=new AbortController()
+      listeners.signal.addEventListener('abort',()=>gestures.abort())
+      const sync=()=>{
+        if(!scene.active||audio.state!=='running')return
+        setMusic(true)
+        setTuned(true)
+        gestures.abort()
+      }
+      const retry=(e:Event)=>{
+        if(!scene.active||!e.isTrusted||document.hidden)return
+        if(e.target instanceof Element&&e.target.closest('#sound'))return
+        if(e instanceof KeyboardEvent&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||
+          ['Shift','Control','Alt','Meta','Escape','Tab'].includes(e.key)))return
+        void audio.resume().catch(()=>{})
+      }
+      const options={signal:gestures.signal,capture:true}
+      audio.addEventListener('statechange',sync,{signal:listeners.signal})
+      document.addEventListener('click',retry,options)
+      document.addEventListener('keydown',retry,options)
+      sync()
+    }).catch(()=>{if(alive)say('Music is unavailable.')})
     void painted.then(()=>import('../lib/room.js')).then(async mod=>{
       if(!alive)return
       const engine=await mod.createRoom(canvas,{
@@ -157,6 +186,7 @@ export function Room({scene,children,poster}:{scene:Scene;children:React.ReactNo
     }).catch(()=>{if(alive)lost()})
     return ()=>{
       alive=false
+      listeners.abort()
       clearTimeout(scene.timer)
       if(scene.active){scene.sound?.toggle();scene.active=false}
       scene.engine?.destroy()
@@ -166,11 +196,19 @@ export function Room({scene,children,poster}:{scene:Scene;children:React.ReactNo
   function sound(){
     const snd=scene.sound
     if(!snd)return
+    const audio=snd._test().A as AudioContext|null
+    if(scene.active&&!music&&audio){
+      void audio.resume().catch(()=>say('Press Play music to try again.'))
+      return
+    }
     const on=snd.toggle()
     scene.active=on
-    setMusic(on)
-    setTuned(true)
-    say(on?'Music and room sounds are on.':'All sound is off.')
+    const playing=on&&(snd._test().A as AudioContext|null)?.state==='running'
+    setMusic(playing)
+    if(playing||!on){
+      setTuned(true)
+      say(on?'Music and room sounds are on.':'All sound is off.')
+    }
     if(!on)return
     if(!scene.engine&&scene.state)snd.follow(scene.state.life_cents,scene.state.life_cents>0?1:0)
     snd.started()?.catch(()=>{
