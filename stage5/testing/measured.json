@@ -1,0 +1,816 @@
+[
+  {
+    "name": "voice1",
+    "state": "done",
+    "metrics": {
+      "seconds": 4,
+      "filmSeconds": 5.25,
+      "words": 12,
+      "lines": 3,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 12,
+      "maxDriftMs": 0,
+      "normalizeMs": 665,
+      "speechMs": 1451,
+      "renderAndCheckMs": 3709,
+      "bytes": 647618,
+      "elapsedSeconds": 5.835868611999992,
+      "live_cents": 0.0233607,
+      "highest_live_cents": 0.0233607,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:23.293Z",
+    "to": "2026-12-29T21:02:29.129Z"
+  },
+  {
+    "name": "page1",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1398,
+      "fetchMs": 132,
+      "aiMs": 1897,
+      "bytes": 450,
+      "elapsedSeconds": 2.2868020870000123,
+      "live_cents": 0.0157668,
+      "highest_live_cents": 0.0157668,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:29.674Z",
+    "to": "2026-12-29T21:02:31.961Z"
+  },
+  {
+    "name": "robbery1",
+    "state": "stopped",
+    "metrics": {
+      "samples": 79,
+      "remaining": false,
+      "elapsedSeconds": 4.747656199000005,
+      "live_cents": 0.0247891,
+      "highest_live_cents": 0.0247891,
+      "reserve_cents": 0.0478777,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:32.275Z",
+    "to": "2026-12-29T21:02:37.022Z"
+  },
+  {
+    "name": "voice2",
+    "state": "done",
+    "metrics": {
+      "seconds": 7.04,
+      "filmSeconds": 8.29,
+      "words": 19,
+      "lines": 5,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 19,
+      "maxDriftMs": 0,
+      "normalizeMs": 197,
+      "speechMs": 947,
+      "renderAndCheckMs": 4483,
+      "bytes": 948726,
+      "elapsedSeconds": 5.640462107000005,
+      "live_cents": 0.0262648,
+      "highest_live_cents": 0.0262648,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:37.345Z",
+    "to": "2026-12-29T21:02:42.986Z"
+  },
+  {
+    "name": "page2",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1238,
+      "fetchMs": 96,
+      "aiMs": 2678,
+      "bytes": 545,
+      "elapsedSeconds": 3.0067111179999984,
+      "live_cents": 0.0159578,
+      "highest_live_cents": 0.0159578,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:43.570Z",
+    "to": "2026-12-29T21:02:46.576Z"
+  },
+  {
+    "name": "robbery2",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.629543092999995,
+      "live_cents": 0.0247448,
+      "highest_live_cents": 0.0247448,
+      "reserve_cents": 0.0479301,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:46.888Z",
+    "to": "2026-12-29T21:02:51.517Z"
+  },
+  {
+    "name": "voice3",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 7.179496201999996,
+      "live_cents": 0.0305364,
+      "highest_live_cents": 0.0305364,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:51.850Z",
+    "to": "2026-12-29T21:02:59.030Z"
+  },
+  {
+    "name": "page3",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1254,
+      "fetchMs": 111,
+      "aiMs": 668,
+      "bytes": 527,
+      "elapsedSeconds": 1.0185962599999954,
+      "live_cents": 0.0152638,
+      "highest_live_cents": 0.0152638,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:02:59.324Z",
+    "to": "2026-12-29T21:03:00.342Z"
+  },
+  {
+    "name": "robbery3",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.621843876,
+      "live_cents": 0.0247243,
+      "highest_live_cents": 0.0247243,
+      "reserve_cents": 0.0480536,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:00.638Z",
+    "to": "2026-12-29T21:03:05.260Z"
+  },
+  {
+    "name": "voice4",
+    "state": "done",
+    "metrics": {
+      "seconds": 15.04,
+      "filmSeconds": 16.29,
+      "words": 40,
+      "lines": 10,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 40,
+      "maxDriftMs": 0,
+      "normalizeMs": 181,
+      "speechMs": 908,
+      "renderAndCheckMs": 8322,
+      "bytes": 1925855,
+      "elapsedSeconds": 9.424193119999998,
+      "live_cents": 0.0358805,
+      "highest_live_cents": 0.0358805,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:05.722Z",
+    "to": "2026-12-29T21:03:15.146Z"
+  },
+  {
+    "name": "page4",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1532,
+      "fetchMs": 102,
+      "aiMs": 1077,
+      "bytes": 457,
+      "elapsedSeconds": 1.4081872399999895,
+      "live_cents": 0.0153873,
+      "highest_live_cents": 0.0153873,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:15.964Z",
+    "to": "2026-12-29T21:03:17.373Z"
+  },
+  {
+    "name": "robbery4",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.625227605000006,
+      "live_cents": 0.0247333,
+      "highest_live_cents": 0.0247333,
+      "reserve_cents": 0.0479512,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:17.672Z",
+    "to": "2026-12-29T21:03:22.297Z"
+  },
+  {
+    "name": "voice5",
+    "state": "done",
+    "metrics": {
+      "seconds": 19,
+      "filmSeconds": 20.25,
+      "words": 45,
+      "lines": 12,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 45,
+      "maxDriftMs": 5,
+      "normalizeMs": 231,
+      "speechMs": 393,
+      "renderAndCheckMs": 9708,
+      "bytes": 2306552,
+      "elapsedSeconds": 10.345238456999994,
+      "live_cents": 0.0394372,
+      "highest_live_cents": 0.0394372,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:22.610Z",
+    "to": "2026-12-29T21:03:32.955Z"
+  },
+  {
+    "name": "page5",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1806,
+      "fetchMs": 500,
+      "aiMs": 1344,
+      "bytes": 463,
+      "elapsedSeconds": 2.094406979000013,
+      "live_cents": 0.0156863,
+      "highest_live_cents": 0.0156863,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:33.846Z",
+    "to": "2026-12-29T21:03:35.940Z"
+  },
+  {
+    "name": "robbery5",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.619612311999987,
+      "live_cents": 0.0247244,
+      "highest_live_cents": 0.0247244,
+      "reserve_cents": 0.0480806,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:36.225Z",
+    "to": "2026-12-29T21:03:40.844Z"
+  },
+  {
+    "name": "voice6",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 1.4943210659999977,
+      "live_cents": 0.0156119,
+      "highest_live_cents": 0.0156119,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:41.128Z",
+    "to": "2026-12-29T21:03:42.622Z"
+  },
+  {
+    "name": "page6",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 2282,
+      "fetchMs": 104,
+      "aiMs": 2022,
+      "bytes": 477,
+      "elapsedSeconds": 2.353429252000012,
+      "live_cents": 0.0157041,
+      "highest_live_cents": 0.0157041,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:42.905Z",
+    "to": "2026-12-29T21:03:45.258Z"
+  },
+  {
+    "name": "robbery6",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.623017466000022,
+      "live_cents": 0.0247215,
+      "highest_live_cents": 0.0247215,
+      "reserve_cents": 0.0478388,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:45.547Z",
+    "to": "2026-12-29T21:03:50.169Z"
+  },
+  {
+    "name": "voice7",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 1.303420946000017,
+      "live_cents": 0.0156137,
+      "highest_live_cents": 0.0156137,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:50.467Z",
+    "to": "2026-12-29T21:03:51.770Z"
+  },
+  {
+    "name": "page7",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 992,
+      "fetchMs": 89,
+      "aiMs": 595,
+      "bytes": 439,
+      "elapsedSeconds": 0.9033507720000102,
+      "live_cents": 0.0151733,
+      "highest_live_cents": 0.0151733,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:52.059Z",
+    "to": "2026-12-29T21:03:52.963Z"
+  },
+  {
+    "name": "robbery7",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.6247493010000085,
+      "live_cents": 0.0247292,
+      "highest_live_cents": 0.0247292,
+      "reserve_cents": 0.0479968,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:53.246Z",
+    "to": "2026-12-29T21:03:57.870Z"
+  },
+  {
+    "name": "voice8",
+    "state": "done",
+    "metrics": {
+      "seconds": 38.2293125,
+      "filmSeconds": 39.48,
+      "words": 102,
+      "lines": 26,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 102,
+      "maxDriftMs": 5,
+      "normalizeMs": 236,
+      "speechMs": 1011,
+      "renderAndCheckMs": 18334,
+      "bytes": 4377385,
+      "elapsedSeconds": 19.595646517000006,
+      "live_cents": 0.061409,
+      "highest_live_cents": 0.061409,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:03:58.171Z",
+    "to": "2026-12-29T21:04:17.767Z"
+  },
+  {
+    "name": "page8",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1052,
+      "fetchMs": 103,
+      "aiMs": 1510,
+      "bytes": 400,
+      "elapsedSeconds": 1.8484410959999877,
+      "live_cents": 0.0155725,
+      "highest_live_cents": 0.0155725,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:19.210Z",
+    "to": "2026-12-29T21:04:21.058Z"
+  },
+  {
+    "name": "robbery8",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.625612888999996,
+      "live_cents": 0.0247359,
+      "highest_live_cents": 0.0247359,
+      "reserve_cents": 0.0480427,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:21.352Z",
+    "to": "2026-12-29T21:04:25.977Z"
+  },
+  {
+    "name": "voice9",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 1.3304866169999912,
+      "live_cents": 0.0156523,
+      "highest_live_cents": 0.0156523,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:26.281Z",
+    "to": "2026-12-29T21:04:27.612Z"
+  },
+  {
+    "name": "page9",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 1417,
+      "fetchMs": 103,
+      "aiMs": 1978,
+      "bytes": 442,
+      "elapsedSeconds": 2.3156899249999867,
+      "live_cents": 0.015706,
+      "highest_live_cents": 0.015706,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:27.903Z",
+    "to": "2026-12-29T21:04:30.218Z"
+  },
+  {
+    "name": "robbery9",
+    "state": "stopped",
+    "metrics": {
+      "samples": 80,
+      "remaining": false,
+      "elapsedSeconds": 4.805775003000008,
+      "live_cents": 0.0248009,
+      "highest_live_cents": 0.0248009,
+      "reserve_cents": 0.0478861,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:30.513Z",
+    "to": "2026-12-29T21:04:35.319Z"
+  },
+  {
+    "name": "voice10",
+    "state": "done",
+    "metrics": {
+      "seconds": 39.8293125,
+      "filmSeconds": 41.08,
+      "words": 107,
+      "lines": 27,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 107,
+      "maxDriftMs": 5,
+      "normalizeMs": 231,
+      "speechMs": 478,
+      "renderAndCheckMs": 18859,
+      "bytes": 4537275,
+      "elapsedSeconds": 19.58211030000001,
+      "live_cents": 0.0627336,
+      "highest_live_cents": 0.0627336,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:35.634Z",
+    "to": "2026-12-29T21:04:55.216Z"
+  },
+  {
+    "name": "page10",
+    "state": "done",
+    "metrics": {
+      "quotes": 3,
+      "words": 2419,
+      "fetchMs": 100,
+      "aiMs": 2222,
+      "bytes": 654,
+      "elapsedSeconds": 2.563361735000001,
+      "live_cents": 0.0158521,
+      "highest_live_cents": 0.0158521,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:56.600Z",
+    "to": "2026-12-29T21:04:59.163Z"
+  },
+  {
+    "name": "robbery10",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.621996244999991,
+      "live_cents": 0.0247288,
+      "highest_live_cents": 0.0247288,
+      "reserve_cents": 0.0480504,
+      "over": false
+    },
+    "from": "2026-12-29T21:04:59.481Z",
+    "to": "2026-12-29T21:05:04.103Z"
+  },
+  {
+    "name": "robbery11",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.619150031999993,
+      "live_cents": 0.0246991,
+      "highest_live_cents": 0.0246991,
+      "reserve_cents": 0.048033,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:04.389Z",
+    "to": "2026-12-29T21:05:09.008Z"
+  },
+  {
+    "name": "robbery12",
+    "state": "stopped",
+    "metrics": {
+      "samples": 81,
+      "remaining": false,
+      "elapsedSeconds": 4.856588974999994,
+      "live_cents": 0.0248143,
+      "highest_live_cents": 0.0248143,
+      "reserve_cents": 0.0479418,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:09.305Z",
+    "to": "2026-12-29T21:05:14.161Z"
+  },
+  {
+    "name": "robbery13",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.615517065000006,
+      "live_cents": 0.0247133,
+      "highest_live_cents": 0.0247133,
+      "reserve_cents": 0.0480271,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:14.457Z",
+    "to": "2026-12-29T21:05:19.072Z"
+  },
+  {
+    "name": "robbery14",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.619005643000008,
+      "live_cents": 0.0247197,
+      "highest_live_cents": 0.0247197,
+      "reserve_cents": 0.0478031,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:19.362Z",
+    "to": "2026-12-29T21:05:23.981Z"
+  },
+  {
+    "name": "robbery15",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.618937948000024,
+      "live_cents": 0.0247136,
+      "highest_live_cents": 0.0247136,
+      "reserve_cents": 0.0478619,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:24.274Z",
+    "to": "2026-12-29T21:05:28.893Z"
+  },
+  {
+    "name": "robbery16",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.61996732099999,
+      "live_cents": 0.0247194,
+      "highest_live_cents": 0.0247194,
+      "reserve_cents": 0.0481882,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:29.159Z",
+    "to": "2026-12-29T21:05:33.778Z"
+  },
+  {
+    "name": "robbery17",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.619384840000009,
+      "live_cents": 0.02472,
+      "highest_live_cents": 0.02472,
+      "reserve_cents": 0.0480893,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:34.075Z",
+    "to": "2026-12-29T21:05:38.694Z"
+  },
+  {
+    "name": "robbery18",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.61822850599998,
+      "live_cents": 0.0247116,
+      "highest_live_cents": 0.0247116,
+      "reserve_cents": 0.0480384,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:39.056Z",
+    "to": "2026-12-29T21:05:43.674Z"
+  },
+  {
+    "name": "robbery19",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.625065303999975,
+      "live_cents": 0.0247304,
+      "highest_live_cents": 0.0247304,
+      "reserve_cents": 0.0479991,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:43.973Z",
+    "to": "2026-12-29T21:05:48.598Z"
+  },
+  {
+    "name": "robbery20",
+    "state": "stopped",
+    "metrics": {
+      "samples": 77,
+      "remaining": false,
+      "elapsedSeconds": 4.6168668130000015,
+      "live_cents": 0.0247114,
+      "highest_live_cents": 0.0247114,
+      "reserve_cents": 0.0481297,
+      "over": false
+    },
+    "from": "2026-12-29T21:05:48.907Z",
+    "to": "2026-12-29T21:05:53.523Z"
+  },
+  {
+    "name": "voice3",
+    "state": "done",
+    "metrics": {
+      "seconds": 11,
+      "filmSeconds": 12.25,
+      "words": 31,
+      "lines": 8,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 31,
+      "maxDriftMs": 0,
+      "normalizeMs": 436,
+      "speechMs": 955,
+      "renderAndCheckMs": 7092,
+      "bytes": 1430837,
+      "elapsedSeconds": 8.502904824999998,
+      "live_cents": 0.0323076,
+      "highest_live_cents": 0.0323076,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:10:35.924Z",
+    "to": "2026-12-29T21:10:44.426Z"
+  },
+  {
+    "name": "voice6",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 13.043367517999997,
+      "live_cents": 0.0451514,
+      "highest_live_cents": 0.0451514,
+      "reserve_cents": 0.0070717,
+      "over": false
+    },
+    "from": "2026-12-29T21:10:45.136Z",
+    "to": "2026-12-29T21:10:58.180Z"
+  },
+  {
+    "name": "voice7",
+    "state": "done",
+    "metrics": {
+      "seconds": 31,
+      "filmSeconds": 32.25,
+      "words": 79,
+      "lines": 20,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 79,
+      "maxDriftMs": 5,
+      "normalizeMs": 249,
+      "speechMs": 445,
+      "renderAndCheckMs": 14801,
+      "bytes": 3495893,
+      "elapsedSeconds": 15.508214764000002,
+      "live_cents": 0.0521113,
+      "highest_live_cents": 0.0521113,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:10:58.507Z",
+    "to": "2026-12-29T21:11:14.015Z"
+  },
+  {
+    "name": "voice9",
+    "state": "done",
+    "metrics": {
+      "seconds": 39,
+      "filmSeconds": 40.25,
+      "words": 104,
+      "lines": 26,
+      "width": 720,
+      "height": 1280,
+      "sound": true,
+      "audioDriftMs": 0,
+      "captions": 104,
+      "maxDriftMs": 5,
+      "normalizeMs": 236,
+      "speechMs": 1094,
+      "renderAndCheckMs": 17489,
+      "bytes": 4539015,
+      "elapsedSeconds": 18.830781521000006,
+      "live_cents": 0.0595811,
+      "highest_live_cents": 0.0595811,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:11:15.188Z",
+    "to": "2026-12-29T21:11:34.019Z"
+  },
+  {
+    "name": "voice6",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 13.406247264999998,
+      "live_cents": 0.0467282,
+      "highest_live_cents": 0.0467282,
+      "reserve_cents": 0.0129597,
+      "over": false
+    },
+    "from": "2026-12-29T21:13:05.363Z",
+    "to": "2026-12-29T21:13:18.769Z"
+  },
+  {
+    "name": "voice6",
+    "state": "failed",
+    "metrics": {
+      "elapsedSeconds": 13.994184301,
+      "live_cents": 0.0454185,
+      "highest_live_cents": 0.0454185,
+      "reserve_cents": 0.005106,
+      "over": false
+    },
+    "from": "2026-12-29T21:14:40.227Z",
+    "to": "2026-12-29T21:14:54.221Z"
+  }
+]

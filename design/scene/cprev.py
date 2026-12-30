@@ -1,0 +1,2 @@
+import sys; sys.argv=['x','none','20','.5']; exec(open('/home/user/work/scene/final.py').read())
+hide_all(); r=snap(rect([(x,0,z) for x in (WX0-.07,.36) for z in (-.02,WZ1+.07)],0)); L['candle'].location=(CANX,CANY,candle_top(.82)+.026); only(L,['candle']); cand=build_candle(G,.82,True); render('/home/user/work/c.exr',cam,bord(r)); a=crop(read('/home/user/work/c.exr'),r); grade.show(a*np.array([1,.56,.26,1])*3,'/home/user/work/c.png')

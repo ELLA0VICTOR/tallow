@@ -7,3 +7,10 @@ node_modules/
 .fly/
 .local/
 *.log
+/.vercel/
+**/.vercel/
+web/.next/
+web/next-env.d.ts
+*.tsbuildinfo
+/tallow-front.zip
+/voices/

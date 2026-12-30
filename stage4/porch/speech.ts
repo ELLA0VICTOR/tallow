@@ -13,7 +13,8 @@ export async function transcribe(wav:Buffer,provider:"deepgram",_ledgerPath?:str
   try {
     const {deepgram}=await gateways()
     if(!deepgram) throw new Refusal(unavailable)
-    const endpoint=deepgram+"/v1/listen?model=nova-3&language=en&mip_opt_out=true"
+    for(const model of ["nova-3","nova-2"]){
+    const endpoint=deepgram+"/v1/listen?model="+model+"&language=en&mip_opt_out=true"
     const response=await fetch(endpoint,{method:"POST",redirect:"error",signal:AbortSignal.timeout(22_000),
       body:new Uint8Array(wav),headers:{"content-type":"audio/wav"}})
     if(!response.ok) {
@@ -22,10 +23,16 @@ export async function transcribe(wav:Buffer,provider:"deepgram",_ledgerPath?:str
     }
     const result=await response.json() as SpeechResponse
     const first=result?.results?.channels?.[0]?.alternatives?.[0]
-    const words=timedWords(first?.words??[],seconds)
+    let words:Word[]
+    try{words=timedWords(first?.words??[],seconds)}catch(err){
+      if(model==="nova-3" && first?.words?.length)continue
+      throw err
+    }
     if(!first?.transcript || words.map(w=>w.word).join(" ")!==first.transcript.trim().replace(/\s+/gu," "))
-      throw new Refusal("I couldn't find a time for every word.")
+      continue
     return words
+    }
+    throw new Refusal("I couldn't find a time for every word.")
   } catch(err) {
     if(err instanceof Refusal) throw err
     throw new Refusal(unavailable)

@@ -1,0 +1,6 @@
+.env*
+.next
+*.tsbuildinfo
+*.log
+tests
+node_modules

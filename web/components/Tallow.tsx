@@ -1,0 +1,326 @@
+'use client'
+
+import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
+import * as door from '../lib/door'
+import {Scene, Room} from './Room'
+import {Voice} from './Voice'
+import {Results,type Sheet} from './Results'
+import {Below} from './Below'
+import {announce, Burn, objects, Replay, type Running} from './Run'
+import {calm, clock, cost, counted, dateText, duration, finalNight, listSize, morning, priceText, share, tall} from './display'
+
+type Screen={mode:'home'|'voice'|'page'}|{mode:'tag';kind:door.Action;q:door.Quote}
+  |{mode:'burn';run:Running}|{mode:'done';kind:door.Action;job:door.Job}
+  |{mode:'night'|'morning';night:door.Night}
+const lead='Give it a job, free. It tells you the price first, pays from its own candle, and hands you the finished file.'
+const runningKey='tallow:running'
+const savedKey='tallow:state'
+
+function save(key:string,data?:unknown){
+  try{
+    if(data)sessionStorage.setItem(key,JSON.stringify(data))
+    else sessionStorage.removeItem(key)
+  }catch{}
+}
+function read<T>(key:string):T|undefined{
+  try{return JSON.parse(sessionStorage.getItem(key)??'null')??undefined}catch{return}
+}
+
+function fit(fresh:boolean){
+  const s=document.getElementById('say')
+  if(!s?.clientHeight)return
+  const over=()=>{
+    const c=getComputedStyle(s)
+    return document.getElementById('head')!.offsetHeight+document.getElementById('act')!.offsetHeight+
+      (parseFloat(c.rowGap)||0)>s.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)+1
+  }
+  let size=fresh?1:+s.style.getPropertyValue('--k')||1
+  s.style.setProperty('--k',String(size))
+  while(size>.6&&over()){size-=.04;s.style.setProperty('--k',size.toFixed(2))}
+}
+
+export default function Tallow(){
+  const [scene]=useState(()=>new Scene())
+  const [screen,show]=useState<Screen>({mode:'home'})
+  const [state,setState]=useState<door.State>()
+  const [last,setLast]=useState<door.Night>()
+  const [sheet,open]=useState<Sheet>()
+  const [error,warn]=useState(''),[busy,setBusy]=useState(false)
+  const seq=useRef(0),request=useRef(0),mounted=useRef(false),initial=useRef(true),working=useRef(false)
+  const origin=useRef('')
+  const {mode}=screen
+  const change=useCallback((next:Screen)=>{
+    seq.current++
+    working.current=false
+    warn('')
+    setBusy(false)
+    show(next)
+  },[])
+  const home=useCallback(()=>{
+    if(scene.burning&&process.env.NODE_ENV==='production')return
+    scene.reset()
+    open(undefined)
+    change({mode:'home'})
+  },[change,scene])
+  function close(){
+    if(sheet?.kind==='voice'||sheet?.kind==='page')home()
+    else open(undefined)
+  }
+  function present(s:door.State){
+    if(process.env.NODE_ENV==='development'){
+      const stamp=s.at||new Date().toISOString()
+      if(location.hash==='#asleep')s={...s,awake:null,porch_open:true}
+      if(location.hash==='#closed')s={...s,porch_open:false,opens_at:s.opens_at??stamp}
+      if(location.hash==='#last-morning')s={...s,awake:null,life_cents:0,out_at:s.out_at??stamp}
+      if(location.hash==='#live')s={...s,awake:'house',porch_open:true}
+    }
+    setState(s)
+    scene.refresh(s)
+    scene.hint(scene.replaying||scene.burning)
+  }
+  const refresh=useCallback(async()=>{
+    const i=++request.current
+    try{
+      const s=await door.getState()
+      if(i!==request.current||!mounted.current)return
+      if(!s||!Array.isArray(s.shelf)||!Number.isFinite(s.life_cents))throw Error()
+      save(savedKey,s)
+      present(s)
+    }catch{
+      if(i!==request.current||!mounted.current)return
+      const saved=scene.state??read<door.State>(savedKey)
+      if(saved)present({...saved,stale:true})
+      else warn("I couldn't reach the door. I'll keep trying.")
+    }
+  },[scene])
+  function tag(kind:door.Action,q:door.Quote){
+    scene.engine?.preload(objects[kind])
+    scene.change({leanTo:.25})
+    change({mode:'tag',kind,q})
+    announce('The price is '+priceText(q.price_cents)+' cents.')
+  }
+  const price=useCallback(async(kind:door.Action,input:string|Blob='',seconds=0)=>{
+    if(working.current||scene.burning)return
+    const token=seq.current
+    working.current=true
+    setBusy(true)
+    warn('')
+    try{
+      const q=await door.quote(kind,input,seconds)
+      if(token===seq.current)tag(kind,q)
+    }catch(e){
+      if(token===seq.current)warn(door.reason(e))
+    }finally{
+      if(token===seq.current){working.current=false;setBusy(false)}
+    }
+  },[scene,change])
+  const submitVoice=useCallback((audio:Blob,seconds:number)=>{void price('voice',audio,seconds)},[price])
+  async function burn(kind:door.Action,q:door.Quote){
+    if(working.current||scene.burning)return
+    working.current=true
+    warn('');setBusy(true)
+    scene.burning=true
+    const start=scene.state?.life_cents??100
+    try{
+      const {job_id:id}=await door.agree(q.quote_id)
+      const run={id,kind,offer:q,start}
+      save(runningKey,run)
+      change({mode:'burn',run})
+    }catch(e){
+      scene.burning=false
+      working.current=false
+      warn(door.reason(e))
+      setBusy(false)
+    }
+  }
+  function result(kind:door.Action,job:door.Job){
+    scene.burning=false
+    save(runningKey)
+    change({mode:'done',kind,job})
+    if(job.result&&job.state==='done'&&kind!=='robbery'){
+      open({kind,result:job.result})
+    }
+    if(job.result)announce(counted(job.result.receipt)+'. '+cost(job.result.receipt.cost)+' cents.')
+    void refresh()
+  }
+  async function night(){
+    if(scene.burning)return
+    const token=seq.current
+    try{
+      const n=last??await door.lastNight()
+      if(token!==seq.current)return
+      if(!n?.receipt)throw Error()
+      setLast(n)
+      scene.reset()
+      if(scrollY>40)scrollTo({top:0,behavior:calm()?'auto':'smooth'})
+      change({mode:'night',night:n})
+    }catch{
+      if(scrollY>40)scrollTo({top:0})
+      warn("I couldn't open the saved run. Please try again.")
+    }
+  }
+
+  useEffect(()=>{
+    mounted.current=true
+    const update=()=>{
+      if(document.hidden||scene.burning||scene.replaying||working.current)return
+      void refresh()
+    }
+    const resize=()=>fit(true)
+    const watch=new ResizeObserver(()=>fit(false))
+    watch.observe(document.getElementById('head')!)
+    watch.observe(document.getElementById('act')!)
+    window.addEventListener('resize',resize)
+    document.fonts.ready.then(resize)
+    void refresh()
+    void door.lastNight().then(n=>{if(mounted.current&&n?.receipt)setLast(n)}).catch(()=>{})
+    const running=read<Running>(runningKey)
+    if(running&&running.id&&Object.hasOwn(objects,running.kind)&&running.offer?.price_cents>0){
+      scene.burning=true
+      change({mode:'burn',run:running})
+    }
+    const timer=window.setInterval(update,20000)
+    document.addEventListener('visibilitychange',update)
+    return ()=>{
+      mounted.current=false
+      seq.current++
+      watch.disconnect()
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange',update)
+      window.removeEventListener('resize',resize)
+    }
+  },[scene,change,refresh])
+
+  useLayoutEffect(()=>{
+    fit(true)
+    if(initial.current){initial.current=false;return}
+    if(mode==='page'&&!tall()){document.getElementById('url')?.focus({preventScroll:true});return}
+    if(mode==='home'&&origin.current&&document.getElementById(origin.current)){
+      document.getElementById(origin.current)!.focus({preventScroll:true})
+      origin.current=''
+    }else if(!sheet)document.getElementById('say')?.focus({preventScroll:true})
+  },[screen])
+
+  useEffect(()=>{
+    scene.open=item=>open({kind:'object',item})
+    function key(e:KeyboardEvent){
+      if(e.key!=='Escape')return
+      if(sheet)close()
+      else if(mode!=='home'&&mode!=='burn')home()
+    }
+    window.addEventListener('keydown',key)
+    if(process.env.NODE_ENV==='development'){
+      const dev=window as Window&{tallow?:unknown}
+      const setScene=()=>{home();void refresh()}
+      const hash=()=>{if(/^#(asleep|closed|last-morning|live)$/.test(location.hash))setScene()}
+      dev.tallow={get room(){return scene.engine},night,setScene,home,burn,look:scene.look,release:scene.release,door,open,price,tag,close,result}
+      window.addEventListener('hashchange',hash)
+      return ()=>{delete dev.tallow;window.removeEventListener('hashchange',hash);window.removeEventListener('keydown',key)}
+    }
+    return ()=>window.removeEventListener('keydown',key)
+  })
+
+  const asleep=!!state&&!state.awake&&!state.stale
+  const preview=last?.rehearsal!==false
+  const later=state?.opens_at?new Date(state.opens_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):null
+  const stale=state?.stale?(state.at?'The Sprites are out of reach. Last saved '+new Date(state.at).toLocaleString()+'.':'The Sprites are out of reach.'):null
+  let head:ReactNode,act:ReactNode
+  if(screen.mode==='voice'){
+    head=<><h1>Say something.</h1><p>Up to 40 seconds. It comes back as an upright film with your own voice, and every word on screen.</p></>
+    act=<Voice scene={scene} back={home} submit={submitVoice} busy={busy} message={error} voices={state?.voices}/>
+  }else if(screen.mode==='page'){
+    head=<><h1>What should it read?</h1><p>Any public page. You get the few things that matter, and every quote is checked against the page, letter by letter.</p></>
+    act=<>
+      <p className="lede">Any public page. You get what matters, with every quote checked against the page.</p>
+      <form className="field" id="pf" noValidate onSubmit={e=>{
+        e.preventDefault()
+        const url=(e.currentTarget.elements.namedItem('url') as HTMLInputElement).value.trim()
+        void price('page',url)
+      }}><label className="sr" htmlFor="url">Web address</label><input id="url" type="url" inputMode="url" autoComplete="off" placeholder="https://" required/><button className="b1" disabled={busy}>Price it</button></form>
+      <p className="err" id="err" role="alert" hidden={!error}>{error}</p>
+      <div className="quiet"><button id="b-far" disabled={busy} onClick={()=>price('page',door.SAMPLE_LINK)}>Read Faraday on candles, 1861</button><button id="b-back" onClick={home}>Back</button></div>
+      <p className="small">Please don't paste private things. The free AI model may keep what it reads.</p>
+    </>
+  }else if(screen.mode==='tag'){
+    const {q,kind}=screen,rob=kind==='robbery'
+    head=rob?<><h1>Try to steal its dollar.</h1><p>This starts a program that would burn the whole dollar if nobody stopped it. This is all it is allowed.</p></>:
+      <><h1>The price, before it starts.</h1><p>You pay nothing. This comes off the candle, and the work stops at that price, finished or not.</p></>
+    act=<>
+      <div className="tagw"><svg viewBox="0 0 80 90" aria-hidden="true"><path d="M-10 4C14 10 30 34 46 58"/></svg>
+        <div className="tag"><b className="num">{priceText(q.price_cents)}<small>cents</small></b>
+          <span>{share(q.share_of_life)} of what it has left.{q.usual_seconds!=null&&<><br/>About {Math.max(1,Math.round(q.usual_seconds))} seconds.</>}</span></div></div>
+      <p className="lede" style={{margin:'12px 0 0'}}>{rob?'It would burn the whole dollar if nobody stopped it.':'You pay nothing. This comes off the candle.'}</p>
+      <div className="row" style={{marginTop:16}}><button className="b1" id="b-yes" disabled={busy} onClick={()=>burn(kind,q)}>{rob?'Start the robbery':'Agree'}</button><button className="b2" id="b-no" disabled={busy} onClick={home}>No, thanks</button></div>
+    </>
+  }else if(screen.mode==='burn'){
+    head=<div className="big"><span id="live-c">0.0000</span><small>¢</small></div>
+    act=<Burn scene={scene} run={screen.run} finish={j=>result(screen.run.kind,j)}/>
+  }else if(screen.mode==='done'){
+    const {job:j,kind}=screen,r=j.result
+    if(kind==='robbery'&&j.state==='stopped'&&r){
+      head=<><h1>It got <span className="fig">{cost(r.receipt.cost)}</span> cents, and not one more.</h1><p>It wanted the whole dollar. Plain code measured it at least ten times a second and put it out just under its price. Nothing is still running.</p></>
+      act=<>
+        <p className="lede">It wanted the whole dollar. Plain code put it out just under its price, and nothing is still running.</p>
+        <div className="row"><button className="b1" id="b-again" onClick={()=>price('robbery')}>Try again</button><button className="b2" id="b-rc" onClick={()=>open({kind,result:r})}>See the receipt</button></div>
+        <div className="quiet"><button id="b-home" onClick={home}>Give it real work</button></div>
+        <p className="small">{counted(r.receipt)}</p>
+      </>
+    }else if(j.state!=='done'||!r){
+      const missing=j.reason||j.events.findLast(e=>e.type==='failed'||e.type==='stopped')?.say||"The job couldn't finish."
+      head=<><h1>It stopped.</h1><p>{missing}</p></>
+      act=<><p className="lede">{missing}</p><div className="row"><button className="b1" id="b-home" onClick={home}>Back</button></div>
+        {r&&<p className="small">{counted(r.receipt)} · {cost(r.receipt.cost)}¢</p>}</>
+    }
+  }else if(screen.mode==='night'){
+    const n=screen.night
+    head=<div className="clock num" id="nclock">{clock(n.started_at)}</div>
+    act=<Replay scene={scene} night={n} finish={()=>change({mode:'morning',night:n})} back={home}/>
+  }else if(screen.mode==='morning'){
+    const n=screen.night,r=n.receipt,overnight=morning(n)
+    const text=listSize(n)+' for '+cost(r.cost)+' cents. You agreed to '+priceText(r.agreed)+', so '+cost(r.given_back)+' went back on the candle.'
+    const receiptTitle=overnight?'The morning receipt':'The receipt'
+    const complete=r.rows.every(row=>!['failed','lost','partly','stopped'].includes(row.check))
+    head=<><h1>{overnight?'Good morning. ':''}{complete?"It's all done.":'Here is what it finished.'}</h1><p>{text} It was asleep for {duration(r.asleep_seconds)} between jobs, which cost nothing.</p></>
+    act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="n-now" onClick={home}>Give it a job</button>
+      <button className="b2" id="n-rc" onClick={()=>open({kind:'receipt',night:n})}>{receiptTitle}</button></div>
+      <p className="small">{dateText(n.started_at)} · {counted({settled:finalNight(n)})}</p></>
+  }else if(state&&state.life_cents<=0){
+    const text='Every job is on the shelf, with its receipt. Open any of them.'
+    head=<><h1>It went out{state.out_at&&<> at <span className="fig">{clock(state.out_at).slice(0,5)}</span></>}, and all of this was one dollar.</h1><p>{text}</p></>
+    act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="b-all" onClick={()=>open({kind:'all',items:state.shelf})}>See all of it</button><button className="b2" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch one night'}</button></div></>
+  }else if(state&&!state.porch_open&&!state.stale){
+    head=<><h1>It has done enough for today.</h1><p>So the dollar lasts, visitors get a small part of it each day. Today's part is used up.{later&&<> The door opens again at <b>{later}</b>.</>}</p></>
+    act=<><p className="lede">Today's share for visitors is used up.{later&&<> The door opens again at {later}.</>}</p>
+      <div className="row"><button className="b1" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch last night'}</button><a className="b2" href="#ask">Ask a price</a></div></>
+  }else{
+    head=<><h1 className="first">This assistant lives on one dollar.</h1><p>{lead}</p></>
+    act=<>
+      <p className="lede">{!state?'Give it a job, free. It tells you the price first.':stale??(asleep?'Give it a job, free. It is asleep, which costs nothing.':lead)}</p>
+      <div className="row main"><button className="b1" id="b-voice" onClick={()=>change({mode:'voice'})}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Turn my voice into a film</button>
+        <button className="b2" id="b-page" onClick={()=>change({mode:'page'})}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Read a long page for me</button></div>
+      <div className="quiet"><button id="b-night" onClick={night}>{preview?'See the rehearsal':"See last night's work"}</button><button id="b-rob" disabled={busy} onClick={()=>price('robbery')}>Try to steal its dollar</button></div>
+      {(asleep||stale)&&<p className="small wideonly">{stale??'It is asleep, which costs nothing.'}</p>}
+    </>
+  }
+  return <>
+    <a className="skip" href="#say">Skip to the job box</a>
+    <main>
+      <section id="stage" aria-label="Tallow's room" onClickCapture={e=>{
+        const element=e.target as HTMLElement
+        if(element.closest('.mark')){e.preventDefault();scrollTo({top:0});home()}
+        else if(mode==='home'&&element.closest('#act button'))origin.current=element.closest('button')!.id
+      }}>
+        <Room scene={scene}>
+          <div id="say" tabIndex={-1}>
+            <div id="head"><div className="in" key={mode}>{head}</div></div>
+            <div id="act"><div className="in" key={mode} style={{animationDelay:'.05s'}}>{act}
+              {error&&mode!=='voice'&&mode!=='page'&&<p className="err" role="alert">{error}</p>}
+            </div></div>
+          </div>
+        </Room>
+      </section>
+      {sheet?<Results key={sheet.kind} sheet={sheet} close={close} scene={scene}/>:<div id="sheet" hidden/>}
+      <Below state={state} night={last} replay={night}/>
+    </main>
+  </>
+}

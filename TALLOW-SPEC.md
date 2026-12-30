@@ -264,6 +264,17 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 
 **Stage 5. The door and the porch.** **Pass:** from a phone, signed out, all three visitor jobs and free quoting work; the abuse tests in section 11 pass; the page loads with both Sprites asleep and with both unreachable.
 
+December 29 and 30 implementation details supersede the earlier prototype.
+
+- The public address is https://tallow-by-victor.vercel.app. During rehearsal keep the public and private switches time limited. The daily visit limit is three accepted jobs per visitor and per IP, with a UTC reset. Never change it for calibration.
+- Voice prices in cents are 0.05 through 8 seconds, 0.06 through 20, 0.07 through 25, 0.08 through 32 and 0.09 through 40. Public reading costs at most 0.03 cents. Keep the measured data in stage5/testing. Encode the voice separately with a 450 ms lead and 800 ms tail. Verify decoded sound and captions before delivery.
+
+- Deploy only web/ with the Vercel CLI. Keep design/ and private inputs outside the build. The Hobby project uses private Blob and free Upstash Redis. The door has separate scoped Fly credentials for private porch HTTP, usage reads and house scheduling. Fly requires start, stop and exec for automation writes. Authenticate requests with the door signature and a fresh nonce. Only the public verification key goes to the Sprites. No public Sprite ingress.
+- The door stores a hash of a single-use house link, exchanges it for a secure HttpOnly session and locks after five failed attempts. House jobs and results stay private until explicitly shared. Use separate UTC automations for delayed jobs, sleep after each and clear the automations on final status retrieval. Confirm removal in the rehearsal.
+- The approved December 29 display is limited to the Maven film, Trove draft 1, the NIST brief, a test pile of made-up receipts and the Hack-mas change report. Keep other titles, recordings and links out of the build. A rehearsal has its own date and elapsed time. The saved log stays intact. Only terminal costs advance the replay total.
+- The porch converts sound to mono WAV and renders the supplied three loops with word highlights, original voice and a preview at 30 percent. A short-lived URL permits one private upload per file. Redis tracks expiry and the door rejects access at 24 hours. Sweep expired files on use and daily. Never enumerate Blob contents. Voice samples need separate approval.
+- Keep the Stage 3 meter. Use the maximum measured live cost plus stopping reserve, add 30 percent and round up to the next hundredth of a cent for successful work. The growing runaway has its own fixed price of 0.03 cents. Only complete Fly intervals can replace estimates. Keep the three incomplete December 29 windows marked estimated. Stage limits are 10 cents on the house and 20 on the porch. Before January, require the new limits and a fresh ledger before enabling work.
+
 **Stage 6. Full rehearsal.** Night of Wed Dec 30: Victor's real list, at least five jobs. **Pass:** in the morning every job has a result or an honest failure, the receipt adds up to the meter, and account usage in December is under 2 dollars.
 
 **Stage 7. Real life.**
