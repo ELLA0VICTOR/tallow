@@ -1,3 +1,4 @@
+import {daily,jobsPerDay,canStart,real} from './life'
 import {randomUUID,randomBytes} from 'node:crypto'
 import {NextRequest} from 'next/server'
 import {after} from 'next/server'
@@ -6,9 +7,28 @@ import {prices} from './rehearsal.json'
 import {redis,deny,json,address,digest,DAY,today,tomorrow,round,rehearsal,throttle,signed,units} from './common'
 import {publicURL,preflight} from './preflight'
 import {meter} from './usage'
-type Offer={kind:'voice'|'page'|'robbery',price_cents:number,seconds?:number,url?:string,date?:string,owner:string}
+type Offer={day:string,kind:'voice'|'page'|'robbery',price_cents:number,seconds?:number,url?:string,date?:string,owner:string}
 const visitor='__Host-visitor'
-const limit='The porch has reached its limit. Please try again after 00:00 UTC.'
+const limit='Day closed'
+export async function capacity(req:NextRequest,m:Awaited<ReturnType<typeof meter>>,owner=digest(req.cookies.get(visitor)?.value||'')){
+ const day=today(),db=redis()
+ const keys=['sessions:'+day+owner,'ip:'+address(req),'jobs:'+day,'amount:'+day]
+ const [session,ip,count,amount,enabled,held]=await db.mget<(number|null)[]>(...keys,'enabled-porch','visitor-held')
+ const available=units((rehearsal()?21.58:53)-m.visitor)-Number(held)
+ const budget=Math.floor(1e7*daily(Math.max(0,m.visitor+Number(held)/1e7-Number(amount)/1e7),day))
+ const remaining=Math.min(available,budget-Number(amount))
+ const unavailable=!enabled||m.stale
+ const open=canStart(day,Date.now())&&!unavailable&&Number(session)<3&&Number(ip)<3&&Number(count)<jobsPerDay&&remaining>=units(.03)
+ return {open,day,keys,budget,remaining,unavailable}
+}
+async function allow(req:NextRequest,offer:Offer){
+ let m=await meter()
+ if(m.stale){try{await (await import('./usage')).refresh();m=await meter()}catch{}}
+ const c=await capacity(req,m,offer.owner)
+ if(c.unavailable)deny('Temporarily unavailable',503)
+ if(!c.open||units(offer.price_cents)>c.remaining)deny(limit,429)
+ return c
+}
 export async function quote(req:NextRequest){
  await throttle(req,'price',40)
  const db=redis(),id=randomUUID(),cookie=req.cookies.get(visitor)?.value||randomBytes(24).toString('hex')
@@ -26,7 +46,7 @@ export async function quote(req:NextRequest){
  kind=/film|clip|video/i.test(text)?'clips':/bug|repo|code/i.test(text)?'bug':/paperwork|receipt/i.test(text)?'paperwork':/watch/i.test(text)?'watch':/pdf|read|brief|contract/i.test(text)?'brief':'small'
  }else if(!['voice','page','robbery'].includes(kind))deny('Unknown job.')
  const row=prices[kind as keyof typeof prices]
- const input:Offer={kind,owner:digest(cookie),price_cents:row.price}
+ const input:Offer={day:today(),kind,owner:digest(cookie),price_cents:row.price}
  if(kind==='voice'){
  const seconds=Number(body.seconds)
  if(!(audio instanceof File)||audio.size>4000000||audio.size<1||!(seconds>0&&seconds<=40))deny('Record up to 40 seconds and 4 MB.')
@@ -34,8 +54,9 @@ export async function quote(req:NextRequest){
  }else if(kind==='page'){
  try{input.url=publicURL(body.url).href}catch{deny('I only read public pages.')}
  }
- const life=Number(await db.get('life'))||(await meter()).life
+ const life=(await meter()).life
  if(!just){
+ await allow(req,input)
  if(audio){await throttle(req,'audio',6);await db.set('audio:'+id,Buffer.from(await audio.arrayBuffer()).toString('base64'),{ex:300})}
  await db.set('quote:'+id,input,{ex:300})
  }
@@ -43,8 +64,21 @@ export async function quote(req:NextRequest){
  r.headers.set('Set-Cookie',visitor+'='+cookie+'; Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=86400')
  return r
 }
-export const reserve="if redis.call('exists',KEYS[1])==1 then return 0 end\nif tonumber(redis.call('get',KEYS[2]) or 0)>=3 or tonumber(redis.call('get',KEYS[3]) or 0)>=3 or tonumber(redis.call('get',KEYS[4]) or 0)>=40 or tonumber(redis.call('get',KEYS[5]) or 0)+tonumber(ARGV[2])>tonumber(ARGV[3]) then return -1 end\nif redis.call('llen',KEYS[6])>=6 then return -2 end\nredis.call('set',KEYS[1],1,'EX',86400)\nfor i=2,4 do redis.call('incr',KEYS[i]);redis.call('expire',KEYS[i],86400) end\nredis.call('incrby',KEYS[5],ARGV[2]);redis.call('expire',KEYS[5],86400)\nredis.call('rpush',KEYS[6],ARGV[1]);redis.call('expire',KEYS[6],1800)\nreturn 1"
-export function daily(spent:number){return Math.max(0,Math.min(24-spent,18-spent+3.58)/Math.max(1,Math.ceil((Date.parse('2027-01-10')-Date.parse(today()))/DAY)))}
+export const reserve=`
+if redis.call('exists',KEYS[1])==1 then return 0 end
+local function n(i) return tonumber(redis.call('get',KEYS[i]) or 0) end
+if n(2)>=3 or n(3)>=3 or n(4)>=tonumber(ARGV[4]) or n(5)+tonumber(ARGV[2])>tonumber(ARGV[3]) then return -1 end
+if redis.call('llen',KEYS[6])>=6 then return -2 end
+if ARGV[5]=='real' then
+ local snap=cjson.decode(redis.call('get','snapshot:real') or '{}')
+ if math.max(n(7),(snap.porch or 0)*10000000)+n(8)+tonumber(ARGV[2])>530000000 then return -1 end
+ redis.call('incrby',KEYS[8],ARGV[2])
+end
+redis.call('set',KEYS[1],1,'EX',86400)
+for i=2,4 do redis.call('incr',KEYS[i]);redis.call('expire',KEYS[i],86400) end
+redis.call('incrby',KEYS[5],ARGV[2]);redis.call('expire',KEYS[5],86400)
+redis.call('rpush',KEYS[6],ARGV[1]);redis.call('expire',KEYS[6],1800)
+return 1`
 export async function agree(req:NextRequest){
  const db=redis()
  await throttle(req,'submit',9)
@@ -52,11 +86,13 @@ export async function agree(req:NextRequest){
  if(typeof q!=='string'||q.length!==36)deny('Ask again for a price.')
  const offer=await db.get<Offer>('quote:'+q)
  if(!offer||offer.owner!==digest(req.cookies.get(visitor)?.value||''))deny('Ask again for a price.')
- const m=await meter()
- if(!rehearsal()||m.stale||m.life<10+offer.price_cents||!await db.get('enabled-porch'))deny(limit,429)
+ if(offer.day!==today())deny('Ask again for a price.')
+ if(!canStart(offer.day,Date.now()))deny(limit,429)
  if(offer.kind==='page'){try{await preflight(offer.url!)}catch{deny('I can only read a public page that is available.')}}
- const id=randomUUID(),day=today()
- const n=await db.eval<(string|number)[],number>(reserve,['agreed:'+q,'sessions:'+day+offer.owner,'ip:'+address(req),'jobs:'+day,'amount:'+day,'queue'],[id,units(offer.price_cents),units(daily(m.visitor))])
+ const {keys,day,budget}=await allow(req,offer)
+ if(day!==offer.day)deny('Ask again for a price.')
+ const id=randomUUID()
+ const n=await db.eval<(string|number)[],number>(reserve,['agreed:'+q,...keys,'queue','visitor-burn','visitor-held'],[id,units(offer.price_cents),budget,jobsPerDay,rehearsal()?'practice':'real'])
  if(n!==1)deny(n===-2?'Five jobs are waiting. Try again shortly.':limit,429)
  await db.set('job:'+id,{state:'queued',events:[],cents_live:0,result:null},{ex:86400})
  after(()=>work(id,q,offer,day))
@@ -70,7 +106,7 @@ async function permit(pathname:string,type:string){
 }
 async function work(id:string,q:string,offer:Offer,day:string){
  const db=redis(),start=Date.now(),key='job:'+id,events:any[]=[]
- const {owner,...input}=offer
+ const {owner,day:quoted,...input}=offer
  let live=0,stage='queue'
  try{
  while(await db.lindex('queue',0)!==id){
@@ -86,6 +122,7 @@ async function work(id:string,q:string,offer:Offer,day:string){
  if(film&&!audio)throw Error()
  const [file,poster]=await Promise.all(files.map(f=>permit(f,f.endsWith('mp4')?'video/mp4':f.endsWith('jpg')?'image/jpeg':'application/json')))
  for(const member of files)await db.zadd('expiry',{score:Date.now()+DAY,member})
+ if(!canStart(quoted,Date.now()))throw Error()
  stage='connection'
  const response=await signed('PORCH','/run',{id,...input,audio,grants:{file,poster}})
  if(!response.ok||!response.body){stage='access '+response.status;throw Error()}
@@ -112,7 +149,8 @@ async function work(id:string,q:string,offer:Offer,day:string){
  const receipt={cost,price:input.price_cents,cost_is:'estimated',check:out.check,seconds:out.metrics.elapsedSeconds}
  const result={receipt,file_url:out.state==='done'?'/api/file/'+files[0]:null,preview_url:out.state==='done'&&film?'/api/file/'+files[1]:null}
  await db.set(key,{state:out.state,events:out.events,cents_live:cost,result,reason:out.check},{ex:86400})
- await db.hset('unsettled',{[id]:{from:out.from,to:out.to,live:cost}})
+ if(real(Date.parse(day)))await db.eval("redis.call('incrby','visitor-burn',ARGV[1]);return redis.call('decrby','visitor-held',ARGV[2])",[],[units(cost),units(input.price_cents)])
+ await db.hset(real(Date.parse(day))?'unsettled:real':'unsettled',{[id]:{from:out.from,to:out.to,live:cost}})
  await db.incrby('amount:'+day,units(cost)-units(input.price_cents))
  await db.lpush('performance',{kind:input.kind,seconds:input.seconds,...out.metrics,elapsed:receipt.seconds,state:out.state,failure:out.failure})
  }catch{

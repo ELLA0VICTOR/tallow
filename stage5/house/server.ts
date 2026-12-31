@@ -71,7 +71,7 @@ async function authorized(req:IncomingMessage,plans:Plans,pub:KeyObject,clock:()
   return ok.changes===1?raw:undefined
 }
 
-export function houseServer(plans:Plans,pub:KeyObject,hooks:Hooks=defaults) {
+export function houseServer(plans:Plans,pub:KeyObject,hooks:Hooks=defaults,live:Plans=plans) {
   requireValid(pub.asymmetricKeyType==="ed25519")
   plans.db.exec("CREATE TABLE IF NOT EXISTS used_requests(nonce TEXT PRIMARY KEY, expires INTEGER NOT NULL)")
   async function handle(req:IncomingMessage,res:ServerResponse){
@@ -87,22 +87,24 @@ export function houseServer(plans:Plans,pub:KeyObject,hooks:Hooks=defaults) {
       const body=JSON.parse(raw) as Plan & {now?:boolean}
       const at=hooks.clock()
       const immediate=body.now===true || !body.start_at
-      const saved=plans.db.prepare("SELECT body FROM plans WHERE id=?").get(body.id)
+      const store=(immediate?at:Date.parse(body.start_at))>=Date.parse("2027-01-01")?live:plans
+      const saved=store.db.prepare("SELECT body FROM plans WHERE id=?").get(body.id)
       if(immediate){
         body.start_at=saved?JSON.parse(String(saved.body)).start_at:new Date(at).toISOString()
       }
-      const plan=plans.add(body,at)
+      const plan=store.add(body,at)
       if(!saved && plan.state==="scheduled" && Date.parse(plan.start_at)<=at)hooks.launch(plan.id)
       return respond(res,200,plan)
     }
     const parts=path.split("/")
     const [,route,id,index,name]=parts
+    const db=id && idPattern.test(id) && live.db.prepare("SELECT 1 FROM plans WHERE id=?").get(id)?live:plans
     if(parts.length===3 && (get && route==="plan" || !get && route==="stop")){
-      return respond(res,200,get?plans.view(id):plans.stop(id))
+      return respond(res,200,get?db.view(id):db.stop(id))
     }
     if(get && route==="file" && parts.length===5){
       requireValid(/^\d$/.test(index) && filePattern.test(name))
-      const row=plans.view(id).rows[Number(index)]
+      const row=db.view(id).rows[Number(index)]
       requireValid(row?.files.some(f=>f.name===name && f.url===path))
       return sendFile(res,row.id,name,name.endsWith(".mp4")?{action:"output",id:row.id,name}:undefined)
     }
@@ -148,7 +150,7 @@ export function houseServer(plans:Plans,pub:KeyObject,hooks:Hooks=defaults) {
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   process.umask(0o077)
   const pub=createPublicKey(readFileSync("/opt/tallow/door.pub"))
-  const server=houseServer(new Plans(),pub)
+  const server=houseServer(new Plans(),pub,defaults,new Plans("data/real.sqlite"))
   const port=Number(process.env.PORT||8080)
   server.listen(port,"0.0.0.0",()=>writeFileSync("/run/tallow-house.pid",String(process.pid)+"\n",{mode:0o600}))
 }

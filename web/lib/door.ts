@@ -19,7 +19,7 @@ export interface Step {
   t_ms:number; type:'woke'|'reading'|'listening'|'thinking'|'making'|'checking'|'sealed'|'stopped'|'failed'|'asleep'
   say:string; cents:number
 }
-export interface Receipt extends Count {price:number;cost:number;check:string;seconds:number}
+export interface Receipt extends Count {made_at?:string;price:number;cost:number;check:string;seconds:number}
 export interface Result {file_url:string|null; preview_url:string|null; receipt:Receipt}
 export interface Job {state:string;cents_live:number;events:Step[];result:Result|null;reason?:string}
 export interface Night {
@@ -50,6 +50,7 @@ async function answer<T>(url:string,data?:FormData|object):Promise<T>{
   const result=await response.json()
   if(!response.ok || result?.refused){
     const why=result?.refused || result?.error
+    if(why==="Temporarily unavailable")throw new Refusal(why)
     if(response.status<500 && typeof why==='string')throw new Refusal(why)
     throw Error('Request failed')
   }

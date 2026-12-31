@@ -1,0 +1,38 @@
+{
+  "voice": {
+    "receipt": {
+      "cost": 0.0307224,
+      "price": 0.06,
+      "cost_is": "estimated",
+      "check": "37 timed words with sound and picture.",
+      "seconds": 7.519992754999976,
+      "made_at": "2026-12-31T10:23:03+00:00"
+    },
+    "file_url": "/example.mp4",
+    "preview_url": null
+  },
+  "page": {
+    "receipt": {
+      "cost": 0.0156547,
+      "price": 0.03,
+      "cost_is": "estimated",
+      "check": "All three quotes were found on the page.",
+      "seconds": 2.162115273999973,
+      "made_at": "2026-12-31T10:23:56+00:00"
+    },
+    "file_url": "/example.json",
+    "preview_url": null
+  },
+  "robbery": {
+    "receipt": {
+      "cost": 0.0247817,
+      "price": 0.03,
+      "cost_is": "estimated",
+      "check": "Stopped at the price. Nothing left running.",
+      "seconds": 4.63208167800002,
+      "made_at": "2026-12-31T10:23:51+00:00"
+    },
+    "file_url": null,
+    "preview_url": null
+  }
+}

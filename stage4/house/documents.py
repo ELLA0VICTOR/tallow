@@ -177,6 +177,16 @@ def safe_cell(s):
     return "'"+value if value.lstrip().startswith(('=','+','-','@')) else value
 
 
+def transfer_total(text):
+    # A transfer slip often has no Total label. Only accept a unique
+    # currency-marked heading, never an account number, fee or balance.
+    header=re.search(r'\bTransaction\s+Receipt\s+(?:NGN|₦|N)\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d\d)(?![\d.,])',text,re.I)
+    if (not header or not re.search(r'\b(?:successful|completed|success)\b',text,re.I)
+            or len(re.findall(r'(?:NGN|₦|\bN)\s*\d',text,re.I))!=1):
+        return None
+    return amount(header[1]+header[2])
+
+
 def parse_papers(files):
     require(isinstance(files,list) and 0<len(files)<=120,'I need 1 to 120 receipt files.')
     rows=[]
@@ -207,7 +217,8 @@ def parse_papers(files):
         total_match=list(re.finditer(r'(?<!sub)\b(?:grand total|total|amount due|balance due)\s*[:=]?\s*'
                        r'(?:(?:USD|GBP|EUR|NGN|[€£$₦])\s*)?(-?\d[\d.,]*\d|\d)\b',text,re.I))
         try:
-            total=amount(total_match[-1][1]) if total_match else None
+            totals={amount(m[1]) for m in total_match}
+            total=totals.pop() if len(totals)==1 else (None if total_match else transfer_total(text))
         except (ValueError,Refused,InvalidOperation):
             total=None
         identifier=identifier[1] if identifier else (row.get('id') if isinstance(row,dict) else None)

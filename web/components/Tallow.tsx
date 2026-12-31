@@ -1,6 +1,7 @@
 'use client'
 
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
+import examples from './examples.json'
 import * as door from '../lib/door'
 import {Scene, Room} from './Room'
 import {Voice} from './Voice'
@@ -99,6 +100,15 @@ export default function Tallow({poster}:{poster:ReactNode}){
     change({mode:'tag',kind,q})
     announce('The price is '+priceText(q.price_cents)+' cents.')
   }
+  function refusal(e:unknown){
+    const why=door.reason(e)
+    if(why==='Day closed'||why==='Temporarily unavailable'){
+      change({mode:'home'})
+      const saved=scene.state
+      if(saved)present({...saved,porch_open:false,stale:why!=='Day closed',opens_at:new Date(Date.now()+86400000).toISOString().slice(0,10)+'T00:00:00Z'})
+      void refresh()
+    }else warn(why)
+  }
   const price=useCallback(async(kind:door.Action,input:string|Blob='',seconds=0)=>{
     if(working.current||scene.burning)return
     const token=seq.current
@@ -109,7 +119,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
       const q=await door.quote(kind,input,seconds)
       if(token===seq.current)tag(kind,q)
     }catch(e){
-      if(token===seq.current)warn(door.reason(e))
+      if(token===seq.current)refusal(e)
     }finally{
       if(token===seq.current){working.current=false;setBusy(false)}
     }
@@ -129,7 +139,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
     }catch(e){
       scene.burning=false
       working.current=false
-      warn(door.reason(e))
+      refusal(e)
       setBusy(false)
     }
   }
@@ -223,7 +233,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
   const asleep=!!state&&!state.awake&&!state.stale
   const preview=last?.rehearsal!==false
   const later=state?.opens_at?new Date(state.opens_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):null
-  const stale=state?.stale?(state.at?'The Sprites are out of reach. Last saved '+new Date(state.at).toLocaleString()+'.':'The Sprites are out of reach.'):null
+  const stale=state?.stale?(state.at?'Live updates are unavailable. Last saved '+new Date(state.at).toLocaleString()+'.':'Live updates are unavailable.'):null
   let head:ReactNode,act:ReactNode
   if(screen.mode==='voice'){
     head=<><h1>Say something.</h1><p>Up to 40 seconds. It comes back as an upright film with your own voice, and every word on screen.</p></>
@@ -266,7 +276,8 @@ export default function Tallow({poster}:{poster:ReactNode}){
         <p className="small">{counted(r.receipt)}</p>
       </>
     }else if(j.state!=='done'||!r){
-      const missing=j.reason||j.events.findLast(e=>e.type==='failed'||e.type==='stopped')?.say||"The job couldn't finish."
+      const reason=j.reason||j.events.findLast(e=>e.type==='failed'||e.type==='stopped')?.say
+      const missing=reason&&!/house|porch|sprite/i.test(reason)?reason:"The job couldn't finish."
       head=<><h1>It stopped.</h1><p>{missing}</p></>
       act=<><p className="lede">{missing}</p><div className="row"><button className="b1" id="b-home" onClick={home}>Back</button></div>
         {r&&<p className="small">{counted(r.receipt)} · {cost(r.receipt.cost)}¢</p>}</>
@@ -277,7 +288,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
     act=<Replay scene={scene} night={n} finish={()=>change({mode:'morning',night:n})} back={home}/>
   }else if(screen.mode==='morning'){
     const n=screen.night,r=n.receipt,overnight=morning(n)
-    const text=listSize(n)+' for '+cost(r.cost)+' cents. You agreed to '+priceText(r.agreed)+', so '+cost(r.given_back)+' went back on the candle.'
+    const text=listSize(n)+' for '+cost(r.cost)+' cents. Victor agreed to '+priceText(r.agreed)+', so '+cost(r.given_back)+' went back on the candle.'
     const receiptTitle=overnight?'The morning receipt':'The receipt'
     const complete=r.rows.every(row=>!['failed','lost','partly','stopped'].includes(row.check))
     head=<><h1>{overnight?'Good morning. ':''}{complete?"It's all done.":'Here is what it finished.'}</h1><p>{text} It was asleep for {duration(r.asleep_seconds)} between jobs, which cost nothing.</p></>
@@ -288,10 +299,13 @@ export default function Tallow({poster}:{poster:ReactNode}){
     const text='Every job is on the shelf, with its receipt. Open any of them.'
     head=<><h1>It went out{state.out_at&&<> at <span className="fig">{clock(state.out_at).slice(0,5)}</span></>}, and all of this was one dollar.</h1><p>{text}</p></>
     act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="b-all" onClick={()=>open({kind:'all',items:state.shelf})}>See all of it</button><button className="b2" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch one night'}</button></div></>
-  }else if(state&&!state.porch_open&&!state.stale){
-    head=<><h1>It has done enough for today.</h1><p>So the dollar lasts, visitors get a small part of it each day. Today's part is used up.{later&&<> The door opens again at <b>{later}</b>.</>}</p></>
-    act=<><p className="lede">Today's share for visitors is used up.{later&&<> The door opens again at {later}.</>}</p>
-      <div className="row"><button className="b1" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch last night'}</button><a className="b2" href="#ask">Ask a price</a></div></>
+  }else if(state&&(!state.porch_open||state.stale)){
+    const notice=stale??(later?"Today's free jobs are all used. New ones open at "+later+".":"Free jobs are closed.")
+    head=<><h1>{stale?'Here is the last update.':'Free jobs are closed.'}</h1><p>{notice}</p></>
+    act=<><p className="lede">{notice}</p>
+      <div className="row"><button className="b1" id="example-film" onClick={()=>open({kind:'voice',result:examples.voice,example:true})}>Watch an earlier film</button>
+      <button className="b2" id="example-page" onClick={()=>open({kind:'page',result:examples.page,example:true})}>Read an example</button></div>
+      <div className="quiet"><button id="b-night" onClick={night}>See the rehearsal</button><button id="example-rob" onClick={()=>open({kind:'robbery',result:examples.robbery,example:true})}>See an earlier robbery</button></div></>
   }else{
     head=<><h1 className="first">This assistant lives on one dollar.</h1><p>{lead}</p></>
     act=<>

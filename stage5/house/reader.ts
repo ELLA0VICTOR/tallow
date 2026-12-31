@@ -15,7 +15,7 @@ type Args={action:string,id?:string,url?:string,name?:string}
 const max=45*1024**2
 const names=[
   "Tiny share balances","Negative starting capital","Preserving a saved blob ID",
-  "Glossary false positive","Curly apostrophe","Reject zero-proceeds sales"
+  "Glossary false positive","Curly apostrophe","Reject zero-proceeds sales","Empty portfolio history"
 ]
 async function bounded(response:Response,size:number){
   requireValid(response.ok && response.body)

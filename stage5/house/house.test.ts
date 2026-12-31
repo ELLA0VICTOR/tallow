@@ -166,6 +166,8 @@ test("reserve two separate watch readings alongside the private jobs without sta
   assert.ok(result.rows.every(row=>row.state==="held"))
   assert.equal(store.stop(p.id).receipt.given_back,3.75)
   p.jobs[1].source="7"
+  assert.equal(validatePlan(p,now).jobs[1].source,"7")
+  p.jobs[1].source="8"
   assert.throws(()=>validatePlan(p,now))
   store.db.close()
 })

@@ -16,9 +16,11 @@ bash stage2/isolate.sh >/dev/null
 flock -n -E 42 /run/tallow-stage1.lock bin/node --experimental-strip-types --input-type=module -e '
   import { Plans } from "./stage5/house/store.ts"
   import { randomUUID } from "node:crypto"
-  const p=new Plans()
+  for(const live of [false,true]){
+  const p=new Plans(live?"data/real.sqlite":undefined)
   p.recover(randomUUID(),0)
-  p.sync("data/house5.jsonl")
+  p.sync(live?"data/real.jsonl":"data/house5.jsonl")
   p.db.close()
+  }
 ' || test "$?" = 42
 exec bin/node --experimental-strip-types stage5/house/server.ts

@@ -1,0 +1,22 @@
+https://fly.io/hackmas/
+
+Hand in a link to your code, a demo, and one or two sentences explaining what your agent does. Submit each project separately if you enter more than one.
+“Each one needs a link to your code, a demo, and a sentence or two about what your agent does.”
+
+Post your agent on X, Bluesky, LinkedIn, or Reddit with a short demo and tag @flydotio.
+“Post your agent on X, Bluesky, LinkedIn, or Reddit with a short demo, and tag us @flydotio.”
+
+Submit before midnight PST on Friday, January 1, 2027. Submissions open December 26, 2026.
+“Submissions for Fly.io's Hack-mas close before midnight PST on Friday, January 1, 2027.”
+
+Your project must be built during Hack-mas, December 26, 2026 through January 1, 2027; it must be an agent running on Fly.io Sprites and use at least one connector.
+“Your project must be built during Hack-mas. Your project must be an agent that runs on Fly.io Sprites using at least one connector.”
+
+You need a Fly.io account, and your project must follow the Fly.io terms of service.
+“You need a Fly.io account to enter.”
+
+You are ineligible if you reside in, or your submission originates from, Cuba, Iran, North Korea, Syria, Russia, Belarus, Venezuela, Crimea, the Donetsk People’s Republic region, the Luhansk People’s Republic region, Afghanistan, Iraq, Libya, Somalia, Sudan, South Sudan, Yemen, the Central African Republic, Mali, Nicaragua, or Burma (Myanmar).
+“the Hackathon is not open to individuals residing in, or submissions originating from, the following jurisdictions”
+
+Fly.io also reserves the right to exclude submissions from other jurisdictions where it cannot reasonably verify legal compliance or carrier service is unavailable.
+“We reserve the right to exclude submissions from any other jurisdiction where we cannot reasonably verify compliance with applicable laws or where carrier service is unavailable.”

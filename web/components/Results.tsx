@@ -1,3 +1,4 @@
+import earlierLetter from '../public/example.json'
 import {useState,useEffect,useLayoutEffect,useRef} from 'react'
 import {readLetter,type Result,type Letter,type Night,type Receipt,type ObjectOnShelf} from '../lib/door'
 import {cost,counted,clock,dateText,life,morning,priceText,safeUrl,tall,finalNight} from './display'
@@ -34,7 +35,7 @@ async function receipt(scene:Scene,title:string,r:Receipt){
   g.restore()
   g.fillStyle='#22170c';g.font='400 64px Head';g.fillText('Tallow',X+60,Y+100)
   g.font='400 27px "IBM Plex Mono"';g.fillStyle='#6b563b';g.textAlign='right'
-  const now=new Date()
+  const now=new Date(r.made_at??Date.now())
   g.fillText(now.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),X+PW-60,Y+96)
   const rows=[[title,''],['Agreed',priceText(r.price)+'¢'],[counted(r),cost(r.cost)+'¢'],
     ['Given back',cost(Math.max(0,r.price-r.cost))+'¢'],['Time',+r.seconds.toFixed(2)+' s']]
@@ -54,7 +55,7 @@ async function receipt(scene:Scene,title:string,r:Receipt){
   }
   lines.forEach((l,i)=>g.fillText(l,X+60,y+6+i*36,540))
   g.fillStyle='#6b563b'
-  if(scene.state)g.fillText(life(scene.state.life_cents)+' cents of wax left.',X+60,Y+PH-62)
+  if(scene.state&&!r.made_at)g.fillText(life(scene.state.life_cents)+' cents of wax left.',X+60,Y+PH-62)
   g.font='400 20px "IBM Plex Mono"';g.fillText('trytallow.vercel.app',X+60,Y+PH-28)
   const seal=await image('/room/seal.webp').catch(()=>null)
   if(seal)g.drawImage(seal,X+PW-292,Y+PH-262,236,236)
@@ -62,7 +63,7 @@ async function receipt(scene:Scene,title:string,r:Receipt){
 }
 
 const Tick=()=><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500 9.500 18 20 6.500"/></svg>
-export type Sheet={kind:'voice'|'page'|'robbery';result:Result}|{kind:'receipt';night:Night}|{kind:'object';item:ObjectOnShelf}|{kind:'all';items:ObjectOnShelf[]}
+export type Sheet={kind:'voice'|'page'|'robbery';result:Result;example?:boolean}|{kind:'receipt';night:Night}|{kind:'object';item:ObjectOnShelf}|{kind:'all';items:ObjectOnShelf[]}
 function ObjectResult({item:o}:{item:ObjectOnShelf}){
   const label=({passed:'every check passed',partly:'done, and one thing needs your eyes',failed:'a check failed'} as Record<string,string>)[o.check]||o.check
   const mine=o.by==='victor',url=mine&&safeUrl(o.public_url)
@@ -96,7 +97,8 @@ function FileResult({scene,sheet}:{scene:Scene;sheet:Extract<Sheet,{result:Resul
     void receipt(scene,film?'A film':rob?'A robbery, stopped':'A page, read',r).then(src=>{
       if(active)setPng(src)
     }).catch(()=>{if(active)setError("The receipt picture couldn't be made.")})
-    if(kind==='page'&&url)void readLetter(url).then(l=>{if(active)setLetter(l)}).catch(()=>{
+    if(kind==='page'&&url==='/example.json')setLetter(earlierLetter)
+    else if(kind==='page'&&url)void readLetter(url).then(l=>{if(active)setLetter(l)}).catch(()=>{
       if(active)setError("I couldn't open the letter. It expires after 24 hours.")
     })
     return ()=>{active=false;scene.sound?.hush(1)}
@@ -111,7 +113,9 @@ function FileResult({scene,sheet}:{scene:Scene;sheet:Extract<Sheet,{result:Resul
       <ol>{letter?.points.map((p,i)=><li key={i}><p>{p.say}</p><q>{p.quote}</q><small><Tick/>Found on the page, word for word</small></li>)}</ol>
     </article>}
     <div>
-      {film&&<><h2 id="sheet-t">Here is your film.</h2><p className="p">The flame moves with your voice, and the night turns to morning while you talk. Upright and ready to post. Films are deleted after 24 hours.</p></>}
+      {sheet.example&&<p className="p">Example made earlier. {alt}</p>}
+      {film&&sheet.example&&<h2 id="sheet-t">Victor’s film</h2>}
+      {film&&!sheet.example&&<><h2 id="sheet-t">Here is your film.</h2><p className="p">The flame moves with your voice, and the night turns to morning while you talk. Upright and ready to post. Films are deleted after 24 hours.</p></>}
       {rob&&<h2 id="sheet-t" className="sr">Receipt</h2>}
       {letter&&<p className="p">{letter.points.length===1?'One point was written.':letter.points.length+' points were written.'}{' '}
         {!letter.thrown_out?'Every quote was found on the page, word for word.':letter.thrown_out===1?

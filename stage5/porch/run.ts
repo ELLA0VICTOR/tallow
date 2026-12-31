@@ -1,5 +1,7 @@
 import {execFileSync} from "node:child_process"
 import {chownSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from "node:fs"
+import {createHash} from "node:crypto"
+import {reviewed} from "./reviewed.ts"
 import {Bank} from "../../src/bank.ts"
 import {total} from "../../src/counts.ts"
 import {Engine} from "../../src/engine.ts"
@@ -80,7 +82,7 @@ export async function runPorch(input:PorchInput,tick:(e:Event)=>void,env:Runtime
   if(life!=="2026-12"&&life!=="2027-01")throw Error("Outside the active month")
   const dir="data/porch5-"+life+"/"
   mkdirSync(dir,{recursive:true,mode:0o700})
-  const bank=new Bank(dir+"bank.sqlite",life==="2026-12"?200000000:240000000)
+  const bank=new Bank(dir+"bank.sqlite",life==="2026-12"?200000000:530000000)
   let meter:Observed|undefined
   try{
     bank.recover(id+"-recover",0)
@@ -123,12 +125,14 @@ export async function runPorch(input:PorchInput,tick:(e:Event)=>void,env:Runtime
         if(kind==="voice"){
           emit("reading","Checking the length and sound")
           const started=clock()
+          const sample=createHash("sha256").update(input.audio!).digest("hex")
           box.put("source.audio",input.audio!)
           input.audio!.fill(0)
           await worker("normalize",{seconds:input.seconds})
           const ready=clock()
           emit("listening","Finding when each word was spoken")
-          const words=await box.broker("speech",{base64:box.get("speech.wav").toString("base64")})
+          const transcript=await box.broker("speech",{base64:box.get("speech.wav").toString("base64")})
+          const words=reviewed(sample)??transcript
           const heard=clock()
           emit("making","Timing "+words.length+" captions to the recording")
           const result=await worker("render",{words,date:input.date??new Date().toISOString().slice(0,10)})

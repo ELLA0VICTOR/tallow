@@ -175,7 +175,7 @@ function Receipt({plan,onAction,busy}:{plan:Plan,onAction:(action:"stop"|"status
           const href=link(file.url)
           return href?<a key={file.url} href={href} rel="noreferrer" target="_blank">{file.name}</a>:null
         })}</div>
-        {r.state==="done" && r.files?.length>0 && link(r.files[0].url) && <Show id={plan.id} row={r} index={i}/>}
+        {r.kind!=="paperwork" && r.state==="done" && r.files?.length>0 && link(r.files[0].url) && <Show id={plan.id} row={r} index={i}/>}
       </li>)}
     </ol>
     <dl>
@@ -233,6 +233,16 @@ export default function House(){
       }
     })()
   },[])
+  useEffect(()=>{
+    if(!plans.some(p=>pending(p.state)))return
+    const refresh=async()=>{
+      if(document.hidden)return
+      try{setPlans((await api<{plans:Plan[]}>("history")).plans)}catch{}
+    }
+    const timer=setInterval(refresh,30000)
+    document.addEventListener("visibilitychange",refresh)
+    return ()=>{clearInterval(timer);document.removeEventListener("visibilitychange",refresh)}
+  },[plans])
   useEffect(()=>{if(error)errorAt.current?.focus()},[error])
   async function perform(action:string,work:()=>Promise<void>){
     if(busy)return

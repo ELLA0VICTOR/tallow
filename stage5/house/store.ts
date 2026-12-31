@@ -30,7 +30,7 @@ export function validatePlan(body:Plan,now=Date.now()):Plan {
     validate(Math.round(price_cents*cents))
     requireValid(typeof source==="string" && !sensitive.test(source))
     if (kind==="text") requireValid(!source && !assess(ask).refused)
-    if (kind==="bug") requireValid(/^[1-6]$/.test(source))
+    if (kind==="bug") requireValid(/^[1-7]$/.test(source))
     if (kind==="clips") requireValid(sourceId.test(source))
     if (kind==="paperwork") requireValid(!source || source==="My receipts" || source==="Dec30")
     if (kind==="brief") requireValid(ask.length<=1200)
@@ -48,7 +48,7 @@ export function validatePlan(body:Plan,now=Date.now()):Plan {
 // The door also checks the whole account, lifetime, and outstanding reservations.
 export class Plans extends Bank {
   constructor(path="data/house5.sqlite") {
-    super(path,8*cents)
+    super(path,(path==="data/real.sqlite"?29:8)*cents)
     this.db.exec(`CREATE TABLE IF NOT EXISTS plans(id TEXT PRIMARY KEY, body TEXT NOT NULL,
       stopped INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS deliveries(id TEXT PRIMARY KEY, body TEXT NOT NULL);`)

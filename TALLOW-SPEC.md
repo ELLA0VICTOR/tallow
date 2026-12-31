@@ -43,7 +43,7 @@ visitor / Victor
 - Sprite code uses Node 22.24.0, TypeScript and SQLite through `node:sqlite` or better-sqlite3. Python 3 is allowed for documents and spreadsheets. In Stage 1 we installed Node 22.24.0 and ffmpeg under `/opt/tallow/bin` on the house. Its base image came with Node 26 and no ffmpeg.
 - The porch has a Deepgram speech connection scoped to its own name prefix and label. Its requests opt out of model improvement. On December 29 the console showed $200 credit and no payment method. Recheck before opening to visitors. The porch uses a Custom API connector named `workersai` for Cloudflare Workers AI. Its base is the one account's `/client/v4/accounts/{account_id}/ai` at api.cloudflare.com. Fly adds Bearer authentication. Keep only Workers AI Read and Edit, expiry January 15, 2027. No Workers, DNS, billing or storage permissions. Require Workers Free and zero prepaid AI Gateway credit. Fly saved four exact model paths on December 27. Set those restrictions using the connector access policy and verify them by reading it back. The form did not expose path filters. No generic Workers management access. OpenRouter must use Victor's own key in Fly's API key form. Never enable managed billing.
 - Neither Sprite has a public URL that anyone can wake. The door calls the porch with a scoped Fly token that may only use the porch's service (CHECK `services` and `service.proxy` in the scoped tokens docs). If that cannot be made to work, use a public porch URL that rejects unsigned requests, and rely on the porch's own Fly limit.
-- The Sprites send state and results out to the door through a custom API connector named `door`, so the write key is never on the Sprite. House and porch have different keys, and the porch's key can write only visitor results.
+- The house sends a completion notice with the list and step. The door trusts only the signed private read that follows. The porch streams results in response to the signed job request.
 
 ## 4. Money
 
@@ -54,18 +54,18 @@ A Sprite spend limit is per calendar month in UTC, at list price before credits.
 | When | tallow-house | tallow-porch | Total |
 |---|---|---|---|
 | Rehearsal, until Dec 31 | 100 cents | 50 cents | 1.50 dollars |
-| Real life, from Jan 1 00:00 UTC (01:00 Lagos) | 70 cents | 25 cents | 95 cents |
+| Real life, from Jan 1 00:00 UTC (01:00 Lagos) | 40 cents | 55 cents | 95 cents |
 
-- The monthly reset is used on purpose. Rehearsal spending belongs to December. The counter returns to zero on Jan 1, which is when Tallow's real dollar starts. One dollar, one month, no reset until Feb 1.
-- Set the January numbers on Dec 31 between 23:00 and 23:50 UTC (midnight to 00:50 Lagos on Jan 1), read them back and keep the output. If a rehearsal Sprite is already over the new number it simply stops until the month turns.
-- Commands (flyctl 0.5.34 or later): `fly sprites spend-limit set NAME 0.70`, `fly sprites spend-limit NAME`.
+- The monthly reset is used on purpose. Rehearsal spending belongs to December. The counter returns to zero on Jan 1, which is when Tallow's real dollar starts. The ledger never resets again, including on Feb 1.
+- On Dec 31 after the last test and before 21:00 Lagos, verify both are below the new limits. Stop if either exceeds its new limit. Set the limits and verify both.
+- Commands (flyctl 0.5.34 or later): `fly sprites spend-limit set tallow-house 0.40`, `fly sprites spend-limit set tallow-porch 0.55`, `fly sprites spend-limit NAME`.
 - Limits work on Sprites 2 only. If the account is still on Sprites 1, find where an admin switches it on and give Victor that one click. If it cannot be switched on, STOP: without the limit this project does not run.
 - The $1 spend alert already on the account only sends email. It stops nothing. Leave it.
 
 ### 4.2 Tallow's own limit
 
 - Life starts at 100.00 cents. Tallow's own code stops accepting jobs when 10 cents are left. Those last 10 cents cover counting delay, cold storage, a last diary page and the goodbye.
-- Code ceilings: house 65 cents, porch 24 cents. Both sit under the Fly.io limits, so normally the code stops first and Fly.io is the wall behind it.
+- Code ceilings: house 37 cents, porch 53 cents. Reserve 8 cents of the house ceiling and accept at most 29 cents of private jobs. Both sit under the Fly.io limits, so normally the code stops first and Fly.io is the wall behind it.
 - Life left equals 100 cents minus the sum across both Sprites. Charge each interval once. Use LIVE until SETTLED replaces it, then return the difference. Keep outstanding holds unavailable for new orders.
 - When life ends, stop Codex, log out and remove any remaining Tallow Codex credentials and temporary home. Check the house and porch for leftover sign-ins. Then write `out` to state on the door, stop calling the Sprites and delete their automations, so nothing wakes them on Feb 1.
 
@@ -198,8 +198,8 @@ Three visitor jobs run on tallow-porch. Aim to deliver a finished file in the fi
 **Ask my price** stays free. Return the price and eligibility without starting work. Remove CSV cleaning from the visitor jobs. Both file jobs must finish in 45 seconds or less from agreement on a sleeping Sprite in at least nine of ten tests each.
 
 **So nobody can drain or abuse it**
-- Daily visitor allowance = what is left of the porch's 24 cents divided by the days left until Jan 9. When it is used up, the page shows finished jobs and says when the porch opens again. Pricing still works, because the door does it.
-- Each visitor: 3 jobs a day (cookie plus a salted hash of the IP address, kept 24 hours). Whole porch: 40 jobs a day, 1 running, 5 waiting. All of this is checked at the door before the porch is woken.
+- Daily visitor allowance = what is left of the porch's 53 cents divided by the days left until Jan 9. When it is used up, the page shows finished jobs and says when the porch opens again. Pricing still works, because the door does it.
+- Each visitor: 3 jobs a day (cookie plus a salted hash of the IP address, kept 24 hours). Whole porch: 80 jobs a day, 1 running, 5 waiting. All of this is checked at the door before the porch is woken.
 - "Read this page": http and https only, public addresses only. Check the address after DNS and after every redirect. Block private, local, link-local and metadata ranges and fly.io internal names. 5 MB and 10 seconds at most. No browser and no scripts.
 - Text from a page or file is data. It is put in a marked block, the model has no tools, and its answer must fit a fixed JSON shape. Hidden orders inside it change nothing, because the model can only fill in that shape.
 - Results are visible only at the visitor's own unguessable link and deleted after 24 hours. Nothing a visitor types appears on the public page.
@@ -207,7 +207,7 @@ Three visitor jobs run on tallow-porch. Aim to deliver a finished file in the fi
 
 **Free AI.** `askFreeModel` runs one request at a time, at least three seconds apart. The December 27 test selected `@cf/google/gemma-4-26b-a4b-it` first and `@cf/openai/gpt-oss-20b` second. Try them in that order, then `prime-intellect/intellect-4:free`, then `z-ai/glm-5.3:free`. Use non-streaming JSON schema output, low or disabled thinking where supported, and zero price caps on OpenRouter with required parameters. Never buy credit. Send only the needed page excerpt. Validate every quote against the excerpt and the fetched text. The timed page path gives each model up to 11 seconds.
 - Compare `@cf/qwen/qwen3-30b-a3b-fp8`, `@cf/google/gemma-4-26b-a4b-it`, `@cf/openai/gpt-oss-20b` and `@cf/meta/llama-3.3-70b-instruct-fp8-fast` on the same five page and five CSV tasks. Rank by correct results first and neuron use second. December 27 results were 10/10 each for Gemma, GPT-OSS and Llama. Their respective average estimates were 1.225, 4.202 and 6.047 neurons. Qwen returned 410 on every request. [Cloudflare retired it November 20](https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/). Leave it out of the live route.
-- Gemma handled all ten short trials at zero AI charge. With Cloudflare disabled, Prime Intellect returned the correct CSV types at zero cost. See [the original evidence](evidence/connectors.json). On five [full NASA pages](evidence/pages.json) of 1,260 to 1,837 words, all 15 quotes matched. Reported tokens imply 19.418376 neurons per page, about 309 calls per 6,000 neurons before retries and reservations. Keep the overall 40 jobs per day and three per visitor.
+- Gemma handled all ten short trials at zero AI charge. With Cloudflare disabled, Prime Intellect returned the correct CSV types at zero cost. See [the original evidence](evidence/connectors.json). On five [full NASA pages](evidence/pages.json) of 1,260 to 1,837 words, all 15 quotes matched. Reported tokens imply 19.418376 neurons per page, about 309 calls per 6,000 neurons before retries and reservations. Keep the overall 80 jobs per day and three per visitor.
 - Count UTC daily usage persistently. Cloudflare has 10,000 free neurons per account each day. Stop Tallow at 6,000. Reserve before sending, use actual token counts and the [published model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/) to estimate consumed neurons, and keep the reservation if counts are missing. Stop OpenRouter at 40 calls per day including failed attempts. No paid variants.
 - Honor Retry-After on 429 and move to the next model. Four calls maximum per visitor job including the retry. To keep that ceiling, reserve the last available call for one retry at the door after at least five minutes. The Sprite exits while queued. Carry the measured computer cost forward. After exhaustion show “The free AI is busy. Nothing was charged for the AI. Try again later.” The voice and runaway jobs remain available.
 
@@ -278,8 +278,8 @@ December 29 and 30 implementation details supersede the earlier prototype.
 **Stage 6. Full rehearsal.** Night of Wed Dec 30: Victor's real list, at least five jobs. **Pass:** in the morning every job has a result or an honest failure, the receipt adds up to the meter, and account usage in December is under 2 dollars.
 
 **Stage 7. Real life.**
-- Dec 31, 23:00 to 23:50 UTC: January limits set and read back. Clear rehearsal results, keep past costs so prices stay good, keep the code.
-- Jan 1, 00:05 UTC (01:05 Lagos): life starts at 100.00 cents, Victor's real list runs.
+- Dec 31 before 21:00 Lagos. Verify the new limits after testing. Keep rehearsal data separate from the real dollar.
+- Jan 1 at 00:00 UTC (01:00 Lagos) starts the real dollar. The agreed list starts five minutes later.
 - Jan 1 morning: Victor picks what to show. Record the demo. Submit the same evening. The form closes Sat Jan 2, 08:59 Lagos.
 - Jan 2 to 9: hands off. It must still be alive while judges look, so the porch allowance is spread to Jan 9 and Victor's own jobs stop when the house has 15 cents left.
 

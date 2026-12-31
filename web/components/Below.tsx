@@ -3,7 +3,7 @@ import {quote, reason, type Night, type State} from '../lib/door'
 import {clock, cost, counted, dateText, duration, finalNight, life, listSize, morning, priceText, share} from './display'
 
 const who=[
-  ['Fly.io','Two Sprites are its body. They sleep between jobs, and a limit on each one is the wall behind its price.'],
+  ['Fly.io','Two computers sleep between jobs. Each has its own spending limit.'],
   ['Deepgram','Writes down every spoken word and the moment it was said.'],
   ['Codex','Does the thinking for Victor’s jobs. It never decides a price.'],
   ['GitHub','Gets a draft pull request, with the test that proves it.'],
@@ -35,15 +35,15 @@ function Counts({state:s}:{state:State}){
   if(fly&&m!==null)entries.push(["Fly.io's count, "+(m===0?'just now':m+(m===1?' minute':' minutes')+' ago'),life(fly.cents)+'¢ left'])
   if(s.house_cents!=null)entries.push(["Burned on Victor's jobs",cost(s.house_cents)+'¢'])
   if(s.visitor_cents!=null)entries.push(['Burned on visitors',cost(s.visitor_cents)+'¢'])
-  entries.push(["Of what's left, kept for a proper goodbye",priceText(Math.min(10,s.life_cents))+'¢'])
+  entries.push(["Of what's left, kept for a proper goodbye",priceText(Math.min(8,s.life_cents))+'¢'])
   return <dl id="counts">{entries.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
 }
 function Summary({night:n}:{night:Night}){
   const r=n.receipt
   const seconds=(Date.parse(n.ended_at)-Date.parse(n.started_at))/1000
   return <>
-    On {dateText(n.started_at)} at {clock(n.started_at)} Lagos time, Victor agreed to {listSize(n)} for {priceText(r.agreed)} cents{n.rehearsal?' in a rehearsal':''}.
-    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. It slept for {duration(r.asleep_seconds)} between jobs.
+    On {dateText(n.started_at)} at {clock(n.started_at)} Lagos time, the {listSize(n)} shown here started with a combined price of {priceText(r.agreed)} cents{n.rehearsal?' in a rehearsal':''}.
+    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. The full night included {duration(r.asleep_seconds)} between jobs.
     {finalNight(n)&&r.cost>0&&<> One dollar would pay for about {Math.floor(100/r.cost)} {morning(n)?'nights':'runs'} like it.</>}
   </>
 }
@@ -82,6 +82,7 @@ export function Below({state,night,replay}:{state?:State;night?:Night;replay:()=
       <h2>What the dollar pays for</h2>
       <div className="two"><div><p className="lead">Its computer: processor, memory and disk on Fly.io. That is one dollar set aside from Victor's free monthly allowance. The thinking for Victor's own jobs runs on his ChatGPT plan and isn't counted. Visitors' jobs use a free model.</p>
         <p className="lead">Two counts are kept. Tallow counts high on purpose while it works, so it always stops in time. Fly.io's own count comes later and takes its place.</p>
+        {state&&!state.rehearsal&&<p className="lead">The dollar is real. It started on 1 January 2027 at 1:00 AM Lagos time.</p>}
         {state?.rehearsal&&<p className="lead">This is the rehearsal dollar. The real one is lit on 1 January.</p>}</div>
         {state&&<Counts state={state}/>}</div>
     </section>

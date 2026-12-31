@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-31T10:19:29.723Z",
+  "life_cents": 75.6021692,
+  "visitor_cents": 6.6026995,
+  "house_cents": 17.7951313,
+  "rehearsal": true,
+  "fly_count": {
+    "cents": 75.9589989,
+    "at": "2026-12-31T10:19:29.723Z",
+    "partial": true
+  },
+  "prices": {
+    "clips": 0.95,
+    "bug": 1,
+    "brief": 0.88,
+    "paperwork": 0.86,
+    "watch": 0.03,
+    "small": 0.83,
+    "page": 0.03,
+    "voice": 0.09,
+    "robbery": 0.03
+  }
+}

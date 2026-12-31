@@ -194,7 +194,8 @@ const approved=[
   ["src/lib/memory-progress.ts","Keep the saved blob ID on an incomplete reply"],
   ["shared/learning.ts","Do not interpret glossary as a loss"],
   ["shared/evaluation.ts","Recognize purchases written with a curly apostrophe"],
-  ["shared/model.ts","Reject sales that would return zero proceeds"]
+  ["shared/model.ts","Reject sales that would return zero proceeds"],
+  ["shared/model.ts","Handle empty portfolio history"]
 ]
 const owner="ELLA0VICTOR",repo="trove",base="tallow-review"
 const approvedCommit="a1b50e14cca005e85dd7bb9869df563d3ca808a5"
