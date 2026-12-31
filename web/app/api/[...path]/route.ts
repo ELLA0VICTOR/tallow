@@ -41,8 +41,8 @@ async function handle(req:NextRequest){
  if(!post&&path==='state'){
 
  const m=await meter()
- const [{open,unavailable},running,extra]=await Promise.all([capacity(req,m),db.get('running'),db.hgetall('shelf')])
- const state={life_cents:m.life,awake:running?'porch':null,at:m.s.at,stale:unavailable,rehearsal:rehearsal(),porch_open:open,opens_at:open||today()>='2027-01-09'?null:tomorrow(),
+ const [{open,closure,unavailable},running,extra]=await Promise.all([capacity(req,m),db.get('running'),db.hgetall('shelf')])
+ const state={life_cents:m.life,awake:running?'porch':null,at:m.s.at,stale:unavailable,rehearsal:rehearsal(),porch_open:open,closure,opens_at:open||today()>='2027-01-09'?null:tomorrow(),
  house_cents:m.house,visitor_cents:m.visitor,fly_count:{cents:100-m.s.house-m.s.porch,at:m.s.at,partial:m.s.partial},
  prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.price])),voices:await db.get('approved-voices')||[],shelf:[...shelf,...Object.values(extra||{})].slice(-12)}
  await db.set('life',m.life);

@@ -199,7 +199,7 @@ Three visitor jobs run on tallow-porch. Aim to deliver a finished file in the fi
 
 **So nobody can drain or abuse it**
 - Daily visitor allowance = what is left of the porch's 53 cents divided by the days left until Jan 9. When it is used up, the page shows finished jobs and says when the porch opens again. Pricing still works, because the door does it.
-- Each visitor: 3 jobs a day (cookie plus a salted hash of the IP address, kept 24 hours). Whole porch: 80 jobs a day, 1 running, 5 waiting. All of this is checked at the door before the porch is woken.
+- Each browser gets 3 jobs a day. A shared internet address gets 12 across all browsers. Keep the salted IP hash for 24 hours. Whole porch: 80 jobs a day, 1 running, 5 waiting. All of this is checked at the door before the porch is woken.
 - "Read this page": http and https only, public addresses only. Check the address after DNS and after every redirect. Block private, local, link-local and metadata ranges and fly.io internal names. 5 MB and 10 seconds at most. No browser and no scripts.
 - Text from a page or file is data. It is put in a marked block, the model has no tools, and its answer must fit a fixed JSON shape. Hidden orders inside it change nothing, because the model can only fill in that shape.
 - Results are visible only at the visitor's own unguessable link and deleted after 24 hours. Nothing a visitor types appears on the public page.
@@ -266,7 +266,7 @@ SQLite on each Sprite is the truth. The door keeps a copy that is replaced only 
 
 December 29 and 30 implementation details supersede the earlier prototype.
 
-- The public address is https://trytallow.vercel.app. During rehearsal keep the public and private switches time limited. The daily visit limit is three accepted jobs per visitor and per IP, with a UTC reset. Never change it for calibration.
+- The public address is https://trytallow.vercel.app. During rehearsal keep the public and private switches time limited. The daily visit limit is three accepted jobs per browser and twelve per IP, with a UTC reset. Never change it for calibration.
 - Voice prices in cents are 0.05 through 8 seconds, 0.06 through 20, 0.07 through 25, 0.08 through 32 and 0.09 through 40. Public reading costs at most 0.03 cents. Keep the measured data in stage5/testing. Encode the voice separately with a 450 ms lead and 800 ms tail. Verify decoded sound and captions before delivery.
 
 - Deploy only web/ with the Vercel CLI. Keep design/ and private inputs outside the build. The Hobby project uses private Blob and free Upstash Redis. The door has separate scoped Fly credentials for private porch HTTP, usage reads and house scheduling. Fly requires start, stop and exec for automation writes. Authenticate requests with the door signature and a fresh nonce. Only the public verification key goes to the Sprites. No public Sprite ingress.

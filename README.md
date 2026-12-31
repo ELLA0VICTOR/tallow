@@ -31,7 +31,7 @@ A Next.js page on Vercel Hobby takes requests and keeps the last count in Upstas
 
 Plain code quotes each job and reserves its price. A supervisor measures the workload and stops the process group before the next interval could exceed the price. A local SQLite ledger survives sleep. Storage requests are estimated. Fly’s own usage arrives later, so the first count can differ from the settled receipt. The candle also covers overhead outside job windows.
 
-Fly’s monthly limits are 40¢ for private work and 55¢ for visitors. Tallow sets lower ceilings of 37¢ and 53¢ and keeps 8¢ of the private share in reserve. The visitor share is divided across the remaining days through January 9 inclusive. Each visitor and IP gets up to three jobs daily. Across the site, up to 80 can run per day, one at a time with five waiting. The money or a free service can run out first. February brings no refill.
+Fly’s monthly limits are 40¢ for private work and 55¢ for visitors. Tallow sets lower ceilings of 37¢ and 53¢ and keeps 8¢ of the private share in reserve. The visitor share is divided across the remaining days through January 9 inclusive. Each browser gets up to three jobs daily. Browsers sharing one internet address get up to twelve between them. Across the site, up to 80 can run per day, one at a time with five waiting. The money or a free service can run out first. February brings no refill.
 
 ## What handles each job
 

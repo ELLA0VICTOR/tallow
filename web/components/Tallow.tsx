@@ -2,6 +2,7 @@
 
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import examples from './examples.json'
+import {closed,type Closure} from '../lib/quota'
 import * as door from '../lib/door'
 import {Scene, Room} from './Room'
 import {Voice} from './Voice'
@@ -102,10 +103,11 @@ export default function Tallow({poster}:{poster:ReactNode}){
   }
   function refusal(e:unknown){
     const why=door.reason(e)
-    if(why==='Day closed'||why==='Temporarily unavailable'){
+    const closure=(Object.keys(closed) as Closure[]).find(k=>closed[k]===why)
+    if(closure||why==='Temporarily unavailable'){
       change({mode:'home'})
       const saved=scene.state
-      if(saved)present({...saved,porch_open:false,stale:why!=='Day closed',opens_at:new Date(Date.now()+86400000).toISOString().slice(0,10)+'T00:00:00Z'})
+      if(saved)present({...saved,porch_open:false,closure,stale:!closure,opens_at:new Date(Date.now()+86400000).toISOString().slice(0,10)+'T00:00:00Z'})
       void refresh()
     }else warn(why)
   }
@@ -300,7 +302,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
     head=<><h1>It went out{state.out_at&&<> at <span className="fig">{clock(state.out_at).slice(0,5)}</span></>}, and all of this was one dollar.</h1><p>{text}</p></>
     act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="b-all" onClick={()=>open({kind:'all',items:state.shelf})}>See all of it</button><button className="b2" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch one night'}</button></div></>
   }else if(state&&(!state.porch_open||state.stale)){
-    const notice=stale??(later?"Today's free jobs are all used. New ones open at "+later+".":"Free jobs are closed.")
+    const notice=stale??(later?closed[state.closure??'day']+" New ones open at "+later+".":"Free jobs are closed.")
     head=<><h1>{stale?'Here is the last update.':'Free jobs are closed.'}</h1><p>{notice}</p></>
     act=<><p className="lede">{notice}</p>
       <div className="row"><button className="b1" id="example-film" onClick={()=>open({kind:'voice',result:examples.voice,example:true})}>Watch an earlier film</button>

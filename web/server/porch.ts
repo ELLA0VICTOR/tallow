@@ -1,3 +1,4 @@
+import {browserLimit,networkLimit,closed,type Closure} from '../lib/quota'
 import {daily,jobsPerDay,canStart,real} from './life'
 import {randomUUID,randomBytes} from 'node:crypto'
 import {NextRequest} from 'next/server'
@@ -9,7 +10,7 @@ import {publicURL,preflight} from './preflight'
 import {meter} from './usage'
 type Offer={day:string,kind:'voice'|'page'|'robbery',price_cents:number,seconds?:number,url?:string,date?:string,owner:string}
 const visitor='__Host-visitor'
-const limit='Day closed'
+const limit=closed.day
 export async function capacity(req:NextRequest,m:Awaited<ReturnType<typeof meter>>,owner=digest(req.cookies.get(visitor)?.value||'')){
  const day=today(),db=redis()
  const keys=['sessions:'+day+owner,'ip:'+address(req),'jobs:'+day,'amount:'+day]
@@ -18,15 +19,18 @@ export async function capacity(req:NextRequest,m:Awaited<ReturnType<typeof meter
  const budget=Math.floor(1e7*daily(Math.max(0,m.visitor+Number(held)/1e7-Number(amount)/1e7),day))
  const remaining=Math.min(available,budget-Number(amount))
  const unavailable=!enabled||m.stale
- const open=canStart(day,Date.now())&&!unavailable&&Number(session)<3&&Number(ip)<3&&Number(count)<jobsPerDay&&remaining>=units(.03)
- return {open,day,keys,budget,remaining,unavailable}
+ const closure:Closure|null=Number(session)>=browserLimit?'browser':
+  Number(ip)>=networkLimit?'network':
+  !canStart(day,Date.now())||Number(count)>=jobsPerDay||remaining<units(.03)?'day':null
+ return {open:!unavailable&&!closure,closure,day,keys,budget,remaining,unavailable}
 }
 async function allow(req:NextRequest,offer:Offer){
  let m=await meter()
  if(m.stale){try{await (await import('./usage')).refresh();m=await meter()}catch{}}
  const c=await capacity(req,m,offer.owner)
  if(c.unavailable)deny('Temporarily unavailable',503)
- if(!c.open||units(offer.price_cents)>c.remaining)deny(limit,429)
+ if(c.closure)deny(closed[c.closure],429)
+ if(units(offer.price_cents)>c.remaining)deny(limit,429)
  return c
 }
 export async function quote(req:NextRequest){
@@ -67,7 +71,9 @@ export async function quote(req:NextRequest){
 export const reserve=`
 if redis.call('exists',KEYS[1])==1 then return 0 end
 local function n(i) return tonumber(redis.call('get',KEYS[i]) or 0) end
-if n(2)>=3 or n(3)>=3 or n(4)>=tonumber(ARGV[4]) or n(5)+tonumber(ARGV[2])>tonumber(ARGV[3]) then return -1 end
+if n(2)>=${browserLimit} then return -3 end
+if n(3)>=${networkLimit} then return -4 end
+if n(4)>=tonumber(ARGV[4]) or n(5)+tonumber(ARGV[2])>tonumber(ARGV[3]) then return -1 end
 if redis.call('llen',KEYS[6])>=6 then return -2 end
 if ARGV[5]=='real' then
  local snap=cjson.decode(redis.call('get','snapshot:real') or '{}')
@@ -93,6 +99,8 @@ export async function agree(req:NextRequest){
  if(day!==offer.day)deny('Ask again for a price.')
  const id=randomUUID()
  const n=await db.eval<(string|number)[],number>(reserve,['agreed:'+q,...keys,'queue','visitor-burn','visitor-held'],[id,units(offer.price_cents),budget,jobsPerDay,rehearsal()?'practice':'real'])
+ if(n===-3)deny(closed.browser,429)
+ if(n===-4)deny(closed.network,429)
  if(n!==1)deny(n===-2?'Five jobs are waiting. Try again shortly.':limit,429)
  await db.set('job:'+id,{state:'queued',events:[],cents_live:0,result:null},{ex:86400})
  after(()=>work(id,q,offer,day))

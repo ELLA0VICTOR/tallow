@@ -7,7 +7,7 @@ export interface ObjectOnShelf extends Count {
 }
 export interface State {
   at:string; life_cents:number; awake:'house'|'porch'|null
-  fly_count:{cents:number;at:string}|null; porch_open:boolean; opens_at:string|null
+  fly_count:{cents:number;at:string}|null; porch_open:boolean; closure?:import('./quota').Closure|null; opens_at:string|null
   shelf:ObjectOnShelf[]; prices:Partial<Record<Action|'brief'|'bug'|'paperwork'|'watch'|'clips',number>>
   rehearsal:boolean; stale:boolean; out_at?:string; house_cents?:number; visitor_cents?:number
   voices?:{url:string;seconds:number}[]
