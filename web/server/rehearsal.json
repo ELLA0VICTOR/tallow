@@ -315,9 +315,14 @@
           "note": "Three vertical clips passed picture, sound and timing checks.",
           "seconds": 33.324,
           "check": "passed",
-          "public_url": null,
+          "public_url": "/night/clip-1.mp4",
           "from": "2027-01-01T00:05:02.448Z",
-          "to": "2027-01-01T00:05:35.772Z"
+          "to": "2027-01-01T00:05:35.772Z",
+          "links": [
+            "/night/clip-1.mp4",
+            "/night/clip-2.mp4",
+            "/night/clip-3.mp4"
+          ]
         },
         {
           "id": "jan1-1",
@@ -389,8 +394,13 @@
       "cost_is": "from Fly.io's count",
       "finished_at": "2027-01-01T00:05:35.772Z",
       "check": "passed",
-      "public_url": null,
-      "life_after": 99.9032053
+      "public_url": "/night/clip-1.mp4",
+      "life_after": 99.9032053,
+      "links": [
+        "/night/clip-1.mp4",
+        "/night/clip-2.mp4",
+        "/night/clip-3.mp4"
+      ]
     },
     {
       "id": "jan1-1",
