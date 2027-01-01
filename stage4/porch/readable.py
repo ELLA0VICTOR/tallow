@@ -1,6 +1,7 @@
 """Extract visible prose without loading any resources or executing scripts."""
 from html.parser import HTMLParser
 import sys
+import json
 
 
 class Prose(HTMLParser):
@@ -14,6 +15,8 @@ class Prose(HTMLParser):
         super().__init__()
         self.stack = [("", False, False, False)]
         self.parts = [[], [], []]
+        self.title = []
+        self.heading = []
 
     def handle_starttag(self, tag, attrs):
         props = dict(attrs)
@@ -40,6 +43,10 @@ class Prose(HTMLParser):
 
     def handle_data(self, data):
         _, hidden, main, para = self.stack[-1]
+        if any(t=='title' for t,*_ in self.stack) and not any(t in ('svg','script','template') for t,*_ in self.stack):
+            self.title.append(data)
+        if any(t=='h1' for t,*_ in self.stack) and not any(t in ('script','style','svg','template','nav','aside','footer') for t,*_ in self.stack):
+            self.heading.append(data)
         if not hidden:
             self.parts[0].append(data)
             if main:
@@ -55,4 +62,5 @@ for parts in reversed(parser.parts):
     text = " ".join("".join(parts).split())
     if len(text) > 320:
         break
-sys.stdout.buffer.write(text.encode("utf-8"))
+title = " ".join("".join(parser.title).split()) or " ".join("".join(parser.heading).split())
+sys.stdout.buffer.write(json.dumps(dict(text=text,title=title), ensure_ascii=False).encode("utf-8"))

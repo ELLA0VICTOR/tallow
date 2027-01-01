@@ -3,7 +3,7 @@ export type Kind = 'film' | 'bugfix' | 'papers' | 'letter' | 'watch' | 'robbery'
 export interface Count { cost_is?: string; settled?: boolean }
 export interface ObjectOnShelf extends Count {
   id:string; kind:Kind; by:'victor'|'visitor'; title:string; cents:number; life_after:number
-  finished_at:string; check:string; public_url:string|null; note?:string
+  finished_at:string; check:string; public_url:string|null; links?:string[]; note?:string
 }
 export interface State {
   at:string; life_cents:number; awake:'house'|'porch'|null
@@ -27,7 +27,7 @@ export interface Night {
   list:{id:string;kind:Kind;ask:string;price_cents:number}[]
   events:(Step & {job:string|null})[]
   receipt:Count & {agreed:number;cost:number;given_back:number;asleep_seconds:number
-    rows:(Receipt & {id:string;ask:string;note:string;public_url:string|null})[]}
+    tallow?:number; rows:(Receipt & {tallow?:number;from?:string;to?:string;links?:string[];id:string;ask:string;note:string;public_url:string|null})[]}
 }
 export interface Letter {
   title:string;from:string;url:string;points:{say:string;quote:string}[];thrown_out:number

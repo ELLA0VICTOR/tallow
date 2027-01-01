@@ -8,7 +8,10 @@ export function cost(r:any){
 export const initial={house:15.2154316,porch:3.5827628,at:'2026-12-29T20:23:26Z',partial:true}
 export async function refresh(){
  const db=redis(),live=!rehearsal(),suffix=live?':real':''
- if(!await db.set('usage-lock'+suffix,'1',{nx:true,ex:300}))return
+ const last=await db.get<typeof initial>('snapshot'+suffix)
+ if(last&&Date.now()-Date.parse(last.at)<660000)return
+ // A failed refresh must release its lease soon enough for the next visitor.
+ if(!await db.set('usage-lock'+suffix,'1',{nx:true,ex:15}))return
  const end=new Date(Date.now()-6*60000).toISOString()
  if(live&&!real(Date.parse(end)))return
  const start=live?new Date(birth).toISOString():end.slice(0,7)+'-01T00:00:00.000Z'

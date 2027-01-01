@@ -39,21 +39,26 @@ export function brief(url:string,source:string,quotes:string[]) {
 export async function page(url:string,ledgerPath:string,emit:Emit=()=>{}) {
   const start=performance.now()
   emit("reading","Opening the public page")
-  const source=await fetchPage(url)
-  const text=excerpt(source)
+  const meta={title:""}
+  const source=await fetchPage(url,undefined,undefined,meta)
+  const lecture=source.search(/LECTURE I\. A CANDLE:.{1,130}I purpose/i)
+  const text=excerpt(lecture>=0&&url.endsWith("/pg14474.txt")?source.slice(lecture):source)
   const words=text.split(" ").length
   const fetched=performance.now()
   emit("thinking","Choosing three passages from "+words+" words")
   const ledger=new Allowance(ledgerPath)
   try {
-    const result=await askFreeModel({task:{kind:"page",text,full:true},used:0,
+    const result=await askFreeModel({task:{kind:"page",text,full:true,explain:true},used:0,
       retried:false,computerDollars:0},preferred,ledger,transport(await gateways()))
-    if(!result.answer) throw new Refusal(busy)
+    if(!result.answer||!result.explanations) throw new Refusal(busy)
     const answered=performance.now()
     emit("checking","Looking up every quote in the original text")
     const {file,check}=brief(url,source,result.answer)
+    const points=result.answer.map((quote,i)=>({quote,say:result.explanations![i]}))
+      .sort((a,b)=>source.indexOf(a.quote)-source.indexOf(b.quote))
+    const title=meta.title.trim()||url
     const neurons=result.attempts.reduce((n,a)=>n+(a.neurons??0),0)
-    return {file,check:{...check,words,model:result.model,neurons,attempts:result.attempts,
+    return {file,check:{...check,title,points,words,model:result.model,neurons,attempts:result.attempts,
       fetchMs:Math.round(fetched-start),aiMs:Math.round(answered-fetched)}}
   } finally { ledger.db.close() }
 }

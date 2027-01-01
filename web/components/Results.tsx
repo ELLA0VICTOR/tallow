@@ -71,7 +71,7 @@ function ObjectResult({item:o}:{item:ObjectOnShelf}){
     <h2 id="sheet-t">{o.title}</h2><p className="p">{mine?(o.note||'Victor asked for this.'):'Made for a visitor. What they said or pasted is never shown.'}</p>
     <dl className="kv"><dt>{counted(o)}</dt><dd className="num">{cost(o.cents)}¢</dd>
       <dt>Finished</dt><dd>{dateText(o.finished_at)}, {clock(o.finished_at)}</dd><dt>Check</dt><dd>{label}</dd></dl>
-    {url&&<div className="row" style={{marginTop:22}}><a className="b1" href={url} rel="noopener noreferrer" target="_blank">Open the file</a></div>}
+    {mine&&o.links?.length?<p className="p">{o.links.map((link,i)=><a key={link} href={safeUrl(link)} target="_blank" rel="noopener noreferrer">Clip {i+1} </a>)}</p>:url&&<div className="row" style={{marginTop:22}}><a className="b1" href={url} rel="noopener noreferrer" target="_blank">Open the file</a></div>}
   </div></div>
 }
 function Morning({night:n}:{night:Night}){
@@ -81,8 +81,8 @@ function Morning({night:n}:{night:Night}){
       <p className="f">{dateText(n.started_at)}, {clock(n.started_at)} to {clock(n.ended_at)} Lagos time</p>
       <ol>{n.receipt.rows.map(r=><li key={r.id}>
         <p style={{display:'flex',justifyContent:'space-between',gap:16}}><span>{r.ask}</span><span className="num" style={{fontSize:16}}>{cost(r.cost)}¢</span></p>
-        <small style={{color:r.check==='partly'?'#8a4a14':''}}>{r.check==='passed'&&<Tick/>}{r.note} · {counted(r.cost_is?r:{settled:finalNight(n)})}</small>
-        {safeUrl(r.public_url)&&<a href={safeUrl(r.public_url)} target="_blank" rel="noopener noreferrer">Open the file</a>}
+        <small style={{color:r.check==='partly'?'#8a4a14':''}}>{r.check==='passed'&&<Tick/>}{r.note} · {counted(r.cost_is?r:{settled:finalNight(n)})}{r.tallow!=null&&<> {r.cost.toFixed(7)}¢ · Tallow {r.tallow.toFixed(7)}¢</>}</small>
+        {r.links?r.links.map((url,i)=><a key={url} href={safeUrl(url)} target="_blank" rel="noopener noreferrer">Clip {i+1} </a>):safeUrl(r.public_url)&&<a href={safeUrl(r.public_url)} target="_blank" rel="noopener noreferrer">Open the file</a>}
       </li>)}</ol>
     </article>
   </div>

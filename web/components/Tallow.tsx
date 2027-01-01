@@ -48,7 +48,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
   const [last,setLast]=useState<door.Night>()
   const [sheet,open]=useState<Sheet>()
   const [error,warn]=useState(''),[busy,setBusy]=useState(false)
-  const seq=useRef(0),request=useRef(0),mounted=useRef(false),initial=useRef(true),working=useRef(false)
+  const seq=useRef(0),mounted=useRef(false),initial=useRef(true),working=useRef(false)
   const origin=useRef('')
   const {mode}=screen
   const change=useCallback((next:Screen)=>{
@@ -80,21 +80,43 @@ export default function Tallow({poster}:{poster:ReactNode}){
     scene.refresh(s)
     scene.hint(scene.replaying||scene.burning)
   }
-  const refresh=useCallback(async()=>{
-    const i=++request.current
-    try{
-      const s=await door.getState()
-      if(i!==request.current||!mounted.current)return
-      if(!s||!Array.isArray(s.shelf)||!Number.isFinite(s.life_cents))throw Error()
-      save(savedKey,s)
-      present(s)
-    }catch{
-      if(i!==request.current||!mounted.current)return
-      const saved=scene.state??read<door.State>(savedKey)
-      if(saved)present({...saved,stale:true})
-      else warn("I couldn't reach the door. I'll keep trying.")
+  // A stale billing sample says nothing about whether jobs can run.
+  // Wait for a fresh count before asking for a price. Never retry Agree.
+  const [waking,setWaking]=useState(true)
+  const [offline,setOffline]=useState(false)
+  const since=useRef<number|null>(null)
+  const pending=useRef<Promise<boolean>|null>(null)
+  const refresh=useCallback(()=>{
+    if(pending.current)return pending.current
+    const started=Date.now()
+    const readState=async()=>{
+      let sample:door.State|undefined
+      try{
+        const s=await door.getState()
+        if(!mounted.current)return false
+        if(Array.isArray(s?.shelf)&&Number.isFinite(s.life_cents))sample=s
+      }catch{}
+      if(!mounted.current)return false
+      if(sample&&!sample.stale){
+        since.current=null
+        setOffline(false)
+        setWaking(false)
+        save(savedKey,sample)
+        present(sample)
+        return true
+      }
+      since.current??=started
+      const down=Date.now()-since.current>=60000
+      setWaking(!down)
+      setOffline(down)
+      const saved=sample??scene.state??read<door.State>(savedKey)
+      if(saved)present({...saved,stale:down,porch_open:!down})
+      if(down&&!scene.burning&&!scene.replaying)change({mode:'home'})
+      return false
     }
-  },[scene])
+    pending.current=readState().finally(()=>{pending.current=null})
+    return pending.current
+  },[scene,change])
   function tag(kind:door.Action,q:door.Quote){
     scene.engine?.preload(objects[kind])
     scene.change({leanTo:.25})
@@ -104,7 +126,12 @@ export default function Tallow({poster}:{poster:ReactNode}){
   function refusal(e:unknown){
     const why=door.reason(e)
     const closure=(Object.keys(closed) as Closure[]).find(k=>closed[k]===why)
-    if(closure||why==='Temporarily unavailable'){
+    if(why==='Temporarily unavailable'){
+      since.current??=Date.now()
+      setWaking(true)
+      change({mode:'home'})
+      void refresh()
+    }else if(closure){
       change({mode:'home'})
       const saved=scene.state
       if(saved)present({...saved,porch_open:false,closure,stale:!closure,opens_at:new Date(Date.now()+86400000).toISOString().slice(0,10)+'T00:00:00Z'})
@@ -118,6 +145,13 @@ export default function Tallow({poster}:{poster:ReactNode}){
     setBusy(true)
     warn('')
     try{
+      while(!scene.state||since.current!==null){
+        if(await refresh())break
+        if(token!==seq.current||!mounted.current)return
+        await new Promise(r=>setTimeout(r,2000))
+        if(token!==seq.current||!mounted.current)return
+      }
+      if(token!==seq.current||!mounted.current)return
       const q=await door.quote(kind,input,seconds)
       if(token===seq.current)tag(kind,q)
     }catch(e){
@@ -171,6 +205,12 @@ export default function Tallow({poster}:{poster:ReactNode}){
       warn("I couldn't open the saved run. Please try again.")
     }
   }
+
+  useEffect(()=>{
+    if(!waking&&!offline)return
+    const retry=window.setInterval(()=>{if(!document.hidden)void refresh()},offline?5000:2000)
+    return ()=>clearInterval(retry)
+  },[waking,offline,refresh])
 
   useEffect(()=>{
     mounted.current=true
@@ -232,10 +272,10 @@ export default function Tallow({poster}:{poster:ReactNode}){
     return ()=>window.removeEventListener('keydown',key)
   })
 
-  const asleep=!!state&&!state.awake&&!state.stale
-  const preview=last?.rehearsal!==false
+  const asleep=!!state&&!state.awake&&!state.stale&&!waking
+  const preview=last?.rehearsal===true
   const later=state?.opens_at?new Date(state.opens_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):null
-  const stale=state?.stale?(state.at?'Live updates are unavailable. Last saved '+new Date(state.at).toLocaleString()+'.':'Live updates are unavailable.'):null
+  const stale=offline&&!state?"Live updates are unavailable.":state?.stale?(state.at?'Live updates are unavailable. Last saved '+new Date(state.at).toLocaleString()+'.':'Live updates are unavailable.'):null
   let head:ReactNode,act:ReactNode
   if(screen.mode==='voice'){
     head=<><h1>Say something.</h1><p>Up to 40 seconds. It comes back as an upright film with your own voice, and every word on screen.</p></>
@@ -293,30 +333,30 @@ export default function Tallow({poster}:{poster:ReactNode}){
     const text=listSize(n)+' for '+cost(r.cost)+' cents. Victor agreed to '+priceText(r.agreed)+', so '+cost(r.given_back)+' went back on the candle.'
     const receiptTitle=overnight?'The morning receipt':'The receipt'
     const complete=r.rows.every(row=>!['failed','lost','partly','stopped'].includes(row.check))
-    head=<><h1>{overnight?'Good morning. ':''}{complete?"It's all done.":'Here is what it finished.'}</h1><p>{text} It was asleep for {duration(r.asleep_seconds)} between jobs, which cost nothing.</p></>
+    head=<><h1>{overnight?'Good morning. ':''}{complete?"It's all done.":'Here is what it finished.'}</h1><p>{text} There were {duration(r.asleep_seconds)} between jobs.</p></>
     act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="n-now" onClick={home}>Give it a job</button>
       <button className="b2" id="n-rc" onClick={()=>open({kind:'receipt',night:n})}>{receiptTitle}</button></div>
       <p className="small">{dateText(n.started_at)} · {counted({settled:finalNight(n)})}</p></>
   }else if(state&&state.life_cents<=0){
     const text='Every job is on the shelf, with its receipt. Open any of them.'
     head=<><h1>It went out{state.out_at&&<> at <span className="fig">{clock(state.out_at).slice(0,5)}</span></>}, and all of this was one dollar.</h1><p>{text}</p></>
-    act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="b-all" onClick={()=>open({kind:'all',items:state.shelf})}>See all of it</button><button className="b2" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'Watch one night'}</button></div></>
-  }else if(state&&(!state.porch_open||state.stale)){
-    const notice=stale??(later?closed[state.closure??'day']+" New ones open at "+later+".":"Free jobs are closed.")
+    act=<><p className="lede">{text}</p><div className="row"><button className="b1" id="b-all" onClick={()=>open({kind:'all',items:state.shelf})}>See all of it</button><button className="b2" id="b-night" onClick={night}>{preview?'Watch the rehearsal':'See the first real night'}</button></div></>
+  }else if(offline||(state&&(!state.porch_open||state.stale))){
+    const notice=stale??(later?closed[state?.closure??'day']+" New ones open at "+later+".":"Free jobs are closed.")
     head=<><h1>{stale?'Here is the last update.':'Free jobs are closed.'}</h1><p>{notice}</p></>
     act=<><p className="lede">{notice}</p>
       <div className="row"><button className="b1" id="example-film" onClick={()=>open({kind:'voice',result:examples.voice,example:true})}>Watch an earlier film</button>
       <button className="b2" id="example-page" onClick={()=>open({kind:'page',result:examples.page,example:true})}>Read an example</button></div>
-      <div className="quiet"><button id="b-night" onClick={night}>See the rehearsal</button><button id="example-rob" onClick={()=>open({kind:'robbery',result:examples.robbery,example:true})}>See an earlier robbery</button></div></>
+      <div className="quiet"><button id="b-night" onClick={night}>{preview?'See the rehearsal':'See the first real night'}</button><button id="example-rob" onClick={()=>open({kind:'robbery',result:examples.robbery,example:true})}>See an earlier robbery</button></div></>
   }else{
     head=<><h1 className="first">This assistant lives on one dollar.</h1><p>{lead}</p></>
     act=<>
-      <p className="lede">{!state?'Give it a job, free. It tells you the price first.':stale??(asleep?'Give it a job, free. It is asleep, which costs nothing.':lead)}</p>
-      <p className="small sample-note">No account, nothing to install.</p>
+      <p className="lede">{!state?'Give it a job, free. It tells you the price first.':stale??(asleep?'Give it a job, free. It is asleep.':lead)}</p>
+      <p className="small sample-note">{waking?"It's waking up. This takes a few seconds.":"No account, nothing to install."}</p>
       <div className="row main"><button className="b1" id="b-voice" onClick={()=>change({mode:'voice'})}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Turn my voice into a film</button>
         <button className="b2" id="b-page" onClick={()=>change({mode:'page'})}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Read a long page for me</button></div>
-      <div className="quiet"><button id="b-night" onClick={night}>{preview?'See the rehearsal':"See last night's work"}</button><button id="b-rob" disabled={busy} onClick={()=>price('robbery')}>Try to steal its dollar</button></div>
-      {(asleep||stale)&&<p className="small wideonly">{stale??'It is asleep, which costs nothing.'}</p>}
+      <div className="quiet"><button id="b-night" onClick={night}>{preview?'See the rehearsal':'See the first real night'}</button><button id="b-rob" disabled={busy} onClick={()=>price('robbery')}>Try to steal its dollar</button></div>
+      {(asleep||stale)&&<p className="small wideonly">{stale??'It is asleep.'}</p>}
     </>
   }
   return <>
@@ -331,6 +371,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
           <div id="say" tabIndex={-1}>
             <div id="head"><div className="in" key={mode}>{head}</div></div>
             <div id="act"><div className="in" key={mode} style={{animationDelay:'.05s'}}>{act}
+               {waking&&mode!=='home'&&busy&&<p className="small" role="status">It's waking up. This takes a few seconds.</p>}
               {error&&mode!=='voice'&&mode!=='page'&&<p className="err" role="alert">{error}</p>}
             </div></div>
           </div>

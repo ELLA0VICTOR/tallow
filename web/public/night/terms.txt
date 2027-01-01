@@ -1,0 +1,23 @@
+A Hobby team that exceeds its included usage limits can be paused. In most cases, you must wait until 30 days have passed to use the affected feature; a paused team does not resume automatically, so follow Vercel’s restoration guide.
+“a paused Hobby team doesn't resume on its own”
+https://vercel.com/docs/limits/fair-use-guidelines
+
+Vercel may disable, remove or terminate Hobby projects or deployments without notice for any reason, including delays or performance problems caused by a malicious attack. It may also immediately terminate an account for exceeding service limits.
+“without notice for any reason or no reason”
+https://vercel.com/legal/terms
+
+Hobby is free, but additional services can incur fees and applicable taxes; domain purchases can also be charged. Elevated or anomalous usage can trigger an automatic charge for accrued fees. The supplied fair-use page does not say that exceeding a Hobby allowance automatically creates an overage bill.
+“You will be charged applicable fees and any applicable taxes for any additional Services used.”
+https://vercel.com/legal/terms
+
+Use Hobby only for personal or non-commercial purposes. Do not resell or commercially exploit the service, provide it for a third party’s benefit, or use it as a service bureau.
+“only use the Services under a Hobby plan for your personal or non-commercial use”
+https://vercel.com/legal/terms
+
+Do not circumvent or misuse Vercel’s limits or usage guidelines.
+“Circumventing or otherwise misusing Vercel's limits or usage guidelines”
+https://vercel.com/docs/limits/fair-use-guidelines
+
+Do not seek unauthorized access, infringe others’ rights, violate applicable laws, or host protected health information subject to HIPAA without Vercel’s prior written approval. Comply with its Acceptable Use Policy.
+“unless you first obtain Vercel's prior written approval”
+https://vercel.com/legal/terms

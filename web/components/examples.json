@@ -13,12 +13,12 @@
   },
   "page": {
     "receipt": {
-      "cost": 0.0156547,
+      "cost": 0.0155633,
       "price": 0.03,
       "cost_is": "estimated",
       "check": "All three quotes were found on the page.",
-      "seconds": 2.162115273999973,
-      "made_at": "2026-12-31T10:23:56+00:00"
+      "seconds": 1.8322076639999523,
+      "made_at": "2027-01-01T14:38:26+00:00"
     },
     "file_url": "/example.json",
     "preview_url": null

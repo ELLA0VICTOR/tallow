@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 import { join } from "node:path"
 import { dispatch,Forbidden } from "./dispatch.ts"
 import { fetchPage,publicURL,publicIP,readable } from "./fetch.ts"
+import { prepare } from "../../stage2/porch.ts"
 import { excerpt,brief } from "./page.ts"
 import { robbery,Vault } from "./private.ts"
 import { normalizeAudio,renderVoice,timedWords,duration } from "./voice.ts"
@@ -42,6 +43,29 @@ test("addresses are validated after URL parsing and DNS, again on every redirect
   await assert.rejects(fetchPage(url,async()=>[good],async()=>({redirect:"/loop"})),/redirected/)
   await assert.rejects(fetchPage(url,async()=>[good],async()=>({body:Buffer.alloc(5_000_001),plain:true})),/5 MB/)
   assert.equal(await fetchPage(url,async()=>[good],async()=>({body:Buffer.from(prose),plain:true})),prose)
+})
+
+test("titles prefer the page title, then heading, leaving the URL fallback to the caller",()=>{
+  const meta={title:""}
+  const heading="<h1>How fire works</h1><p>"+prose+"</p>"
+  readable(Buffer.from("<title>Fire &amp; light</title>"+heading),false,10000,meta)
+  assert.equal(meta.title,"Fire & light")
+  readable(Buffer.from(heading),false,10000,meta)
+  assert.equal(meta.title,"How fire works")
+  readable(Buffer.from(prose),true,10000,meta)
+  assert.equal(meta.title,"")
+  readable(Buffer.from("Title: The Chemical History of a Candle\n"+prose),true,10000,meta)
+  assert.equal(meta.title,"The Chemical History of a Candle")
+})
+
+test("explanations cannot be copied, overlong or supported by invented passages",()=>{
+  const {check,explanations}=prepare({kind:"page",text:prose,explain:true})
+  const quotes=lines.map((quote,i)=>({quote,say:["The author opens the argument.","The reader gets another example.","The passage ends here."][i]}))
+  assert.deepEqual(check({quotes}),lines)
+  assert.deepEqual(explanations,quotes.map(p=>p.say))
+  for(const say of ["Here is the first",Array(20).fill("word").join(" "),quotes[1].say])
+    assert.throws(()=>check({quotes:[{...quotes[0],say},...quotes.slice(1)]}),/paraphrase/)
+  assert.throws(()=>check({quotes:[{...quotes[0],quote:"Never on this page."},...quotes.slice(1)]}),/quotes/)
 })
 
 test("only visible text contributes to a downloadable, verifiable brief",()=>{
@@ -135,7 +159,7 @@ test("mocked speech uses a porch-only key, no model improvement and one time per
   t.mock.method(globalThis,"fetch",async (path:string,options:RequestInit)=>{
     assert.equal(options.redirect,"error")
     if(path==="http://sprite.internal/v1/gateway/list")return Response.json({connections:[entry]})
-    assert.equal(path,base+"/v1/listen?model=nova-3&language=en&mip_opt_out=true")
+    assert.equal(path,base+"/v1/listen?model="+(posted===2?"nova-2":"nova-3")+"&language=en&mip_opt_out=true")
     assert.deepEqual(options.headers,{"content-type":"audio/wav"})
     posted++
     return Response.json({results:{channels:[{alternatives:[{words,transcript}]}]}})
@@ -146,5 +170,5 @@ test("mocked speech uses a porch-only key, no model improvement and one time per
   await assert.rejects(transcribe(sound(),"deepgram"),/time for every word/)
   entry.access_policy.allow_all=true
   await assert.rejects(dispatch("speech",body),/unavailable/)
-  assert.equal(posted,2)
+  assert.equal(posted,3)
 })

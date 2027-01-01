@@ -87,20 +87,26 @@ const download:Download=(u,ip,signal)=>new Promise((fulfil,reject)=>{
   req.end()
 })
 
-export function readable(data:Buffer,plain:boolean,remaining=10000) {
+export function readable(data:Buffer,plain:boolean,remaining=10000,metadata?:{title:string}) {
   if(data.length>limit) throw new Refusal(tooBig)
   if(remaining<=0) throw new Refusal(timeout)
-  if(plain) return data.toString("utf8").replace(/\s+/gu," ").trim()
+  if(plain){
+    const text=data.toString("utf8")
+    if(metadata)metadata.title=text.slice(0,2500).match(/^Title:[ \t]*(.+)$/im)?.[1]?.trim()||""
+    return text.replace(/\s+/gu," ").trim()
+  }
   const script=fileURLToPath(new URL("./readable.py",import.meta.url))
   const run=spawnSync(process.platform==="win32"?"python":"/usr/bin/python3",["-I",script],
     {input:data,timeout:Math.max(1,Math.floor(remaining)),maxBuffer:limit,windowsHide:true})
   if(run.error && (run.error as NodeJS.ErrnoException).code==="ETIMEDOUT") throw new Refusal(timeout)
   if(run.status!==0) throw new Refusal(noText)
-  return run.stdout.toString("utf8")
+  const doc=JSON.parse(run.stdout.toString("utf8"))
+  if(metadata)metadata.title=doc.title
+  return doc.text as string
 }
 
 // Test-only dependency injection never comes from visitor input.
-export async function fetchPage(input:string,lookupAll:Resolve=resolve,get:Download=download) {
+export async function fetchPage(input:string,lookupAll:Resolve=resolve,get:Download=download,metadata?:{title:string}) {
   const deadline=performance.now()+10000
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),10000)
@@ -117,7 +123,7 @@ export async function fetchPage(input:string,lookupAll:Resolve=resolve,get:Downl
       const ip=ips.find(i=>i.family===4)??ips[0]
       const res=await Promise.race([get(current,ip,controller.signal),late])
       if("redirect" in res){ current=publicURL(res.redirect,current);continue }
-      const text=readable(res.body,res.plain,deadline-performance.now())
+      const text=readable(res.body,res.plain,deadline-performance.now(),metadata)
       if(performance.now()>deadline) throw new Refusal(timeout)
       if(text.length<48) throw new Refusal(noText)
       return text

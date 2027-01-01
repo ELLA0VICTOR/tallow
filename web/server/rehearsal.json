@@ -1,362 +1,448 @@
 {
   "night": {
-    "start_life": 77.3085323,
-    "started_at": "2026-12-30T22:30:02.042Z",
-    "ended_at": "2026-12-31T05:05:02.698Z",
-    "rehearsal": true,
+    "start_life": 100,
+    "started_at": "2027-01-01T00:05:02.448Z",
+    "ended_at": "2027-01-01T05:05:03.396Z",
+    "rehearsal": false,
     "list": [
       {
-        "id": "dec30-0",
-        "ask": "Why acids taste sour",
+        "id": "jan1-0",
         "kind": "film",
+        "ask": "Three legal defenses",
         "price_cents": 0.95
       },
       {
-        "id": "dec30-1",
-        "ask": "No sale for zero proceeds",
+        "id": "jan1-1",
         "kind": "bugfix",
+        "ask": "An empty portfolio chart",
         "price_cents": 1
       },
       {
-        "id": "dec30-2",
-        "ask": "The Hack-mas checklist",
+        "id": "jan1-2",
         "kind": "letter",
+        "ask": "What can pause a free Vercel project?",
         "price_cents": 0.88
       },
       {
-        "id": "dec30-3",
-        "ask": "Did Hack-mas change?",
+        "id": "jan1-3",
         "kind": "watch",
+        "ask": "Hack-mas at 01:17",
+        "price_cents": 0.03
+      },
+      {
+        "id": "jan1-4",
+        "kind": "watch",
+        "ask": "Did Hack-mas change?",
         "price_cents": 0.03
       }
     ],
     "events": [
       {
-        "type": "woke",
         "job": null,
+        "type": "woke",
         "t_ms": 0,
         "say": "Ready to start",
         "cents": 0
       },
       {
+        "job": "jan1-0",
         "type": "reading",
-        "job": "dec30-0",
         "t_ms": 16,
-        "say": "Why acids taste sour",
-        "cents": 0.0144362
+        "say": "Checking the recording in Box",
+        "cents": 0.0144399
       },
       {
+        "job": "jan1-0",
         "type": "reading",
-        "job": "dec30-0",
-        "t_ms": 3109,
-        "say": "Why acids taste sour",
-        "cents": 0.0170136
+        "t_ms": 3292,
+        "say": "Checking the recording and its sound",
+        "cents": 0.0174323
       },
       {
+        "job": "jan1-0",
+        "type": "listening",
+        "t_ms": 4743,
+        "say": "Listening to 793 seconds",
+        "cents": 0.0203689
+      },
+      {
+        "job": "jan1-0",
+        "type": "thinking",
+        "t_ms": 6556,
+        "say": "Comparing 897 complete passages",
+        "cents": 0.0225391
+      },
+      {
+        "job": "jan1-0",
+        "type": "making",
+        "t_ms": 10890,
+        "say": "Fitting the picture and timing the captions",
+        "cents": 0.0967947
+      },
+      {
+        "job": "jan1-0",
         "type": "checking",
-        "job": "dec30-0",
-        "t_ms": 30516,
-        "say": "Checking the result",
-        "cents": 0.0889883
+        "t_ms": 24149,
+        "say": "Checked picture and sound in 3 clips",
+        "cents": 0.0967947
       },
       {
+        "job": "jan1-0",
+        "type": "making",
+        "t_ms": 24153,
+        "say": "Saving 7 checked files to Box",
+        "cents": 0.0967947
+      },
+      {
+        "job": "jan1-0",
         "type": "sealed",
-        "job": "dec30-0",
-        "t_ms": 40194,
-        "say": "One of three upright clips, with timed captions.",
-        "cents": 0.0889883
+        "t_ms": 33324,
+        "say": "Verified picture, sound and timing for 3 clips.",
+        "cents": 0.0967947
       },
       {
-        "type": "asleep",
         "job": null,
-        "t_ms": 40194,
-        "say": "Resting",
-        "cents": 0.0889883
+        "type": "asleep",
+        "t_ms": 33324,
+        "say": "Resting between jobs",
+        "cents": 0.0967947
       },
       {
+        "job": null,
         "type": "woke",
-        "job": null,
-        "t_ms": 240297,
+        "t_ms": 239776,
         "say": "Ready to start",
-        "cents": 0.0889883
+        "cents": 0.0967947
       },
       {
+        "job": "jan1-1",
         "type": "reading",
-        "job": "dec30-1",
-        "t_ms": 240312,
-        "say": "No sale for zero proceeds",
-        "cents": 0.1034268
+        "t_ms": 239790,
+        "say": "Preparing the approved revision offline",
+        "cents": 0.1112325
       },
       {
+        "job": "jan1-1",
         "type": "reading",
-        "job": "dec30-1",
-        "t_ms": 241622,
-        "say": "No sale for zero proceeds",
-        "cents": 0.1060811
+        "t_ms": 241116,
+        "say": "Reading the approved source and tests",
+        "cents": 0.1169108
       },
       {
+        "job": "jan1-1",
+        "type": "thinking",
+        "t_ms": 241244,
+        "say": "Planning a regression test and a small fix",
+        "cents": 0.1170733
+      },
+      {
+        "job": "jan1-1",
+        "type": "making",
+        "t_ms": 241245,
+        "say": "Running the original and changed test suites",
+        "cents": 0.1170735
+      },
+      {
+        "job": "jan1-1",
         "type": "checking",
-        "job": "dec30-1",
-        "t_ms": 292988,
-        "say": "Checking the result",
-        "cents": 0.218683
+        "t_ms": 291933,
+        "say": "Checked the new test and all previous tests",
+        "cents": 0.2309288
       },
       {
+        "job": "jan1-1",
+        "type": "making",
+        "t_ms": 291938,
+        "say": "Opening the tested fix as a draft against tallow-review",
+        "cents": 0.2309365
+      },
+      {
+        "job": "jan1-1",
         "type": "sealed",
-        "job": "dec30-1",
-        "t_ms": 296988,
-        "say": "A failing test caught a sale that paid nothing.",
-        "cents": 0.218683
+        "t_ms": 295759,
+        "say": "Regression failed first. Full suite passed. Draft opened.",
+        "cents": 0.2365363
       },
       {
-        "type": "asleep",
         "job": null,
-        "t_ms": 296988,
-        "say": "Resting",
-        "cents": 0.218683
+        "type": "asleep",
+        "t_ms": 295759,
+        "say": "Resting between jobs",
+        "cents": 0.2365363
       },
       {
+        "job": null,
         "type": "woke",
-        "job": null,
-        "t_ms": 480988,
+        "t_ms": 480032,
         "say": "Ready to start",
-        "cents": 0.218683
+        "cents": 0.2365363
       },
       {
+        "job": "jan1-2",
         "type": "reading",
-        "job": "dec30-2",
-        "t_ms": 481003,
-        "say": "The Hack-mas checklist",
-        "cents": 0.2331215
+        "t_ms": 480047,
+        "say": "Reading the public Hobby plan rules",
+        "cents": 0.2509747
       },
       {
+        "job": "jan1-2",
+        "type": "reading",
+        "t_ms": 480495,
+        "say": "Reading the public Hobby plan rules",
+        "cents": 0.2514735
+      },
+      {
+        "job": "jan1-2",
+        "type": "thinking",
+        "t_ms": 480777,
+        "say": "Checking billing, suspensions and prohibited use",
+        "cents": 0.2518714
+      },
+      {
+        "job": "jan1-2",
         "type": "checking",
-        "job": "dec30-2",
-        "t_ms": 489444,
-        "say": "Checking the result",
-        "cents": 0.237083
+        "t_ms": 487877,
+        "say": "Checking every quotation against its source",
+        "cents": 0.257252
       },
       {
+        "job": "jan1-2",
+        "type": "making",
+        "t_ms": 487880,
+        "say": "Saving 1 checked files to Box",
+        "cents": 0.257252
+      },
+      {
+        "job": "jan1-2",
         "type": "sealed",
-        "job": "dec30-2",
-        "t_ms": 489446,
-        "say": "Seven excerpts checked against the rules.",
-        "cents": 0.237083
+        "t_ms": 489641,
+        "say": "Verified 6 excerpts across both Vercel pages.",
+        "cents": 0.257252
       },
       {
-        "type": "asleep",
         "job": null,
-        "t_ms": 489446,
-        "say": "Resting",
-        "cents": 0.237083
+        "type": "asleep",
+        "t_ms": 489641,
+        "say": "Resting between jobs",
+        "cents": 0.257252
       },
       {
+        "job": null,
         "type": "woke",
-        "job": null,
-        "t_ms": 23700326,
+        "t_ms": 721789,
         "say": "Ready to start",
-        "cents": 0.237083
+        "cents": 0.257252
       },
       {
+        "job": "jan1-3",
         "type": "reading",
-        "job": "dec30-3",
-        "t_ms": 23700581,
-        "say": "Did Hack-mas change?",
-        "cents": 0.2383291
+        "t_ms": 722037,
+        "say": "Reading the watched page",
+        "cents": 0.2590231
       },
       {
+        "job": "jan1-3",
         "type": "checking",
-        "job": "dec30-3",
-        "t_ms": 23700582,
-        "say": "Checking the result",
-        "cents": 0.2383291
+        "t_ms": 722038,
+        "say": "Comparing readable text with the saved copy",
+        "cents": 0.2590231
       },
       {
+        "job": "jan1-3",
         "type": "sealed",
-        "job": "dec30-3",
-        "t_ms": 23700656,
-        "say": "The 06:05 check found no change.",
-        "cents": 0.2383291
+        "t_ms": 722172,
+        "say": "Saved the first reading.",
+        "cents": 0.2590231
       },
       {
-        "type": "asleep",
         "job": null,
-        "t_ms": 23700656,
-        "say": "Resting",
-        "cents": 0.2383291
+        "type": "asleep",
+        "t_ms": 722172,
+        "say": "Resting between jobs",
+        "cents": 0.2590231
+      },
+      {
+        "job": null,
+        "type": "woke",
+        "t_ms": 18000629,
+        "say": "Ready to start",
+        "cents": 0.2590231
+      },
+      {
+        "job": "jan1-4",
+        "type": "reading",
+        "t_ms": 18000876,
+        "say": "Reading the watched page",
+        "cents": 0.2605011
+      },
+      {
+        "job": "jan1-4",
+        "type": "checking",
+        "t_ms": 18000876,
+        "say": "Comparing readable text with the saved copy",
+        "cents": 0.2605011
+      },
+      {
+        "job": "jan1-4",
+        "type": "sealed",
+        "t_ms": 18000948,
+        "say": "The readable text did not change.",
+        "cents": 0.2605011
+      },
+      {
+        "job": null,
+        "type": "asleep",
+        "t_ms": 18000948,
+        "say": "Finished this job",
+        "cents": 0.2605011
       }
     ],
     "receipt": {
-      "agreed": 2.86,
-      "cost": 0.2383291,
-      "given_back": 2.6216709,
+      "agreed": 2.89,
+      "cost": 0.2605011,
+      "tallow": 0.5203899,
+      "given_back": 2.6294989,
       "settled": true,
-      "asleep_seconds": 23576.544,
+      "asleep_seconds": 17901.33,
       "rows": [
         {
-          "id": "dec30-0",
-          "ask": "Why acids taste sour",
+          "id": "jan1-0",
+          "ask": "Three legal defenses",
           "price": 0.95,
-          "cost": 0.0889883,
+          "cost": 0.0967947,
+          "tallow": 0.2543902,
           "cost_is": "from Fly.io's count",
-          "note": "One of three upright clips, with timed captions.",
-          "seconds": 40.194,
+          "note": "Three vertical clips passed picture, sound and timing checks.",
+          "seconds": 33.324,
           "check": "passed",
-          "public_url": "/dec30-clip-1.mp4"
+          "public_url": null,
+          "from": "2027-01-01T00:05:02.448Z",
+          "to": "2027-01-01T00:05:35.772Z"
         },
         {
-          "id": "dec30-1",
-          "ask": "No sale for zero proceeds",
+          "id": "jan1-1",
+          "ask": "An empty portfolio chart",
           "price": 1,
-          "cost": 0.1296947,
+          "cost": 0.1397416,
+          "tallow": 0.1388026,
           "cost_is": "from Fly.io's count",
-          "note": "A failing test caught a sale that paid nothing.",
-          "seconds": 56.691,
+          "note": "The test caught the crash. The full suite passed after the fix.",
+          "seconds": 55.983,
           "check": "passed",
-          "public_url": "https://github.com/ELLA0VICTOR/trove/pull/6"
+          "public_url": "https://github.com/ELLA0VICTOR/trove/pull/7",
+          "from": "2027-01-01T00:09:02.224Z",
+          "to": "2027-01-01T00:09:58.207Z"
         },
         {
-          "id": "dec30-2",
-          "ask": "The Hack-mas checklist",
+          "id": "jan1-2",
+          "ask": "What can pause a free Vercel project?",
           "price": 0.88,
-          "cost": 0.0184,
+          "cost": 0.0207157,
+          "tallow": 0.0973916,
           "cost_is": "from Fly.io's count",
-          "note": "Seven excerpts checked against the rules.",
-          "seconds": 8.458,
+          "note": "Six quotations checked against the terms and fair use guidelines.",
+          "seconds": 9.609,
           "check": "passed",
-          "public_url": "/dec30-rules.txt"
+          "public_url": "/night/terms.txt",
+          "from": "2027-01-01T00:13:02.480Z",
+          "to": "2027-01-01T00:13:12.089Z"
         },
         {
-          "id": "dec30-3",
+          "id": "jan1-3",
+          "ask": "Hack-mas at 01:17",
+          "price": 0.03,
+          "cost": 0.0017711,
+          "tallow": 0.014914,
+          "cost_is": "from Fly.io's count",
+          "note": "Saved the first reading for comparison.",
+          "seconds": 0.383,
+          "check": "passed",
+          "public_url": null,
+          "from": "2027-01-01T00:17:04.237Z",
+          "to": "2027-01-01T00:17:04.620Z"
+        },
+        {
+          "id": "jan1-4",
           "ask": "Did Hack-mas change?",
           "price": 0.03,
-          "cost": 0.0012461,
+          "cost": 0.001478,
+          "tallow": 0.0148915,
           "cost_is": "from Fly.io's count",
-          "note": "The 06:05 check found no change.",
-          "seconds": 0.33,
+          "note": "The 06:05 reading found no change in the readable text.",
+          "seconds": 0.319,
           "check": "passed",
-          "public_url": "/dec30-watch.txt"
+          "public_url": "/night/watch.txt",
+          "from": "2027-01-01T05:05:03.077Z",
+          "to": "2027-01-01T05:05:03.396Z"
         }
       ]
     }
   },
   "shelf": [
     {
-      "id": "night2-0",
+      "id": "jan1-0",
       "kind": "film",
       "by": "victor",
-      "title": "Maven in 31 seconds",
-      "cents": 0.0633792,
+      "title": "Three legal defenses",
+      "note": "Three vertical clips passed picture, sound and timing checks.",
+      "cents": 0.0967947,
       "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-29T18:19:52.579Z",
+      "finished_at": "2027-01-01T00:05:35.772Z",
       "check": "passed",
-      "note": "Two upright clips",
-      "public_url": "/maven.mp4",
-      "life_after": 81.4058482
+      "public_url": null,
+      "life_after": 99.9032053
     },
     {
-      "id": "night2-1",
+      "id": "jan1-1",
       "kind": "bugfix",
       "by": "victor",
-      "title": "Fix tiny shares",
-      "cents": 0.1276559,
+      "title": "An empty portfolio chart",
+      "note": "The test caught the crash. The full suite passed after the fix.",
+      "cents": 0.1397416,
       "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-29T18:21:05.987Z",
+      "finished_at": "2027-01-01T00:09:58.207Z",
       "check": "passed",
-      "note": "Draft pull request",
-      "public_url": "https://github.com/ELLA0VICTOR/trove/pull/1",
-      "life_after": 81.2781923
+      "public_url": "https://github.com/ELLA0VICTOR/trove/pull/7",
+      "life_after": 99.7634637
     },
     {
-      "id": "night2-2",
+      "id": "jan1-2",
       "kind": "letter",
       "by": "victor",
-      "title": "A cybersecurity brief",
-      "cents": 0.035251,
+      "title": "What can pause a free Vercel project?",
+      "note": "Six quotations checked against the terms and fair use guidelines.",
+      "cents": 0.0207157,
       "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-29T18:21:52.773Z",
+      "finished_at": "2027-01-01T00:13:12.089Z",
       "check": "passed",
-      "note": "Six quotes checked",
-      "public_url": "/brief.pdf",
-      "life_after": 81.2429413
+      "public_url": "/night/terms.txt",
+      "life_after": 99.742748
     },
     {
-      "id": "night2-3",
-      "kind": "papers",
-      "by": "victor",
-      "title": "A test pile of made-up receipts, sorted",
-      "cents": 0.0255435,
-      "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-29T18:22:29.396Z",
-      "check": "passed",
-      "note": "Five fictional documents",
-      "public_url": "/receipts.xlsx",
-      "life_after": 81.2173978
-    },
-    {
-      "id": "night2-4",
+      "id": "jan1-3",
       "kind": "watch",
       "by": "victor",
-      "title": "Hack-mas watch",
-      "cents": 0.0013927,
+      "title": "Hack-mas at 01:17",
+      "note": "Saved the first reading for comparison.",
+      "cents": 0.0017711,
       "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-29T18:22:47.274Z",
+      "finished_at": "2027-01-01T00:17:04.620Z",
       "check": "passed",
-      "note": "No change detected",
-      "public_url": "/watch.txt",
-      "life_after": 81.2160051
+      "public_url": null,
+      "life_after": 99.7409769
     },
     {
-      "id": "dec30-0",
-      "kind": "film",
-      "by": "victor",
-      "title": "Why acids taste sour",
-      "note": "One of three upright clips, with timed captions.",
-      "cents": 0.0889883,
-      "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-30T22:30:42.236Z",
-      "check": "passed",
-      "public_url": "/dec30-clip-1.mp4",
-      "life_after": 77.219544
-    },
-    {
-      "id": "dec30-1",
-      "kind": "bugfix",
-      "by": "victor",
-      "title": "No sale for zero proceeds",
-      "note": "A failing test caught a sale that paid nothing.",
-      "cents": 0.1296947,
-      "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-30T22:34:59.030Z",
-      "check": "passed",
-      "public_url": "https://github.com/ELLA0VICTOR/trove/pull/6",
-      "life_after": 77.0898493
-    },
-    {
-      "id": "dec30-2",
-      "kind": "letter",
-      "by": "victor",
-      "title": "The Hack-mas checklist",
-      "note": "Seven excerpts checked against the rules.",
-      "cents": 0.0184,
-      "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-30T22:38:11.488Z",
-      "check": "passed",
-      "public_url": "/dec30-rules.txt",
-      "life_after": 77.0714493
-    },
-    {
-      "id": "dec30-3",
+      "id": "jan1-4",
       "kind": "watch",
       "by": "victor",
       "title": "Did Hack-mas change?",
-      "note": "The 06:05 check found no change.",
-      "cents": 0.0012461,
+      "note": "The 06:05 reading found no change in the readable text.",
+      "cents": 0.001478,
       "cost_is": "from Fly.io's count",
-      "finished_at": "2026-12-31T05:05:02.698Z",
+      "finished_at": "2027-01-01T05:05:03.396Z",
       "check": "passed",
-      "public_url": "/dec30-watch.txt",
-      "life_after": 77.0702032
+      "public_url": "/night/watch.txt",
+      "life_after": 99.7394989
     }
   ],
   "prices": {

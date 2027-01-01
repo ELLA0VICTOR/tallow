@@ -8,7 +8,6 @@ const who=[
   ['Codex','Does the thinking for Victor’s jobs. It never decides a price.'],
   ['GitHub','Gets a draft pull request, with the test that proves it.'],
   ['Box','Holds the recordings and receipts, and takes the finished files.'],
-  ['Pinecone','Remembers what it has read, so a second question costs less.'],
   ['Cloudflare','Runs the free model that reads pages for visitors.'],
   ['Plain code','Decides every price, limit and stop. No AI is asked.']
 ]
@@ -33,8 +32,8 @@ function Counts({state:s}:{state:State}){
   const fly=s.fly_count, m=fly?.at?Math.max(0,Math.round((Date.now()-Date.parse(fly.at))/60000)):null
   const entries=[["Tallow's count, now",life(s.life_cents)+'¢ left']]
   if(fly&&m!==null)entries.push(["Fly.io's count, "+(m===0?'just now':m+(m===1?' minute':' minutes')+' ago'),life(fly.cents)+'¢ left'])
-  if(s.house_cents!=null)entries.push(["Burned on Victor's jobs",cost(s.house_cents)+'¢'])
-  if(s.visitor_cents!=null)entries.push(['Burned on visitors',cost(s.visitor_cents)+'¢'])
+  if(s.house_cents!=null)entries.push(["Victor’s computer, including storage",cost(s.house_cents)+'¢'])
+  if(s.visitor_cents!=null)entries.push(['Visitor computer, including storage',cost(s.visitor_cents)+'¢'])
   entries.push(["Of what's left, kept for a proper goodbye",priceText(Math.min(8,s.life_cents))+'¢'])
   return <dl id="counts">{entries.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
 }
@@ -43,25 +42,26 @@ function Summary({night:n}:{night:Night}){
   const seconds=(Date.parse(n.ended_at)-Date.parse(n.started_at))/1000
   return <>
     On {dateText(n.started_at)} at {clock(n.started_at)} Lagos time, the {listSize(n)} shown here started with a combined price of {priceText(r.agreed)} cents{n.rehearsal?' in a rehearsal':''}.
-    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. The full night included {duration(r.asleep_seconds)} between jobs.
-    {finalNight(n)&&r.cost>0&&<> One dollar would pay for about {Math.floor(100/r.cost)} {morning(n)?'nights':'runs'} like it.</>}
+    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. {r.tallow!=null&&<>Tallow counted {r.tallow.toFixed(7)}¢ before Fly’s final count of {r.cost.toFixed(7)}¢ for the jobs.</>}
+    {finalNight(n)&&r.cost>0&&<> One dollar would pay for about {Math.floor(100/r.cost)} {morning(n)?'nights':'runs'} like it, excluding time between jobs.</>}
   </>
 }
 export function Below({state,night,replay}:{state?:State;night?:Night;replay:()=>void}){
   const [answer,setAnswer]=useState(''),[busy,setBusy]=useState(false)
-  const overnight=night&&morning(night)
+  const overnight=!night||morning(night)
   return <>
     <section id="how" className="band">
       <div className="two head"><h2>One dollar of wax, and nothing it burns is wasted.</h2><p className="lead">Most AI helpers send the bill afterwards. Tallow works the other way round. It lives on one dollar of computer time, names a price before every job, and is cut off at that price by plain code. When the dollar is gone, the candle goes out, the sun comes up, and the room is full of what it made.</p></div>
       <Makes prices={state?.prices??{}}/>
     </section>
     <section id="night" className="band">
-      <h2>{overnight?'What it did while Victor slept':'What it did on its own'}</h2>
+      <h2>{overnight?'The first real night':'What it did on its own'}</h2>
       <div className="two"><div><p className="lead" id="nightlead">{night?<Summary night={night}/>:null}</p>
-        <button className="b1" id="replay" type="button" onClick={replay}>{overnight?'Watch that night':'Watch the rehearsal'}</button></div>
+        <button className="b1" id="replay" type="button" onClick={replay}>{overnight?'See the first real night':'Watch the rehearsal'}</button></div>
         <div id="nightrows"><ul>{night?.receipt.rows.map(row=>
           <li key={row.id}><span>{row.ask}</span><s aria-label={'agreed '+priceText(row.price)+' cents'}>{priceText(row.price)}</s><b>{cost(row.cost)}¢</b>
-            <small>{row.note} · {counted(row.cost_is?row:{settled:finalNight(night)})}</small></li>)}</ul></div></div>
+            <small>{row.note} {row.from&&row.to&&<> · {clock(row.from)}–{clock(row.to)} · Tallow {row.tallow?.toFixed(7)}¢ · Fly {row.cost.toFixed(7)}¢</>}
+            {(row.links??(row.public_url?[row.public_url]:[])).map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer"> · {row.links?'Clip '+(i+1):'Open'}</a>)}</small></li>)}</ul></div></div>
     </section>
     <section id="ask" className="band">
       <div className="two head"><h2>Ask what something would cost</h2><div><p className="lead">Asking is free. No work is done and nothing burns.</p>

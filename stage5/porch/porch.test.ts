@@ -35,7 +35,7 @@ test("exact JSON includes only extracted quotes verified against the source",()=
   const quotes=["Volcanoes create islands.","Oceans surround islands.","Islands sometimes collapse."]
   const source=quotes.join(" ")
   const proof={...brief(url,source,[quotes[1],quotes[0],quotes[2]]),words:10}
-  const check={...proof.check,words:10,aiMs:1200,fetchMs:350}
+  const check={...proof.check,title:"Earth rises",points:quotes.map((quote,i)=>({quote,say:["Eruptions can build new land.","Water separates these land masses.","The surrounding sea can reclaim land."][i]})),words:10,aiMs:1200,fetchMs:350}
   const out=JSON.parse(letter(url,proof.file,check).toString())
   assert.equal(out.title,"Earth rises")
   assert.equal(out.from,"www.nasa.gov")

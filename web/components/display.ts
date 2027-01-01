@@ -17,5 +17,5 @@ export function duration(seconds:number){
 }
 export const listSize=(night:Night)=>night.list.length+(night.list.length===1?' job':' jobs')
 export const finalNight=(night:Night)=>night.receipt.settled??night.receipt.rows.every(isSettled)
-export const morning=(night:Night)=>!night.rehearsal&&dateText(night.started_at)!==dateText(night.ended_at)&&Number(clock(night.ended_at).slice(0,2))<12
+export const morning=(night:Night)=>!night.rehearsal&&Number(clock(night.ended_at).slice(0,2))<12
 export const safeUrl=(url:string|null)=>url && (/^https:\/\//i.test(url)||/^\/[a-zA-Z0-9]/.test(url))?url:undefined
