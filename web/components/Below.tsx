@@ -59,9 +59,9 @@ export function Below({state,night,replay}:{state?:State;night?:Night;replay:()=
       <div className="two"><div><p className="lead" id="nightlead">{night?<Summary night={night}/>:null}</p>
         <button className="b1" id="replay" type="button" onClick={replay}>{overnight?'See the first real night':'Watch the rehearsal'}</button></div>
         <div id="nightrows"><ul>{night?.receipt.rows.map(row=>
-          <li key={row.id}><span>{row.ask}</span><s aria-label={'agreed '+priceText(row.price)+' cents'}>{priceText(row.price)}</s><b>{cost(row.cost)}¢</b>
+          <li key={row.id}><span>{row.ask}</span><s aria-label={'agreed '+priceText(row.price)+' cents'}>{priceText(row.price)}¢</s><b>{cost(row.cost)}¢</b>
             <small>{row.note} {row.from&&row.to&&<> · {clock(row.from)}–{clock(row.to)} · Tallow {row.tallow?.toFixed(7)}¢ · Fly {row.cost.toFixed(7)}¢</>}
-            {(row.links??(row.public_url?[row.public_url]:[])).map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer"> · {row.links?'Clip '+(i+1):'Open'}</a>)}</small></li>)}</ul></div></div>
+            {(row.links??(row.public_url?[row.public_url]:[])).map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer"> · {row.links?'Clip '+(i+1):'Open'}</a>)}</small></li>)}</ul>{night&&<div className="tot">Total agreed <b>{priceText(night.receipt.agreed)}¢</b></div>}</div></div>
     </section>
     <section id="ask" className="band">
       <div className="two head"><h2>Ask what something would cost</h2><div><p className="lead">Asking is free. No work is done and nothing burns.</p>

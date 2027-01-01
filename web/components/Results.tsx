@@ -79,6 +79,15 @@ function Morning({night:n}:{night:Night}){
     <article className="leaf" style={{width:'min(640px,100%)'}}>
       <h2 id="sheet-t">{morning(n)?'The morning receipt':'The receipt'}</h2>
       <p className="f">{dateText(n.started_at)}, {clock(n.started_at)} to {clock(n.ended_at)} Lagos time</p>
+      <div className="night-totals">
+        <img src="/room/seal.webp" width="74" height="74" alt=""/>
+        <dl>
+          <div><dt>Agreed</dt><dd className="num">{priceText(n.receipt.agreed)}¢</dd></div>
+          <div><dt>Used · {finalNight(n)?"Fly.io":"Tallow"}</dt><dd className="num">{n.receipt.cost.toFixed(7)}¢</dd></div>
+          {finalNight(n)&&n.receipt.tallow!=null&&<div><dt>Tallow’s count</dt><dd className="num">{n.receipt.tallow.toFixed(7)}¢</dd></div>}
+          <div><dt>Given back</dt><dd className="num">{n.receipt.given_back.toFixed(7)}¢</dd></div>
+        </dl>
+      </div>
       <ol>{n.receipt.rows.map(r=><li key={r.id}>
         <p style={{display:'flex',justifyContent:'space-between',gap:16}}><span>{r.ask}</span><span className="num" style={{fontSize:16}}>{cost(r.cost)}¢</span></p>
         <small style={{color:r.check==='partly'?'#8a4a14':''}}>{r.check==='passed'&&<Tick/>}{r.note} · {counted(r.cost_is?r:{settled:finalNight(n)})}{r.tallow!=null&&<> {r.cost.toFixed(7)}¢ · Tallow {r.tallow.toFixed(7)}¢</>}</small>

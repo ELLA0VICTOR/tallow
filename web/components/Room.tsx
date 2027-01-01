@@ -6,7 +6,7 @@ type Sound = typeof import('../lib/sound.js')
 type Box = {x:number;y:number;w:number;h:number}
 type Engine = {
   state:{life:number;shown:number;skyShown:number;lit:number;scrub:number|null;cellA:number[]}
-  where:{top:()=>Box;topAt:(v:number)=>Box;cell:(n:number)=>Box;cat:()=>Box}
+  where:{sheet:()=>Box & {portrait:boolean};top:()=>Box;topAt:(v:number)=>Box;cell:(n:number)=>Box;cat:()=>Box}
   lifeFromY:(y:number)=>number
   set:(change:object)=>void
   shelf:(kinds:string[])=>void
@@ -89,6 +89,12 @@ export class Scene {
   frame=()=>{
     const r=this.engine,m=document.getElementById('meter')
     if(!r||!m)return
+    const sheet=document.getElementById('real-list')
+    if(sheet){
+      const {x,y,w,h,portrait}=r.where.sheet()
+      sheet.style.transform='matrix('+[w/760,portrait?-.025*w/760:.02*w/760,portrait?-.01*h/840:-.09*h/840,h/840,x,y].join(',')+')'
+      sheet.style.filter='brightness('+(.66+.34*r.state.lit)+')'
+    }
     this.sound?.follow(r.state.skyShown,r.state.lit)
     const v=Math.max(0,r.state.shown),ahead=r.state.scrub!=null,p=r.where.top(),b=r.where.topAt(2),portrait=tall()
     position(m,{x:p.x,y:p.y,w:portrait?52:64,h:Math.max(48,b.y-p.y+30)})

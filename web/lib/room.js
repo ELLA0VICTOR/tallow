@@ -218,7 +218,15 @@ export async function createRoom(canvas,{base='assets/',manual=false,onLayout=()
     ready:async()=>{const[i,j]=L.bracket(S.life);await Promise.all(['c'+i,'c'+j,'cab_c'+i,'cab_c'+j,'cab_sky','cab_sun'].map(L.need))},
     set(o){Object.assign(S,o)},
     // the page asks where things are, so words and buttons can sit on them
-    where:{ top:()=>pct(L.at(L.m.top,S.shown)), topAt:l=>pct(L.at(L.m.top,l)), cell:i=>{const c=L.m.cells[i],a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}}, spot:()=>pct(L.m.spot), clip:()=>{const c=L.m.clip,a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}}, cat:()=>{const c=L.m.cat,a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}} },
+    where:{ sheet:()=>{
+      // Corners of the paper below the metal clip, in each camera's pixels.
+      const portrait=L.name==='tall'
+      const [x,y,w,h]=portrait?[9,1197,76,83]:[715,814,109,126]
+      const depth=.22
+      const a=pct([x/L.m.W-(S.calm?0:S.px*.0065*depth),y/L.m.H-(S.calm?0:S.py*.004*depth)])
+      const g=geom()
+      return {...a,w:w/L.m.W*g.cw/g.fx,h:h/L.m.H*g.ch,portrait}
+    }, top:()=>pct(L.at(L.m.top,S.shown)), topAt:l=>pct(L.at(L.m.top,l)), cell:i=>{const c=L.m.cells[i],a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}}, spot:()=>pct(L.m.spot), clip:()=>{const c=L.m.clip,a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}}, cat:()=>{const c=L.m.cat,a=pct([c[0],c[1]]),b=pct([c[2],c[3]]);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}} },
     lifeFromY(y){const a=pct(L.at(L.m.top,100)).y,b=pct(L.at(L.m.top,2)).y;return clamp(100-(y-a)/(b-a)*98,0,100)},
     shelf(items){ const c=Array(12).fill(null); items.slice(-12).forEach((k,i)=>{c[ORDER[i]]=k}); S.cells.forEach((k,i)=>{if(k!==c[i])S.cellA[i]=0}); S.cells=c },
     slotOf:i=>ORDER[i], preload(kind){L.need('desk_'+kind).catch(()=>{})},

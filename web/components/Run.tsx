@@ -191,11 +191,11 @@ export function Replay({scene,night:n,finish,back}:{scene:Scene;night:door.Night
       const sealed=row&&finished.includes(j.id)
       return <li key={j.id} id={'L-'+j.id} className={sealed?'done':active?.job===j.id?'on':''}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path className="t" d="M7 12.500 11 17 20 4"/></svg>
-        <span>{j.ask}</span><b className="num">{sealed?cost(row.cost):priceText(j.price_cents)}¢</b>
+        <span>{j.ask}</span><b className="num">{priceText(j.price_cents)}¢</b>
         <em>{active?.job===j.id&&active.say}</em>
       </li>})}
     </ol>
-    <p className="zz" id="zz">{active?(active.job?null:active.say):listSize(n)+'. '+priceText(n.receipt.agreed)+' cents agreed.'}</p>
+    <p className="zz" id="zz">{listSize(n)} · {priceText(n.receipt.agreed)}¢ agreed</p>
     <div className="quiet"><button id="n-skip" onClick={()=>{skip.current=true}}>{morning(n)?'Skip to the morning':'Skip to the receipt'}</button><button id="n-back" onClick={back}>Back</button></div>
   </>
 }

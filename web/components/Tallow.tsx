@@ -351,12 +351,12 @@ export default function Tallow({poster}:{poster:ReactNode}){
   }else{
     head=<><h1 className="first">This assistant lives on one dollar.</h1><p>{lead}</p></>
     act=<>
-      <p className="lede">{!state?'Give it a job, free. It tells you the price first.':stale??(asleep?'Give it a job, free. It is asleep.':lead)}</p>
+      <p className="lede">{!state?'Give it a job, free. It tells you the price first.':stale??(asleep?'Give it a job, free. Sleeping costs almost nothing.':lead)}</p>
       <p className="small sample-note">{waking?"It's waking up. This takes a few seconds.":"No account, nothing to install."}</p>
       <div className="row main"><button className="b1" id="b-voice" onClick={()=>change({mode:'voice'})}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Turn my voice into a film</button>
         <button className="b2" id="b-page" onClick={()=>change({mode:'page'})}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Read a long page for me</button></div>
       <div className="quiet"><button id="b-night" onClick={night}>{preview?'See the rehearsal':'See the first real night'}</button><button id="b-rob" disabled={busy} onClick={()=>price('robbery')}>Try to steal its dollar</button></div>
-      {(asleep||stale)&&<p className="small wideonly">{stale??'It is asleep.'}</p>}
+      {(asleep||stale)&&<p className="small wideonly">{stale??'Sleeping costs almost nothing.'}</p>}
     </>
   }
   return <>
