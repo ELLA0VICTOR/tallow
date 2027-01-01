@@ -34,6 +34,9 @@ export class Scene {
   open:(o:ObjectOnShelf)=>void=()=>{}
   change(fields:Record<string,unknown>){
     Object.assign(this.settings,fields)
+    if('sky' in fields){
+      document.getElementById('stage')?.classList.toggle('sunrise',fields.sky!=null&&Number(fields.sky)<=8)
+    }
     this.engine?.set(fields)
     if(!this.engine&&typeof fields.life==='number')this.sound?.follow(fields.life,fields.life>0?1:0)
   }
@@ -93,7 +96,9 @@ export class Scene {
     if(sheet){
       const {x,y,w,h,portrait}=r.where.sheet()
       sheet.style.transform='matrix('+[w/760,portrait?-.025*w/760:.02*w/760,portrait?-.01*h/840:-.09*h/840,h/840,x,y].join(',')+')'
-      sheet.style.filter='brightness('+(.66+.34*r.state.lit)+')'
+      // The paper is lit by the room shader. Only the ink sits above it.
+      const day=Math.min(1,Math.max(0,(76-r.state.skyShown)/72))
+      sheet.style.opacity=String(.74+.1*day+.06*r.state.lit)
     }
     this.sound?.follow(r.state.skyShown,r.state.lit)
     const v=Math.max(0,r.state.shown),ahead=r.state.scrub!=null,p=r.where.top(),b=r.where.topAt(2),portrait=tall()

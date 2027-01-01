@@ -42,7 +42,7 @@ function Summary({night:n}:{night:Night}){
   const seconds=(Date.parse(n.ended_at)-Date.parse(n.started_at))/1000
   return <>
     On {dateText(n.started_at)} at {clock(n.started_at)} Lagos time, the {listSize(n)} shown here started with a combined price of {priceText(r.agreed)} cents{n.rehearsal?' in a rehearsal':''}.
-    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. {r.tallow!=null&&<>Tallow counted {r.tallow.toFixed(7)}¢ before Fly’s final count of {r.cost.toFixed(7)}¢ for the jobs.</>}
+    {' '}They took {duration(seconds)} and burned {cost(r.cost)} cents by {clock(n.ended_at)}. {r.tallow!=null&&<>Tallow counted {r.tallow.toFixed(4)}¢ before Fly’s final count of {r.cost.toFixed(4)}¢ for the jobs.</>}
     {finalNight(n)&&r.cost>0&&<> One dollar would pay for about {Math.floor(100/r.cost)} {morning(n)?'nights':'runs'} like it, excluding time between jobs.</>}
   </>
 }
@@ -60,7 +60,7 @@ export function Below({state,night,replay}:{state?:State;night?:Night;replay:()=
         <button className="b1" id="replay" type="button" onClick={replay}>{overnight?'See the first real night':'Watch the rehearsal'}</button></div>
         <div id="nightrows"><ul>{night?.receipt.rows.map(row=>
           <li key={row.id}><span>{row.ask}</span><s aria-label={'agreed '+priceText(row.price)+' cents'}>{priceText(row.price)}¢</s><b>{cost(row.cost)}¢</b>
-            <small>{row.note} {row.from&&row.to&&<> · {clock(row.from)}–{clock(row.to)} · Tallow {row.tallow?.toFixed(7)}¢ · Fly {row.cost.toFixed(7)}¢</>}
+            <small>{row.note} {row.from&&row.to&&<> · {clock(row.from)}–{clock(row.to)} · Tallow {row.tallow?.toFixed(4)}¢ · Fly {row.cost.toFixed(4)}¢</>}
             {(row.links??(row.public_url?[row.public_url]:[])).map((url,i)=><a key={url} href={url} target="_blank" rel="noopener noreferrer"> · {row.links?'Clip '+(i+1):'Open'}</a>)}</small></li>)}</ul>{night&&<div className="tot">Total agreed <b>{priceText(night.receipt.agreed)}¢</b></div>}</div></div>
     </section>
     <section id="ask" className="band">

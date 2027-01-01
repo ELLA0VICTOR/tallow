@@ -6,8 +6,6 @@ import {night} from '../server/rehearsal.json'
 
 function Clipboard(){
   return <svg id="real-list" viewBox="0 0 760 840" width="760" height="840" aria-label="The first real night">
-    <rect width="760" height="840" fill="url(#list-paper)"/>
-    <defs><linearGradient id="list-paper"><stop stopColor="#ab703d"/><stop offset="1" stopColor="#dcaa68"/></linearGradient></defs>
     {night.list.map((job,i)=><g key={job.id} transform={'translate(0 '+(i*136+89)+')'}>
       <rect x="16" y="-46" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="6"/>
       <text x="72" textLength="496" lengthAdjust="spacingAndGlyphs">{job.ask}</text>

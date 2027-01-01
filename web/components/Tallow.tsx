@@ -330,7 +330,7 @@ export default function Tallow({poster}:{poster:ReactNode}){
     act=<Replay scene={scene} night={n} finish={()=>change({mode:'morning',night:n})} back={home}/>
   }else if(screen.mode==='morning'){
     const n=screen.night,r=n.receipt,overnight=morning(n)
-    const text=listSize(n)+' for '+cost(r.cost)+' cents. Victor agreed to '+priceText(r.agreed)+', so '+cost(r.given_back)+' went back on the candle.'
+    const text=listSize(n)+' for '+cost(r.cost)+' cents. Victor agreed to '+priceText(r.agreed)+', so '+r.given_back.toFixed(4)+' went back on the candle.'
     const receiptTitle=overnight?'The morning receipt':'The receipt'
     const complete=r.rows.every(row=>!['failed','lost','partly','stopped'].includes(row.check))
     head=<><h1>{overnight?'Good morning. ':''}{complete?"It's all done.":'Here is what it finished.'}</h1><p>{text} There were {duration(r.asleep_seconds)} between jobs.</p></>

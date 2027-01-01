@@ -66,6 +66,24 @@ void main(){
   vec2 px=1./vec2(IW,IH);
   float a=texture(alphaT,q).r;
   vec3 A=dec(texture(cA,q).rgb,scA),B=dec(texture(cB,q).rgb,scA),S=dec(texture(sky,q).rgb,scS),U=dec(texture(sun,q).rgb,scU);
+  // Recover blank paper under the lettering from the same light passes.
+  // Sample within the paper so its colour follows the sun and candle.
+  vec2 loc=q*vec2(IW,IH);
+  vec2 page=tall>.5?vec2(loc.x-9.+.01*(loc.y-1197.),loc.y-1197.+.025*(loc.x-9.))/vec2(76.,83.):
+    vec2(loc.x-715.+.09*(loc.y-814.),loc.y-814.-.02*(loc.x-715.))/vec2(109.,126.);
+  vec2 edge=min(page,1.-page);
+  float mask=smoothstep(0.,.055,min(edge.x,edge.y));
+  if(mask>0.){
+    vec3 aa=vec3(0.),bb=aa,ss=aa,uu=aa;
+    for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){
+      vec2 shift=clamp(page+vec2(float(i),float(j))*.021,.045,.955)-page;
+      vec2 uv=q+shift*(tall>.5?vec2(76.,83.):vec2(109.,126.))*px;
+      aa+=texture(cA,uv).rgb; bb+=texture(cB,uv).rgb;
+      ss+=texture(sky,uv).rgb; uu+=texture(sun,uv).rgb;
+    }
+    A=mix(A,dec(aa/25.,scA),mask); B=mix(B,dec(bb/25.,scA),mask);
+    S=mix(S,dec(ss/25.,scS),mask); U=mix(U,dec(uu/25.,scU),mask);
+  }
   // the thing being made on the desk
   vec3 em=vec3(0.);
   if(reveal>0.){ vec2 dq=(q-deskR.xy)/(deskR.zw-deskR.xy);
@@ -222,7 +240,7 @@ export async function createRoom(canvas,{base='assets/',manual=false,onLayout=()
       // Corners of the paper below the metal clip, in each camera's pixels.
       const portrait=L.name==='tall'
       const [x,y,w,h]=portrait?[9,1197,76,83]:[715,814,109,126]
-      const depth=.22
+      const depth=.20
       const a=pct([x/L.m.W-(S.calm?0:S.px*.0065*depth),y/L.m.H-(S.calm?0:S.py*.004*depth)])
       const g=geom()
       return {...a,w:w/L.m.W*g.cw/g.fx,h:h/L.m.H*g.ch,portrait}
